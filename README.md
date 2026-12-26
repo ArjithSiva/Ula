@@ -3,7 +3,8 @@
 Plan a short Tamil Nadu trip and hear a guide at each place. **No accounts, no database.**
 
 > Source of truth: [`ULA_PLAN_v2.md`](./ULA_PLAN_v2.md)  
-> Current status: **Phase 3 — Audio Script, Printable QR Sheet & Offline Saved Places**
+> Current status: **Phase 4 — Deployed live on Cloudflare Workers with Static Assets**  
+> Live URL: **https://ula-tamil-nadu-guide.sec24ci016.workers.dev**
 
 ## Stack
 - **Framework:** Astro 5 (static output) + pure Preact + TypeScript

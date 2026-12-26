@@ -5,7 +5,27 @@ Target host: **Cloudflare Workers with Static Assets** (`wrangler.jsonc`).
 > Note: `ULA_PLAN_v2.md` originally referenced "Cloudflare Pages and Worker". Cloudflare now recommends **Workers with Static Assets** as the unified default for new Astro sites (serving static `dist/` assets alongside optional Worker API routes).
 
 ## Current Status
-- **Phase 3:** Local static build only (`output: 'static'`). Includes Bhashini audio build script (`scripts/build-audio.mjs`), printable `/qr` sheet (build-time SVG), `/saved` offline manager, `manifest.webmanifest`, and vanilla `public/sw.js`. Deployment is scheduled for **Phase 4**.
+- **Phase 4 (LIVE):** Deployed to **Cloudflare Workers with Static Assets** at **https://ula-tamil-nadu-guide.sec24ci016.workers.dev** (Version ID: `2ba9b719-2dbd-49f8-9aa1-97062293dc44`).
+- Total static bundle: **60 files, `1.91 MB`** (largest file: `dist/_astro/maplibre-gl.DAowx4NT.js` at `1,013.1 KB`, well below the 25 MiB per-file limit).
+- Built with `PUBLIC_SITE_URL="https://ula-tamil-nadu-guide.sec24ci016.workers.dev"` and verified via `pnpm run verify:qr` (all 30 QR codes encode the live HTTPS origin; warning banner absent).
+
+## Response Headers (`public/_headers`)
+Cloudflare Workers with Static Assets automatically serves `dist/_headers`:
+- **Security headers (`/*`):** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
+- **Cache rules:** `/_astro/*` (`public, max-age=31536000, immutable`), `/sw.js` (`no-cache, must-revalidate`), `/manifest.webmanifest` (`public, max-age=3600`), HTML routes (`/`, `/*.html`, `/itinerary/`, `/qr/`, `/saved/`, `/places/*`) set to `public, max-age=0, must-revalidate`.
+
+## Post-Deploy Smoke-Test Steps
+```bash
+# Verify status codes & headers on /, /itinerary/, /qr/, /saved/, a place page, /404-check, /sw.js, and /_astro/*
+curl -sS -o /dev/null -D - https://ula-tamil-nadu-guide.sec24ci016.workers.dev/
+curl -sS -o /dev/null -D - https://ula-tamil-nadu-guide.sec24ci016.workers.dev/sw.js
+curl -sS -o /dev/null -D - https://ula-tamil-nadu-guide.sec24ci016.workers.dev/404-check
+```
+In a real browser, also confirm:
+1. `360px` mobile header (no horizontal overflow, `Itinerary · QR · Saved` + theme toggle, Tamil fonts).
+2. `/itinerary/` OpenFreeMap `liberty` (light) / `dark` (dark) tiles, `cooperativeGestures`, Share URL, Print Preview.
+3. `/places/...` **Save for offline** → DevTools Offline → both hard reload and `<ClientRouter />` soft navigation load from `ula-saved-v1`; `maplibre-gl` is **not** cached.
+4. `/qr/` shows no warning banner, **Saved only** filter works, and Print Preview renders a 2-column A4 grid.
 
 ## QR Printing Requirement (`PUBLIC_SITE_URL`)
 Set `PUBLIC_SITE_URL` to your deployed HTTPS origin before running `pnpm build` for printable QR sheets:

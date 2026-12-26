@@ -12,6 +12,13 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
+## Phase 4 Deployment & Decisions (Live)
+- **Live URL:** `https://ula-tamil-nadu-guide.sec24ci016.workers.dev` (Version ID: `2ba9b719-2dbd-49f8-9aa1-97062293dc44`).
+- **Service Worker soft-navigation fix (`public/sw.js`):** Updated to handle **both** full document navigations (`req.mode === 'navigate'`) and Astro `<ClientRouter />` same-origin HTML `fetch()` requests, normalizing trailing slashes when matching `ula-saved-v1` and `ula-shell-v1`. Still excludes `maplibre-gl` and cross-origin requests.
+- **Security & cache headers (`public/_headers`):** Verified live via `curl -I` — `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy: camera=(), microphone=(), geolocation=()` on all routes; `/_astro/*` immutable (`max-age=31536000`); `/sw.js` `no-cache, must-revalidate`; HTML routes `public, max-age=0, must-revalidate`. Strict CSP deferred until verified in-browser against OpenFreeMap, MapLibre `blob:` workers, Google Fonts, and Astro inline scripts.
+- **Offline Maps (V1 decision):** Ships with **online-only OpenFreeMap** + offline saved places/text/audio. R2-hosted regional PMTiles deferred to Later.
+- **Bhashini Audio (V1 decision):** Ships with honest `"Audio not generated yet"` state until `BHASHINI_API_KEY` + `ffmpeg` are configured for a follow-up build.
+
 ## Phase 3 Coordinate Audit Corrections (Verified Against Wikipedia)
 - `thanjavur/alangudi-aapatsahayeereswarar-temple.json`: corrected `10.7993, 79.1979` (`7.4 km`) → **`10.8300, 79.4103`** (`10°49'48"N 79°24'37"E`, ~31 km east of Brihadeeswarar Temple, Thiruvarur district).
 - `madurai/alagar-kovil.json`: corrected `10.1917, 78.2250` (`32.4 km`) → **`10.0741, 78.2144`** (`10°04'27"N 78°12'52"E`, ~20 km northeast of Meenakshi Temple).

@@ -4,7 +4,33 @@
 
 const SHELL_CACHE = 'ula-shell-v1';
 const SAVED_CACHE = 'ula-saved-v1';
-const SHELL_URLS = ['/', '/saved', '/qr', '/favicon.svg', '/manifest.webmanifest'];
+const SHELL_URLS = ['/', '/saved/', '/qr/', '/favicon.svg', '/manifest.webmanifest'];
+
+function isHtmlRequest(req, url) {
+  if (req.mode === 'navigate') return true;
+  const accept = req.headers.get('accept') || '';
+  if (accept.includes('text/html')) return true;
+  // Astro <ClientRouter /> fetches same-origin HTML routes without mode="navigate"
+  if (url.pathname.endsWith('/')) return true;
+  const lastSegment = url.pathname.split('/').pop() || '';
+  return lastSegment !== '' && !lastSegment.includes('.');
+}
+
+function cacheLookupCandidates(url) {
+  const path = url.pathname;
+  if (path === '/') return ['/'];
+  if (path.endsWith('/')) return [path, path.slice(0, -1)];
+  return [path, `${path}/`];
+}
+
+async function matchFromCache(cacheName, url) {
+  const cache = await caches.open(cacheName);
+  for (const candidate of cacheLookupCandidates(url)) {
+    const hit = await cache.match(candidate);
+    if (hit) return hit;
+  }
+  return null;
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -39,21 +65,22 @@ self.addEventListener('fetch', (event) => {
   // Never auto-cache the heavy MapLibre chunk
   if (url.pathname.includes('maplibre-gl')) return;
 
-  // Navigation requests: network-first, falling back to saved cache, then shell cache
-  if (req.mode === 'navigate') {
+  // Full document navigations AND Astro <ClientRouter /> soft HTML fetches:
+  // network-first, falling back to saved cache (trailing-slash normalized), then shell cache
+  if (isHtmlRequest(req, url)) {
     event.respondWith(
       fetch(req)
         .then((res) => res)
         .catch(async () => {
-          const savedHit = await caches.match(req, { cacheName: SAVED_CACHE });
+          const savedHit = await matchFromCache(SAVED_CACHE, url);
           if (savedHit) return savedHit;
-          const shellHit = await caches.match(req, { cacheName: SHELL_CACHE });
+          const shellHit = await matchFromCache(SHELL_CACHE, url);
           if (shellHit) return shellHit;
           const homeHit = await caches.match('/', { cacheName: SHELL_CACHE });
           return (
             homeHit ||
             new Response(
-              '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline — Ula</title></head><body style="font-family:sans-serif;padding:2rem;max-width:34rem;margin:auto"><h1>You are offline</h1><p>This page has not been saved for offline reading yet. Return to <a href="/saved">Saved Places</a> to view offline stops.</p></body></html>',
+              '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline — Ula</title></head><body style="font-family:sans-serif;padding:2rem;max-width:34rem;margin:auto"><h1>You are offline</h1><p>This page has not been saved for offline reading yet. Return to <a href="/saved/">Saved Places</a> to view offline stops.</p></body></html>',
               { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
             )
           );
