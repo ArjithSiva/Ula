@@ -3,15 +3,15 @@
 Plan a short Tamil Nadu trip and hear a guide at each place. **No accounts, no database.**
 
 > Source of truth: [`ULA_PLAN_v2.md`](./ULA_PLAN_v2.md)  
-> Current status: **Phase 2 — Itinerary Builder & Interactive Map**
+> Current status: **Phase 3 — Audio Script, Printable QR Sheet & Offline Saved Places**
 
 ## Stack
 - **Framework:** Astro 5 (static output) + pure Preact + TypeScript
 - **Mapping (Phase 2):** MapLibre GL JS (`^6.23.1`, lazy-loaded only on `/itinerary`) + **OpenFreeMap** (`liberty` light / `dark` dark styles; no API key required)
-- **Styling:** Festival car CSS custom properties (`src/styles/tokens.css`), light & dark modes, 360px-to-desktop, `@media print`
+- **QR Codes (Phase 3):** Build-time inline SVG QR codes via `qrcode` (`^1.5.4`) on `/qr` (zero client QR JS bloat)
+- **Audio (Phase 3):** Idempotent Bhashini Dhruva TTS build script (`scripts/build-audio.mjs`) compressing WAV → Opus/MP3 via `ffmpeg`, tracked in `src/data/audio-manifest.json`
+- **Offline / PWA (Phase 3):** `public/manifest.webmanifest` + vanilla `public/sw.js` + client-only `localStorage` & Cache API (`src/lib/offline.ts`)
 - **Fonts:** `Fraunces` (headings), `Noto Sans Tamil` + `Noto Sans` (bilingual body)
-- **Motion:** Astro `<ClientRouter />`, CSS transitions, `@formkit/auto-animate/preact`
-- **Validation:** Zod (`scripts/validate-places.mjs`, `src/lib/schema.ts`, `src/lib/planner.ts`)
 - **Hosting (Phase 4):** Cloudflare Workers with Static Assets (`wrangler.jsonc`)
 
 ## Commands (`pnpm` only)
@@ -20,25 +20,13 @@ pnpm install             # Install dependencies
 pnpm dev                 # Start local Astro dev server
 pnpm run validate:places # Validate all content/places/{city}/*.json files
 pnpm run test:planner    # Run deterministic planner unit tests + sample itineraries
+pnpm run audio:build     # Synthesize ta/en audio via Bhashini + ffmpeg (skips cleanly if missing)
 pnpm check               # Run astro check (TypeScript & Astro diagnostics)
 pnpm build               # Validate places JSON + build static site to dist/
+pnpm run verify:qr       # Verify all 30 QR SVG targets in dist/qr/index.html
 pnpm preview             # Preview built site locally
 ```
 
-## Structure
-- `content/places/madurai/*.json` — 15 Madurai heritage places
-- `content/places/thanjavur/*.json` — 15 Thanjavur heritage places
-- `src/styles/tokens.css` — Festival car light/dark design tokens + print rules
-- `src/layouts/BaseLayout.astro` — Shared head, Google Fonts, `<ClientRouter />`, pinch-zoom viewport, theme toggle
-- `src/lib/schema.ts` — Typed place schema
-- `src/lib/places.ts` — Static loader (`import.meta.glob`) for all city place JSONs
-- `src/lib/planner.ts` — Deterministic Haversine nearest-neighbor route builder, core vs. outskirts clustering, Zod query-param validation & share URL encoding
-- `src/components/CityDirectory.tsx` — Pure Preact + AutoAnimate filterable city directory
-- `src/components/ItineraryPlanner.tsx` — Stacked-tier route planner with reorder/remove/swap, Share & Print
-- `src/components/MapView.tsx` — Lazy-loaded MapLibre + OpenFreeMap island with numbered markers, approximate route lines, and `cooperativeGestures`
-- `src/pages/index.astro` — Landing page & browsable city directory
-- `src/pages/itinerary.astro` — Trip planner & split-screen map view
-- `src/pages/places/[city]/[slug].astro` — Static place detail pages with history, timings, source & checked date
-- `scripts/validate-places.mjs` — Build-time JSON validator
-- `scripts/test-planner.mjs` — Deterministic planner unit tests & coordinate sanity check
-- `scripts/build-audio-placeholder.mjs` — Phase 3 placeholder (never breaks build when Bhashini creds are absent)
+## Environment Variables
+- `PUBLIC_SITE_URL` — Set to your live HTTPS origin before building `/qr` sheets for real-world printing (e.g., `https://ula.example.com`). When unset, `/qr` falls back to `http://localhost:4321` and displays a warning banner.
+- `BHASHINI_API_KEY` *(optional, build-side only)* — Enables Bhashini TTS synthesis in `pnpm run audio:build` (requires `ffmpeg` on `PATH` for WAV → Opus/MP3 compression).

@@ -5,7 +5,20 @@ Target host: **Cloudflare Workers with Static Assets** (`wrangler.jsonc`).
 > Note: `ULA_PLAN_v2.md` originally referenced "Cloudflare Pages and Worker". Cloudflare now recommends **Workers with Static Assets** as the unified default for new Astro sites (serving static `dist/` assets alongside optional Worker API routes).
 
 ## Current Status
-- **Phase 2:** Local static build only (`output: 'static'`). Includes `/itinerary` with lazy-loaded MapLibre GL JS + OpenFreeMap online tiles. Offline map caching decision (regional PMTiles vs. OpenFreeMap user-triggered limits) is deferred to **Phase 3**, and deployment is scheduled for **Phase 4**.
+- **Phase 3:** Local static build only (`output: 'static'`). Includes Bhashini audio build script (`scripts/build-audio.mjs`), printable `/qr` sheet (build-time SVG), `/saved` offline manager, `manifest.webmanifest`, and vanilla `public/sw.js`. Deployment is scheduled for **Phase 4**.
+
+## QR Printing Requirement (`PUBLIC_SITE_URL`)
+Set `PUBLIC_SITE_URL` to your deployed HTTPS origin before running `pnpm build` for printable QR sheets:
+```bash
+PUBLIC_SITE_URL="https://ula.example.com" pnpm build
+pnpm run verify:qr
+```
+When unset, `/qr` falls back to `http://localhost:4321` and renders a prominent warning banner.
+
+## Cloudflare Static Asset Limits (Verified for Phase 4 Planning)
+- **Max individual file size:** **25 MiB** (Free & Paid plans).
+- **Max asset count:** 20,000 files (Free) / 100,000 files (Paid).
+- Larger regional `.pmtiles` extracts (if added later for offline maps) should be hosted in **Cloudflare R2** rather than static assets.
 
 ## Configuration (`wrangler.jsonc`)
 ```jsonc

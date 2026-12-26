@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import AudioGuide from '@/components/AudioGuide';
+import SaveOfflineButton from '@/components/SaveOfflineButton';
+import audioManifest from '@/data/audio-manifest.json';
 import { loadAllPlaces, loadCityPlaces, needsLocalVerification } from '@/lib/places';
 import { CATEGORY_LABELS, CITY_META, type Place } from '@/lib/schema';
 
@@ -22,6 +25,11 @@ const idx = cityPlaces.findIndex((p) => p.slug === place.slug);
 const prev = idx > 0 ? cityPlaces[idx - 1] : null;
 const next = idx < cityPlaces.length - 1 ? cityPlaces[idx + 1] : null;
 const verifyFlag = needsLocalVerification(place);
+const manifestFiles = (audioManifest.files ?? {}) as Record<
+  string,
+  { ta: string | null; en: string | null }
+>;
+const audioEntry = manifestFiles[`${place.city}/${place.slug}`] ?? { ta: null, en: null };
 ---
 
 <BaseLayout
@@ -45,6 +53,18 @@ const verifyFlag = needsLocalVerification(place);
       </div>
       <h1>{place.name_en}</h1>
       <p class="place-ta tamil" lang="ta">{place.name_ta}</p>
+      <div class="header-actions no-print">
+        <SaveOfflineButton
+          client:load
+          city={place.city}
+          slug={place.slug}
+          nameEn={place.name_en}
+          nameTa={place.name_ta}
+          audioTa={audioEntry.ta}
+          audioEn={audioEntry.en}
+        />
+        <a href="/qr" class="qr-link-btn">View QR sheet</a>
+      </div>
     </header>
 
     <section class="facts-grid" aria-label="Visit information">
@@ -85,12 +105,13 @@ const verifyFlag = needsLocalVerification(place);
       </aside>
     )}
 
-    <section class="audio-placeholder no-print" aria-label="Audio guide status">
-      <h2>Audio Guide (Phase 3)</h2>
-      <p>
-        Tamil and English narration generated via Bhashini (compressed MP3/Opus for small offline
-        storage) will appear here in Phase 3.
-      </p>
+    <section class="no-print" aria-label="Audio guide">
+      <AudioGuide
+        client:load
+        placeName={place.name_en}
+        audioTa={audioEntry.ta}
+        audioEn={audioEntry.en}
+      />
     </section>
 
     <section class="source-box">
@@ -278,6 +299,162 @@ const verifyFlag = needsLocalVerification(place);
     border-radius: var(--radius-md);
     padding: 1.05rem 1.15rem;
     margin-bottom: 1.25rem;
+  }
+
+  .header-actions {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .qr-link-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .qr-link-btn:hover {
+    background: var(--purple-soft);
+    border-color: var(--purple);
+  }
+
+  :global(.save-offline-wrap) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  :global(.save-offline-btn) {
+    padding: 0.52rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 0;
+    background: var(--purple);
+    color: var(--on-purple);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  :global(.save-offline-active) {
+    background: var(--badge-ok-bg);
+    color: var(--badge-ok-ink);
+    border: 1px solid var(--badge-ok-ink);
+  }
+
+  :global(.save-status) {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  :global(.audio-guide) {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--turmeric);
+    border-radius: var(--radius-md);
+    padding: 1.05rem 1.15rem;
+    margin-bottom: 1.25rem;
+  }
+
+  :global(.audio-head) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.65rem;
+  }
+
+  :global(.audio-head h2) {
+    font-size: 1.05rem;
+  }
+
+  :global(.lang-toggle) {
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  :global(.lang-btn) {
+    padding: 0.3rem 0.7rem;
+    border: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-tamil);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  :global(.lang-btn-active) {
+    background: var(--vermilion);
+    color: var(--on-vermilion);
+  }
+
+  :global(.audio-empty) {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  :global(.audio-player) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  :global(.play-btn) {
+    padding: 0.45rem 0.9rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--vermilion);
+    color: var(--on-vermilion);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+
+  :global(.audio-track) {
+    flex: 1;
+    min-width: 10rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  :global(.audio-track input[type='range']) {
+    flex: 1;
+    accent-color: var(--purple);
+  }
+
+  :global(.audio-time) {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :global(.speed-select) {
+    padding: 0.3rem 0.45rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
   }
 
   .audio-placeholder h2,

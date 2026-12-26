@@ -11,7 +11,8 @@
     "check": "astro check",
     "validate:places": "node scripts/validate-places.mjs",
     "test:planner": "node scripts/test-planner.mjs",
-    "audio:build": "node scripts/build-audio-placeholder.mjs"
+    "verify:qr": "node scripts/verify-qr.mjs",
+    "audio:build": "node scripts/build-audio.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^4.1.0",
@@ -19,10 +20,12 @@
     "astro": "^5.7.0",
     "maplibre-gl": "^6.23.1",
     "preact": "^10.26.0",
+    "qrcode": "^1.5.4",
     "zod": "^3.24.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "@types/qrcode": "^1.5.6",
     "typescript": "^5.8.2"
   }
 }

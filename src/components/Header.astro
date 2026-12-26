@@ -16,11 +16,11 @@ const path = Astro.url.pathname;
       <a href="/itinerary" class:list={['nav-link', { active: path.startsWith('/itinerary') }]}>
         Itinerary
       </a>
-      <a href="/#madurai" class:list={['nav-link', { active: path.startsWith('/places/madurai') }]}>
-        Madurai
+      <a href="/qr" class:list={['nav-link', { active: path.startsWith('/qr') }]}>
+        QR
       </a>
-      <a href="/#thanjavur" class:list={['nav-link', { active: path.startsWith('/places/thanjavur') }]}>
-        Thanjavur
+      <a href="/saved" class:list={['nav-link', { active: path.startsWith('/saved') }]}>
+        Saved
       </a>
       <button
         type="button"

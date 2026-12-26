@@ -12,6 +12,28 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
+## Phase 3 Coordinate Audit Corrections (Verified Against Wikipedia)
+- `thanjavur/alangudi-aapatsahayeereswarar-temple.json`: corrected `10.7993, 79.1979` (`7.4 km`) → **`10.8300, 79.4103`** (`10°49'48"N 79°24'37"E`, ~31 km east of Brihadeeswarar Temple, Thiruvarur district).
+- `madurai/alagar-kovil.json`: corrected `10.1917, 78.2250` (`32.4 km`) → **`10.0741, 78.2144`** (`10°04'27"N 78°12'52"E`, ~20 km northeast of Meenakshi Temple).
+- `madurai/pazhamudircholai-murugan-temple.json`: corrected `10.2000, 78.2333` (`33.6 km`) → **`10.0942, 78.2233`** (`10°05'39"N 78°13'24"E`, ~22 km northeast of Meenakshi Temple).
+
+## Phase 3 Architecture — Audio, QR & Offline
+- **Bhashini TTS (`scripts/build-audio.mjs`):**
+  - Uses `BHASHINI_API_KEY` (and optional `BHASHINI_TTS_SERVICE_TA` / `BHASHINI_TTS_SERVICE_EN` / `BHASHINI_TTS_GENDER` / `AUDIO_FORMAT=opus|mp3`).
+  - Idempotent: skips existing files unless `--force` is passed. Compresses raw base64 WAV → Opus (`24k` mono) or MP3 (`32k` mono) via `ffmpeg`.
+  - Safe exit `0` when `BHASHINI_API_KEY` or `ffmpeg` is missing—never breaks `pnpm build`.
+  - `src/data/audio-manifest.json` tracks real generated files so `AudioGuide.tsx` never triggers broken `404` requests.
+- **Printable QR Sheet (`/qr`):**
+  - Uses build-time `qrcode` SVG rendering (zero runtime QR JS bundle).
+  - Reads `PUBLIC_SITE_URL`; if unset, shows a visible warning banner on `/qr` so `localhost` QR sheets are never accidentally printed for real-world use.
+- **Service Worker & Offline (`public/sw.js` + `src/lib/offline.ts`):**
+  - Caches app shell (`ula-shell-v1`) and user-saved place pages + manifest audio (`ula-saved-v1`).
+  - **Excludes** the ~1 MB lazy-loaded `maplibre-gl` chunk from precache, and **never** intercepts or caches `tile.openstreetmap.org` or OpenFreeMap tiles.
+  - Registered once in `BaseLayout.astro` (guarded against `<ClientRouter />` swap duplicates).
+- **Phase 4 Offline Map Decision (Cloudflare Limits):**
+  - Verified **Cloudflare Workers Static Assets** per-file limit: **25 MiB per file** (Free & Paid; 20,000 files Free / 100,000 Paid). Files > 25 MiB require Cloudflare R2.
+  - A focused regional **PMTiles** extract covering Madurai + Thanjavur (up to z14) is typically small enough to evaluate against the 25 MiB limit (or host on R2); we will decide between PMTiles vs. OpenFreeMap's user-triggered offline limits (max 3,000 tiles / 50 MB / 4 parallel threads) before Phase 4.
+
 ## Phase 2 Architecture & Map Provider Notes
 - **OpenFreeMap + MapLibre GL JS (online map only):**
   - Styles used: `https://tiles.openfreemap.org/styles/liberty` (light mode) and `https://tiles.openfreemap.org/styles/dark` (dark mode). No API key required.

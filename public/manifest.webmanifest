@@ -1,0 +1,17 @@
+{
+  "name": "Ula — Tamil Nadu Heritage Guide",
+  "short_name": "Ula",
+  "description": "Plan a short Tamil Nadu trip across Madurai and Thanjavur with offline saved places and printable QR guides.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#4E1F5C",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

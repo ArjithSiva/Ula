@@ -4,7 +4,7 @@
   "name_en": "Alagar Kovil (Kallazhagar Temple)",
   "name_ta": "அழகர் கோவில் (கள்ளழகர் திருக்கோயில்)",
   "category": "temple",
-  "coordinates": { "lat": 10.1917, "lng": 78.225 },
+  "coordinates": { "lat": 10.0741, "lng": 78.2144 },
   "visit_duration_minutes": 75,
   "hours": "6:00 AM – 12:30 PM, 3:30 PM – 7:30 PM (verify locally)",
   "entry_fee": "Free general entry; special darshan verify locally",
@@ -12,6 +12,6 @@
   "history_ta": "மதுரைக்கு வடகிழக்கே அழகர் மலை அடிவாரத்தில் அமைந்துள்ள பழமையான விஷ்ணு திருக்கோயில். 108 திவ்ய தேசங்களில் ஒன்றான இத்தலம் சித்திரைத் திருவிழாவில் முக்கிய இடம் பெறுகிறது.",
   "source": "https://en.wikipedia.org/wiki/Kallazhagar_temple",
   "checked_date": "2026-12-26",
-  "verify_notes": "Temple lies ~21 km northeast of central Madurai; verify afternoon reopening time and festival crowd schedules locally.",
+  "verify_notes": "Coordinates corrected from Wikipedia (10°04'27\"N 78°12'52\"E, ~20 km northeast of central Madurai). Verify afternoon reopening time and festival crowd schedules locally.",
   "audio": { "ta": null, "en": null }
 }
