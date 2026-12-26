@@ -92,6 +92,16 @@ const t2Day2Slugs = t2.days[1].stops.map((s) => s.place.slug);
 assert.ok(!t2Day2Slugs.includes('manora-fort'), 'Thanjavur Day 2 must not mix south-coast Manora Fort with Kumbakonam cluster');
 console.log('PASS: Thanjavur 2-day clusters Kumbakonam/Darasuram without mixing south-coast Manora Fort');
 
+// 6b. Feasibility metrics, coverability badge & Google Maps multi-stop URL
+assert.ok(m1.days[0].estTravelMinutes > 0, 'Madurai 1-day must estimate travel minutes between stops');
+assert.ok(m1.days[0].approxRoadKm >= m1.days[0].approxSpanKm, 'Estimated road km must be >= straight-line km');
+assert.equal(m1.days[0].totalTripMinutes, m1.days[0].totalVisitMinutes + m1.days[0].estTravelMinutes, 'totalTripMinutes sums visit + travel');
+assert.ok(['comfortable', 'tight', 'overpacked'].includes(m1.days[0].coverability), 'Valid coverability badge');
+assert.ok(m1.days[0].googleMapsDirectionsUrl.startsWith('https://www.google.com/maps/dir/?'), 'Multi-stop Google Maps directions URL');
+assert.ok(m1.days[0].crowdAdvisory && m1.days[0].crowdAdvisory.includes('high-crowd'), 'Crowd advisory present when high-crowd anchor is included');
+assert.ok(t2.days[1].coverability === 'tight' || t2.days[1].coverability === 'overpacked', 'Thanjavur Day 2 outskirts day trip flagged tight/overpacked');
+console.log('PASS: Feasibility estimates, coverability badges, crowd advisory & Google Maps URL');
+
 // 7. Sanity-check distances from anchor for all 30 places
 console.log('\n=== COORDINATE SANITY CHECK (distance from city anchor) ===');
 for (const [label, places] of [['madurai', madurai], ['thanjavur', thanjavur]]) {

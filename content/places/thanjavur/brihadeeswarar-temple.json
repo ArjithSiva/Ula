@@ -4,14 +4,53 @@
   "name_en": "Brihadeeswarar Temple (Big Temple)",
   "name_ta": "தஞ்சாவூர் பெருவுடையார் கோயில் (பெரிய கோயில்)",
   "category": "temple",
-  "coordinates": { "lat": 10.7828, "lng": 79.1318 },
+  "coordinates": {
+    "lat": 10.7828,
+    "lng": 79.1318
+  },
   "visit_duration_minutes": 120,
   "hours": "6:00 AM – 12:30 PM, 4:00 PM – 8:30 PM (daily; confirm festival changes)",
   "entry_fee": "Free",
   "history_en": "Completed in 1010 CE by Chola Emperor Raja Raja I, Brihadeeswarar Temple is a UNESCO World Heritage Site and one of the Great Living Chola Temples. It is celebrated for its towering granite vimana, monolithic Nandi, and Chola-era murals and inscriptions.",
   "history_ta": "கி.பி. 1010-இல் மாமன்னர் இராஜராஜ சோழனால் கட்டப்பட்ட யுனெஸ்கோ உலக பாரம்பரியச் சின்னம். வானளாவிய கருங்கல் விமானம், ஒரே கல்லால் செதுக்கப்பட்ட நந்தி மற்றும் சோழர் காலக் கல்வெட்டுகளுக்குப் புகழ்பெற்றது.",
   "source": "https://en.wikipedia.org/wiki/Brihadisvara_Temple",
-  "checked_date": "2026-12-26",
+  "checked_date": "2026-12-27",
   "verify_notes": "Confirm midday closure and special abhishekam timings locally.",
-  "audio": { "ta": null, "en": null }
+  "audio": {
+    "ta": null,
+    "en": null
+  },
+  "official_url": "https://thanjavur.nic.in/tourist-places/",
+  "best_time": "Early morning (6:00–9:00 AM) or late afternoon (4:30–7:00 PM) to avoid midday heat and closures.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Peak footfall in late afternoon (golden hour), weekends & holiday seasons."
+  },
+  "booking_links": [
+    {
+      "label": "TN HR&CE Temple Portal",
+      "url": "https://hrce.tn.gov.in",
+      "type": "darshan"
+    },
+    {
+      "label": "ASI Official Portal",
+      "url": "https://asi.nic.in",
+      "type": "ticket"
+    },
+    {
+      "label": "TTDC Official Tours & Stays",
+      "url": "https://ttdconline.com",
+      "type": "tour"
+    },
+    {
+      "label": "Thanjavur District Info",
+      "url": "https://thanjavur.nic.in/tourist-places/",
+      "type": "tour"
+    },
+    {
+      "label": "Directions in Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=10.7828,79.1318",
+      "type": "directions"
+    }
+  ]
 }

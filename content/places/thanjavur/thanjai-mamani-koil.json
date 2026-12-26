@@ -4,14 +4,48 @@
   "name_en": "Thanjai Mamani Koil",
   "name_ta": "தஞ்சை மாமணிக் கோயில்",
   "category": "temple",
-  "coordinates": { "lat": 10.8157, "lng": 79.1386 },
+  "coordinates": {
+    "lat": 10.8157,
+    "lng": 79.1386
+  },
   "visit_duration_minutes": 60,
   "hours": "verify locally",
   "entry_fee": "verify locally",
   "history_en": "A historic cluster of three neighboring Vishnu temples on the northern edge of Thanjavur—Neelamega Perumal, Manikundra Perumal, and Thanjaiyali Nagar—together counted among the 108 Divya Desams.",
   "history_ta": "தஞ்சாவூர் நகரின் வடக்கே அருகருகே அமைந்துள்ள மூன்று விஷ்ணு கோயில்களின் தொகுப்பு. இவை அனைத்தும் சேர்ந்து 108 திவ்ய தேசங்களில் ஒன்றாகப் போற்றப்படுகின்றன.",
   "source": "https://en.wikipedia.org/wiki/Thanjai_Mamani_Koil",
-  "checked_date": "2026-12-26",
+  "checked_date": "2026-12-27",
   "verify_notes": "Because it spans three adjacent shrines, confirm individual shrine opening times locally.",
-  "audio": { "ta": null, "en": null }
+  "audio": {
+    "ta": null,
+    "en": null
+  },
+  "official_url": "https://thanjavur.nic.in/tourist-places/",
+  "best_time": "Early morning (6:00–9:00 AM) or late afternoon (4:30–7:00 PM) to avoid midday heat and closures.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Quieter on weekday mornings; busier on weekends & festival days."
+  },
+  "booking_links": [
+    {
+      "label": "TN HR&CE Temple Portal",
+      "url": "https://hrce.tn.gov.in",
+      "type": "darshan"
+    },
+    {
+      "label": "TTDC Official Tours & Stays",
+      "url": "https://ttdconline.com",
+      "type": "tour"
+    },
+    {
+      "label": "Thanjavur District Info",
+      "url": "https://thanjavur.nic.in/tourist-places/",
+      "type": "tour"
+    },
+    {
+      "label": "Directions in Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=10.8157,79.1386",
+      "type": "directions"
+    }
+  ]
 }

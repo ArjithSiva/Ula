@@ -4,14 +4,48 @@
   "name_en": "Koodal Azhagar Temple",
   "name_ta": "கூடல் அழகர் கோயில்",
   "category": "temple",
-  "coordinates": { "lat": 9.93, "lng": 78.1 },
+  "coordinates": {
+    "lat": 9.93,
+    "lng": 78.1
+  },
   "visit_duration_minutes": 60,
   "hours": "verify locally",
   "entry_fee": "verify locally",
   "history_en": "An ancient Vishnu temple in Madurai counted among the 108 Divya Desams. Built in Dravidian style, its three-tiered sanctum uniquely houses Vishnu in seated, standing, and reclining postures.",
   "history_ta": "108 திவ்ய தேசங்களில் ஒன்றான மதுரையின் பழமையான விஷ்ணு கோயில். அமர்ந்த, நின்ற, கிடந்த ஆகிய மூன்று நிலைகளிலும் பெருமாள் அருள்பாலிப்பது இக்கோயிலின் தனிச்சிறப்பு.",
   "source": "https://en.wikipedia.org/wiki/Koodal_Azhagar_Temple",
-  "checked_date": "2026-12-26",
+  "checked_date": "2026-12-27",
   "verify_notes": "Confirm exact morning/evening darshan timings and special ticket fees locally.",
-  "audio": { "ta": null, "en": null }
+  "audio": {
+    "ta": null,
+    "en": null
+  },
+  "official_url": "https://madurai.nic.in/tourist-places/",
+  "best_time": "Early morning (6:00–9:00 AM) or late afternoon (4:30–7:00 PM) to avoid midday heat and closures.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Quieter on weekday mornings; busier on weekends & festival days."
+  },
+  "booking_links": [
+    {
+      "label": "TN HR&CE Temple Portal",
+      "url": "https://hrce.tn.gov.in",
+      "type": "darshan"
+    },
+    {
+      "label": "TTDC Official Tours & Stays",
+      "url": "https://ttdconline.com",
+      "type": "tour"
+    },
+    {
+      "label": "Madurai District Info",
+      "url": "https://madurai.nic.in/tourist-places/",
+      "type": "tour"
+    },
+    {
+      "label": "Directions in Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=9.93,78.1",
+      "type": "directions"
+    }
+  ]
 }

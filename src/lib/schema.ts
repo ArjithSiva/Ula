@@ -14,6 +14,17 @@ export const PlaceCategorySchema = z.enum([
   'heritage-hall',
 ]);
 
+export const BookingLinkSchema = z.object({
+  label: z.string().min(2),
+  url: z.string().url(),
+  type: z.enum(['darshan', 'ticket', 'tour', 'directions']),
+});
+
+export const TypicalCrowdSchema = z.object({
+  level: z.enum(['Low', 'Moderate', 'High']),
+  note: z.string().min(4),
+});
+
 export const PlaceSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   city: z.enum(['madurai', 'thanjavur']),
@@ -30,6 +41,10 @@ export const PlaceSchema = z.object({
   history_en: z.string().min(20),
   history_ta: z.string().min(5),
   source: z.string().url(),
+  official_url: z.string().url().optional(),
+  best_time: z.string().min(2).optional(),
+  typical_crowd: TypicalCrowdSchema.optional(),
+  booking_links: z.array(BookingLinkSchema).optional(),
   checked_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   verify_notes: z.string().optional(),
   audio: z.object({
@@ -41,6 +56,74 @@ export const PlaceSchema = z.object({
 export type Place = z.infer<typeof PlaceSchema>;
 export type PlaceCategory = z.infer<typeof PlaceCategorySchema>;
 export type CityId = Place['city'];
+export type BookingLink = z.infer<typeof BookingLinkSchema>;
+export type TypicalCrowd = z.infer<typeof TypicalCrowdSchema>;
+
+export const FoodItemSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  name_en: z.string().min(2),
+  name_ta: z.string().min(1),
+  type: z.enum(['dish', 'beverage', 'area-style']),
+  veg_note: z.string().min(2),
+  description_en: z.string().min(15),
+  where_to_look: z.string().min(4),
+  hours_note: z.string().min(4),
+  source: z.string().url(),
+  checked_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+});
+
+export const CityFoodSchema = z.object({
+  city: z.enum(['madurai', 'thanjavur']),
+  note: z.string().min(10),
+  items: z.array(FoodItemSchema).min(1),
+});
+
+export type FoodItem = z.infer<typeof FoodItemSchema>;
+export type CityFood = z.infer<typeof CityFoodSchema>;
+
+export const OFFICIAL_PORTALS: {
+  label: string;
+  url: string;
+  scope: 'all' | 'madurai' | 'thanjavur';
+  description: string;
+}[] = [
+  {
+    label: 'Madurai District Official Tourism',
+    url: 'https://madurai.nic.in/tourist-places/',
+    scope: 'madurai',
+    description: 'Official Madurai district administration guide to monuments and temple timings.',
+  },
+  {
+    label: 'Thanjavur District Official Tourism',
+    url: 'https://thanjavur.nic.in/tourist-places/',
+    scope: 'thanjavur',
+    description: 'Official Thanjavur district administration guide to heritage sites and libraries.',
+  },
+  {
+    label: 'TTDC Official Tours & Stays',
+    url: 'https://ttdconline.com',
+    scope: 'all',
+    description: 'Tamil Nadu Tourism Development Corporation (Hotel Tamil Nadu & guided tour packages).',
+  },
+  {
+    label: 'TN HR&CE Temple Services',
+    url: 'https://hrce.tn.gov.in',
+    scope: 'all',
+    description: 'Official Tamil Nadu temple portal for darshan registration, e-offerings, and notices.',
+  },
+  {
+    label: 'ASI Online Monument Tickets',
+    url: 'https://asi.payumoney.com/#/',
+    scope: 'all',
+    description: 'Archaeological Survey of India official e-ticket portal for centrally protected monuments.',
+  },
+  {
+    label: 'Tamil Nadu Tourism Portal',
+    url: 'https://www.tamilnadutourism.tn.gov.in/',
+    scope: 'all',
+    description: 'Department of Tourism, Government of Tamil Nadu official destination directory.',
+  },
+];
 
 export const CATEGORY_LABELS: Record<PlaceCategory, string> = {
   temple: 'Temple',

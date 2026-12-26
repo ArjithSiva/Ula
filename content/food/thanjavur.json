@@ -1,0 +1,42 @@
+{
+  "city": "thanjavur",
+  "note": "Curated Cauvery Delta culinary traditions—kept separate from monument routes. Verify shop hours and prices locally.",
+  "items": [
+    {
+      "slug": "degree-coffee",
+      "name_en": "Thanjavur / Kumbakonam Degree Coffee",
+      "name_ta": "தஞ்சாவூர் டிகிரி காபி",
+      "type": "beverage",
+      "veg_note": "Vegetarian (dairy)",
+      "description_en": "Strong South Indian filter coffee brewed from freshly roasted beans in a brass filter and frothed with rich, pure cow's milk—served hot in a davarah and tumbler.",
+      "where_to_look": "Traditional coffee stalls near Thanjavur Old Bus Stand, Palace Road & Kumbakonam",
+      "hours_note": "verify hours locally (morning and late afternoon peak)",
+      "source": "https://en.wikipedia.org/wiki/Indian_filter_coffee",
+      "checked_date": "2026-12-27"
+    },
+    {
+      "slug": "cauvery-delta-meals",
+      "name_en": "Traditional Banana-Leaf Meals",
+      "name_ta": "வாழை இலை சைவ உணவு",
+      "type": "area-style",
+      "veg_note": "Vegetarian (non-veg meals also available separately)",
+      "description_en": "Rice-bowl Cauvery Delta lunch featuring steamed Ponni rice, sambar, rasam, kootu, poriyal, appalam, curd, and sweet payasam served on a banana leaf.",
+      "where_to_look": "Classic vegetarian messes around Medical College Road & near Brihadeeswarar Temple",
+      "hours_note": "verify hours locally (standard lunch service ~12:00 PM – 3:00 PM)",
+      "source": "https://en.wikipedia.org/wiki/Tamil_cuisine",
+      "checked_date": "2026-12-27"
+    },
+    {
+      "slug": "delta-tiffin-pongal",
+      "name_en": "Delta Tiffin & Pongal Breakfast",
+      "name_ta": "வெண் பொங்கல் & டிபன்",
+      "type": "dish",
+      "veg_note": "Vegetarian",
+      "description_en": "Comforting breakfast of ghee-tempered Ven Pongal (rice and moong dal with black pepper, cumin, and curry leaves) paired with medu vada and coconut chutney.",
+      "where_to_look": "Morning tiffin rooms around Gandhiji Road & Big Temple approach",
+      "hours_note": "verify hours locally (early morning to ~10:30 AM)",
+      "source": "https://en.wikipedia.org/wiki/Pongal_(dish)",
+      "checked_date": "2026-12-27"
+    }
+  ]
+}

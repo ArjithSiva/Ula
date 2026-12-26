@@ -80,6 +80,8 @@ export interface PlannedStop {
   needsVerifyFee: boolean;
 }
 
+export type CoverabilityLevel = 'comfortable' | 'tight' | 'overpacked';
+
 export interface PlannedDay {
   dayNumber: number;
   title: string;
@@ -87,6 +89,13 @@ export interface PlannedDay {
   stops: PlannedStop[];
   totalVisitMinutes: number;
   approxSpanKm: number;
+  approxRoadKm: number;
+  estTravelMinutes: number;
+  totalTripMinutes: number;
+  coverability: CoverabilityLevel;
+  coverabilityLabel: string;
+  crowdAdvisory: string | null;
+  googleMapsDirectionsUrl: string;
   verifyHoursCount: number;
   verifyFeeCount: number;
   freeCount: number;
@@ -162,13 +171,44 @@ function needsVerify(text: string): boolean {
   return text.toLowerCase().includes('verify locally');
 }
 
+function estimateHopTravelMinutes(km: number): number {
+  const roadKm = km * 1.35;
+  if (km < 0.8) return Math.max(8, Math.round(roadKm * 12) + 5); // walk + buffer
+  if (km < 4) return Math.max(12, Math.round((roadKm / 18) * 60) + 8); // city auto + buffer
+  if (km < 15) return Math.round((roadKm / 26) * 60) + 10; // local cab/bus + buffer
+  return Math.round((roadKm / 38) * 60) + 15; // highway/day-trip drive + buffer
+}
+
+export function buildGoogleMapsDayUrl(stops: PlannedStop[]): string {
+  if (stops.length === 0) return 'https://www.google.com/maps';
+  const fmt = (p: Place) => `${p.coordinates.lat},${p.coordinates.lng}`;
+  if (stops.length === 1) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fmt(stops[0].place))}`;
+  }
+  const origin = fmt(stops[0].place);
+  const destination = fmt(stops[stops.length - 1].place);
+  const middle = stops.slice(1, -1).map((s) => fmt(s.place));
+  const params = new URLSearchParams({
+    api: '1',
+    origin,
+    destination,
+    travelmode: 'driving',
+  });
+  if (middle.length > 0) {
+    params.set('waypoints', middle.join('|'));
+  }
+  return `https://www.google.com/maps/dir/?${params.toString()}`;
+}
+
 function buildDayFromStops(dayNumber: number, places: Place[]): PlannedDay {
   let prev: Place | null = null;
   let totalVisitMinutes = 0;
   let approxSpanKm = 0;
+  let estTravelMinutes = 0;
   let verifyHoursCount = 0;
   let verifyFeeCount = 0;
   let freeCount = 0;
+  let highCrowdCount = 0;
   let hasCore = false;
   let hasOutskirts = false;
 
@@ -178,7 +218,10 @@ function buildDayFromStops(dayNumber: number, places: Place[]): PlannedDay {
     else hasOutskirts = true;
 
     const dist = prev ? haversineKm(prev.coordinates, place.coordinates) : null;
-    if (dist !== null) approxSpanKm += dist;
+    if (dist !== null) {
+      approxSpanKm += dist;
+      estTravelMinutes += estimateHopTravelMinutes(dist);
+    }
     totalVisitMinutes += place.visit_duration_minutes;
 
     const vHours = needsVerify(place.hours);
@@ -186,6 +229,7 @@ function buildDayFromStops(dayNumber: number, places: Place[]): PlannedDay {
     if (vHours) verifyHoursCount++;
     if (vFee) verifyFeeCount++;
     if (isFeeFree(place.entry_fee)) freeCount++;
+    if (place.typical_crowd?.level === 'High') highCrowdCount++;
 
     prev = place;
     return {
@@ -197,6 +241,29 @@ function buildDayFromStops(dayNumber: number, places: Place[]): PlannedDay {
       needsVerifyFee: vFee,
     };
   });
+
+  const approxRoadKm = approxSpanKm * 1.35;
+  const totalTripMinutes = totalVisitMinutes + estTravelMinutes;
+
+  let coverability: CoverabilityLevel;
+  let coverabilityLabel: string;
+  if (totalTripMinutes <= 360) {
+    coverability = 'comfortable';
+    coverabilityLabel = 'Comfortably coverable';
+  } else if (totalTripMinutes <= 495) {
+    coverability = 'tight';
+    coverabilityLabel = 'Full day (tight)';
+  } else {
+    coverability = 'overpacked';
+    coverabilityLabel = 'Overpacked — consider removing a stop or adding a day';
+  }
+
+  let crowdAdvisory: string | null = null;
+  if (highCrowdCount >= 2) {
+    crowdAdvisory = `${highCrowdCount} typically high-crowd stops share this day — start early (before 8:30 AM) and allow queue buffer.`;
+  } else if (highCrowdCount === 1) {
+    crowdAdvisory = 'Includes 1 typically high-crowd landmark — visit early morning or late afternoon if possible.';
+  }
 
   const zoneSummary: PlannedDay['zoneSummary'] =
     hasCore && hasOutskirts ? 'mixed' : hasOutskirts ? 'day-trip' : 'core';
@@ -215,6 +282,13 @@ function buildDayFromStops(dayNumber: number, places: Place[]): PlannedDay {
     stops,
     totalVisitMinutes,
     approxSpanKm,
+    approxRoadKm,
+    estTravelMinutes,
+    totalTripMinutes,
+    coverability,
+    coverabilityLabel,
+    crowdAdvisory,
+    googleMapsDirectionsUrl: buildGoogleMapsDayUrl(stops),
     verifyHoursCount,
     verifyFeeCount,
     freeCount,

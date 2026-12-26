@@ -86,6 +86,20 @@ const audioEntry = manifestFiles[`${place.city}/${place.slug}`] ?? { ta: null, e
           {place.coordinates.lat.toFixed(4)}° N, {place.coordinates.lng.toFixed(4)}° E
         </strong>
       </div>
+      {place.best_time && (
+        <div class="fact-card">
+          <span class="fact-label">Best Time to Visit</span>
+          <strong class="fact-value">{place.best_time}</strong>
+        </div>
+      )}
+      {place.typical_crowd && (
+        <div class="fact-card">
+          <span class="fact-label">Crowd · Typical (not live)</span>
+          <strong class="fact-value">
+            {place.typical_crowd.level} — <span class="crowd-note-inline">{place.typical_crowd.note}</span>
+          </strong>
+        </div>
+      )}
     </section>
 
     <section class="story-grid">
@@ -114,12 +128,39 @@ const audioEntry = manifestFiles[`${place.city}/${place.slug}`] ?? { ta: null, e
       />
     </section>
 
+    {place.booking_links && place.booking_links.length > 0 && (
+      <section class="portals-box no-print" aria-label="Official portals and booking links">
+        <h2>Official Portals &amp; Directions</h2>
+        <p class="portals-sub">
+          External links open official government portals or Google Maps directly (no tracking).
+        </p>
+        <div class="portal-links">
+          {place.booking_links.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={`portal-pill portal-${link.type}`}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
     <section class="source-box">
       <h2>Source &amp; Verification</h2>
       <p>
         <strong>Reference:</strong>{' '}
         <a href={place.source} target="_blank" rel="noopener noreferrer">{place.source}</a>
       </p>
+      {place.official_url && (
+        <p>
+          <strong>Official portal:</strong>{' '}
+          <a href={place.official_url} target="_blank" rel="noopener noreferrer">{place.official_url}</a>
+        </p>
+      )}
       <p>
         <strong>Checked date:</strong> {place.checked_date}
       </p>
@@ -448,13 +489,64 @@ const audioEntry = manifestFiles[`${place.city}/${place.slug}`] ?? { ta: null, e
   }
 
   :global(.speed-select) {
-    padding: 0.3rem 0.45rem;
+    padding: 0.32rem 1.9rem 0.32rem 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  .crowd-note-inline {
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .portals-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.05rem 1.15rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .portals-box h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .portals-sub {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .portal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .portal-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.78rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
     background: var(--bg);
     color: var(--ink);
-    font-size: 0.8rem;
-    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.83rem;
+    font-weight: 700;
+    transition: border-color var(--dur-fast) var(--ease-snappy),
+      background-color var(--dur-fast) var(--ease-snappy);
+  }
+
+  .portal-pill:hover {
+    border-color: var(--purple);
+    background: var(--purple-soft);
+    color: var(--purple);
+  }
+
+  .portal-directions {
+    border-color: var(--vermilion);
+    color: var(--vermilion);
   }
 
   .audio-placeholder h2,

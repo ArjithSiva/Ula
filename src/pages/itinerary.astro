@@ -14,7 +14,7 @@ const allPlaces = loadAllPlaces();
     <div class="container">
       <p class="eyebrow">
         <span class="eyebrow-dot" aria-hidden="true"></span>
-        Phase 2 · Deterministic Route &amp; Map
+        V1.1 · Feasibility Planner &amp; Map
       </p>
       <h1>Build Your Itinerary</h1>
       <p class="lead">
@@ -75,7 +75,6 @@ const allPlaces = loadAllPlaces();
   :global(.planner-controls) {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-top: 4px solid var(--purple);
     border-radius: var(--radius-md);
     padding: 1.15rem;
     margin-bottom: 1.25rem;
@@ -106,14 +105,6 @@ const allPlaces = loadAllPlaces();
 
   :global(.control-select) {
     width: 100%;
-    padding: 0.55rem 0.7rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-strong);
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 0.92rem;
-    font-weight: 600;
   }
 
   :global(.interests-fieldset) {
@@ -560,11 +551,148 @@ const allPlaces = loadAllPlaces();
     color: var(--vermilion);
   }
 
+  /* Feasibility Summary Box */
+  :global(.feasibility-box) {
+    background: var(--surface-elevated);
+    border-inline: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  :global(.feasibility-top) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  :global(.cover-badge) {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.22rem 0.55rem;
+    border-radius: var(--radius-pill);
+  }
+
+  :global(.cover-comfortable) {
+    background: var(--badge-ok-bg);
+    color: var(--badge-ok-ink);
+  }
+
+  :global(.cover-tight) {
+    background: var(--badge-verify-bg);
+    color: var(--badge-verify-ink);
+  }
+
+  :global(.cover-overpacked) {
+    background: var(--badge-warn-bg);
+    color: var(--badge-warn-ink);
+  }
+
+  :global(.feasibility-total) {
+    font-size: 0.82rem;
+    color: var(--ink);
+  }
+
+  :global(.maps-route-btn) {
+    margin-left: auto;
+    padding: 0.34rem 0.68rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--vermilion);
+    background: var(--bg);
+    color: var(--vermilion);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  :global(.maps-route-btn:hover) {
+    background: var(--vermilion);
+    color: var(--on-vermilion);
+  }
+
+  :global(.crowd-advisory) {
+    font-size: 0.8rem;
+    color: var(--ink);
+  }
+
+  :global(.feasibility-disclaimer) {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  :global(.badge-crowd) {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.18rem 0.48rem;
+    border-radius: var(--radius-sm);
+    background: var(--purple-soft);
+    color: var(--purple);
+  }
+
+  :global(.stop-best-time) {
+    margin-top: 0.38rem;
+    font-size: 0.79rem;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  /* Official Portals Hub */
+  :global(.portals-hub) {
+    margin-top: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1.1rem;
+  }
+
+  :global(.portals-hub summary) {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  :global(.portals-hub-note) {
+    margin-top: 0.45rem;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  :global(.portals-hub-grid) {
+    list-style: none;
+    padding: 0;
+    margin: 0.85rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.75rem;
+  }
+
+  :global(.portal-hub-card) {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.85rem;
+  }
+
+  :global(.portal-hub-card a) {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  :global(.portal-hub-card p) {
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
   /* MapLibre Shell */
   :global(.map-shell) {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-top: 4px solid var(--vermilion);
     border-radius: var(--radius-md);
     overflow: hidden;
     box-shadow: var(--shadow-sm);

@@ -1,0 +1,54 @@
+{
+  "city": "madurai",
+  "note": "Curated regional dishes and culinary traditions—kept separate from monument routes. Verify shop hours, prices, and hygiene locally.",
+  "items": [
+    {
+      "slug": "jigarthanda",
+      "name_en": "Madurai Jigarthanda",
+      "name_ta": "மதுரை ஜிகர்தண்டா",
+      "type": "beverage",
+      "veg_note": "Vegetarian (dairy)",
+      "description_en": "Signature cold dessert drink layered with almond gum (badam pisin), nannari syrup, thickened reduced milk, and ice cream—popular especially in warm afternoons and evenings.",
+      "where_to_look": "Traditional stalls around East Marret Street & Vilakkuthoon area",
+      "hours_note": "verify hours locally (typically afternoon to late evening)",
+      "source": "https://www.thehindu.com/news/cities/Madurai/",
+      "checked_date": "2026-12-27"
+    },
+    {
+      "slug": "kari-dosa",
+      "name_en": "Madurai Kari Dosa",
+      "name_ta": "மதுரை கறி தோசை",
+      "type": "dish",
+      "veg_note": "Non-vegetarian (mutton & egg)",
+      "description_en": "Thick dosa layered with spiced minced mutton (kari) and egg, cooked together on a hot griddle. One of Madurai's best-known late-evening specialties.",
+      "where_to_look": "Legacy messes in Simmakkal & central Madurai",
+      "hours_note": "verify hours locally (many messes serve lunch and dinner slots)",
+      "source": "https://en.wikipedia.org/wiki/Madurai#Cuisine",
+      "checked_date": "2026-12-27"
+    },
+    {
+      "slug": "madurai-idli-sambar",
+      "name_en": "Soft Madurai Idli & Chutneys",
+      "name_ta": "மதுரை இட்லி & சட்னி",
+      "type": "dish",
+      "veg_note": "Vegetarian",
+      "description_en": "Steamed rice-and-lentil cakes known locally for their pillowy texture, served with multiple chutneys and spiced sambar—ideal before early morning temple visits.",
+      "where_to_look": "Tiffin eateries near Meenakshi Amman Temple streets & West Masi Street",
+      "hours_note": "verify hours locally (morning & night tiffin windows)",
+      "source": "https://en.wikipedia.org/wiki/Madurai#Cuisine",
+      "checked_date": "2026-12-27"
+    },
+    {
+      "slug": "paruthi-paal",
+      "name_en": "Paruthi Paal (Cottonseed Milk)",
+      "name_ta": "பருத்திப் பால்",
+      "type": "beverage",
+      "veg_note": "Vegetarian (dairy-free traditional drink)",
+      "description_en": "Warm traditional drink made from cottonseed extract, rice flour, palm jaggery, dry ginger, and cardamom—commonly sold from evening pushcarts.",
+      "where_to_look": "Evening street carts around old Madurai town",
+      "hours_note": "verify hours locally (typically early evening onward)",
+      "source": "https://en.wikipedia.org/wiki/Paruthi_paal",
+      "checked_date": "2026-12-27"
+    }
+  ]
+}

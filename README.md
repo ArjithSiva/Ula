@@ -3,8 +3,8 @@
 Plan a short Tamil Nadu trip and hear a guide at each place. **No accounts, no database.**
 
 > Source of truth: [`ULA_PLAN_v2.md`](./ULA_PLAN_v2.md)  
-> Current status: **Phase 4 — Deployed live on Cloudflare Workers with Static Assets**  
-> Live URL: **https://ula-tamil-nadu-guide.sec24ci016.workers.dev**
+> Current status: **V1.1 — Live on Cloudflare Workers with Static Assets**  
+> Live URL: **https://ula-tamil-nadu-guide.sec24ci016.workers.dev** (`e115af07-a1df-41e1-b156-d69d55c87728`)
 
 ## Stack
 - **Framework:** Astro 5 (static output) + pure Preact + TypeScript

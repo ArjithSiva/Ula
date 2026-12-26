@@ -4,14 +4,48 @@
   "name_en": "Pazhamudircholai Murugan Temple",
   "name_ta": "பழமுதிர்சோலை முருகன் கோயில்",
   "category": "temple",
-  "coordinates": { "lat": 10.0942, "lng": 78.2233 },
+  "coordinates": {
+    "lat": 10.0942,
+    "lng": 78.2233
+  },
   "visit_duration_minutes": 60,
   "hours": "5:30 AM – 1:00 PM, 4:00 PM – 9:00 PM (verify locally)",
   "entry_fee": "Free general entry; uphill shuttle verify locally",
   "history_en": "Situated higher up the lush Alagar Hills above Kallazhagar Temple, Pazhamudircholai is revered as one of the six sacred abodes (Arupadaiveedu) of Lord Murugan, surrounded by dense forest.",
   "history_ta": "அழகர் மலை உச்சியில் பசுமையான காட்டுப் பகுதியில் அமைந்துள்ள முருகனின் ஆறுபடை வீடுகளில் ஒன்றான பழமுதிர்சோலை திருக்கோயில்.",
   "source": "https://en.wikipedia.org/wiki/Pazhamudircholai_Murugan_temple",
-  "checked_date": "2026-12-26",
+  "checked_date": "2026-12-27",
   "verify_notes": "Coordinates corrected from Wikipedia (10°05'39\"N 78°13'24\"E). Verify uphill temple bus/shuttle fare and hours locally.",
-  "audio": { "ta": null, "en": null }
+  "audio": {
+    "ta": null,
+    "en": null
+  },
+  "official_url": "https://madurai.nic.in/tourist-places/",
+  "best_time": "Early morning (6:00–9:00 AM) or late afternoon (4:30–7:00 PM) to avoid midday heat and closures.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier on weekends and Murugan festival days; calm on weekday mornings."
+  },
+  "booking_links": [
+    {
+      "label": "TN HR&CE Temple Portal",
+      "url": "https://hrce.tn.gov.in",
+      "type": "darshan"
+    },
+    {
+      "label": "TTDC Official Tours & Stays",
+      "url": "https://ttdconline.com",
+      "type": "tour"
+    },
+    {
+      "label": "Madurai District Info",
+      "url": "https://madurai.nic.in/tourist-places/",
+      "type": "tour"
+    },
+    {
+      "label": "Directions in Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=10.0942,78.2233",
+      "type": "directions"
+    }
+  ]
 }

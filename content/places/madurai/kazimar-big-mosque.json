@@ -4,14 +4,43 @@
   "name_en": "Kazimar Big Mosque & Maqbara",
   "name_ta": "காஜிமார் பெரிய பள்ளிவாசல் & மக்பரா",
   "category": "mosque-dargah",
-  "coordinates": { "lat": 9.9128, "lng": 78.1142 },
+  "coordinates": {
+    "lat": 9.9128,
+    "lng": 78.1142
+  },
   "visit_duration_minutes": 45,
   "hours": "verify locally",
   "entry_fee": "verify locally",
   "history_en": "Constructed in the 13th century, Kazimar Big Mosque is recognized as one of the oldest mosques in Madurai. Its adjoining Maqbara houses the tombs of revered Sufi saints and scholars.",
   "history_ta": "13-ஆம் நூற்றாண்டில் கட்டப்பட்ட மதுரையின் பழமையான பள்ளிவாசல்களில் ஒன்றான காஜிமார் பெரிய பள்ளிவாசல். இதனுடன் இணைந்த மக்பராவில் சூஃபி ஞானிகளின் அடக்கஸ்தலங்கள் உள்ளன.",
   "source": "https://en.wikipedia.org/wiki/Kazimar_Big_Mosque",
-  "checked_date": "2026-12-26",
+  "checked_date": "2026-12-27",
   "verify_notes": "Active place of worship; verify visitor hours outside prayer times and dress code locally.",
-  "audio": { "ta": null, "en": null }
+  "audio": {
+    "ta": null,
+    "en": null
+  },
+  "official_url": "https://madurai.nic.in/tourist-places/",
+  "best_time": "Morning or late afternoon for cooler weather and comfortable walking.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Generally relaxed outside local festival days."
+  },
+  "booking_links": [
+    {
+      "label": "TTDC Official Tours & Stays",
+      "url": "https://ttdconline.com",
+      "type": "tour"
+    },
+    {
+      "label": "Madurai District Info",
+      "url": "https://madurai.nic.in/tourist-places/",
+      "type": "tour"
+    },
+    {
+      "label": "Directions in Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=9.9128,78.1142",
+      "type": "directions"
+    }
+  ]
 }

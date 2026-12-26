@@ -4,14 +4,53 @@
   "name_en": "Gangaikonda Cholapuram Temple",
   "name_ta": "கங்கைகொண்ட சோழபுரம் கோயில்",
   "category": "temple",
-  "coordinates": { "lat": 11.2064, "lng": 79.4483 },
+  "coordinates": {
+    "lat": 11.2064,
+    "lng": 79.4483
+  },
   "visit_duration_minutes": 90,
   "hours": "verify locally",
   "entry_fee": "Free (verify locally)",
   "history_en": "Built in 1035 CE by Rajendra Chola I as the royal temple of his new capital, Gangaikonda Cholapuram is the third Great Living Chola Temple UNESCO site. Its gracefully curved vimana complements the monumental Brihadeeswarar tower.",
   "history_ta": "கி.பி. 1035-இல் இராஜேந்திர சோழனால் கட்டப்பட்ட யுனெஸ்கோ உலக பாரம்பரியச் சின்னம். வளைந்த வடிவமைப்பு கொண்ட இதன் விமானம் சோழர் கட்டிடக்கலையின் உச்சம்.",
   "source": "https://en.wikipedia.org/wiki/Gangaikonda_Cholapuram",
-  "checked_date": "2026-12-26",
+  "checked_date": "2026-12-27",
   "verify_notes": "Located in Ariyalur district (~70 km northeast of Thanjavur); common day-trip extension from Thanjavur.",
-  "audio": { "ta": null, "en": null }
+  "audio": {
+    "ta": null,
+    "en": null
+  },
+  "official_url": "https://thanjavur.nic.in/tourist-places/",
+  "best_time": "Early morning (6:00–9:00 AM) or late afternoon (4:30–7:00 PM) to avoid midday heat and closures.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Generally peaceful except on major Shiva festival days & long weekends."
+  },
+  "booking_links": [
+    {
+      "label": "TN HR&CE Temple Portal",
+      "url": "https://hrce.tn.gov.in",
+      "type": "darshan"
+    },
+    {
+      "label": "ASI Official Portal",
+      "url": "https://asi.nic.in",
+      "type": "ticket"
+    },
+    {
+      "label": "TTDC Official Tours & Stays",
+      "url": "https://ttdconline.com",
+      "type": "tour"
+    },
+    {
+      "label": "Thanjavur District Info",
+      "url": "https://thanjavur.nic.in/tourist-places/",
+      "type": "tour"
+    },
+    {
+      "label": "Directions in Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=11.2064,79.4483",
+      "type": "directions"
+    }
+  ]
 }

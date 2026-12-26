@@ -2,10 +2,13 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CityDirectory from '@/components/CityDirectory';
 import { loadCityPlaces } from '@/lib/places';
+import { loadCityFood } from '@/lib/food';
 import { CITY_META } from '@/lib/schema';
 
 const maduraiPlaces = loadCityPlaces('madurai');
 const thanjavurPlaces = loadCityPlaces('thanjavur');
+const maduraiFood = loadCityFood('madurai');
+const thanjavurFood = loadCityFood('thanjavur');
 ---
 
 <BaseLayout
@@ -17,7 +20,7 @@ const thanjavurPlaces = loadCityPlaces('thanjavur');
       <div class="hero-copy tier-reveal">
         <p class="eyebrow">
           <span class="eyebrow-dot" aria-hidden="true"></span>
-          Phase 1 · Place Directory &amp; Sources
+          V1.1 · Heritage Directory, Planner &amp; Offline Guide
         </p>
         <h1 class="hero-title">
           Plan a short Tamil Nadu trip.
@@ -35,18 +38,18 @@ const thanjavurPlaces = loadCityPlaces('thanjavur');
         </div>
       </div>
 
-      <aside class="hero-tiers tier-reveal" aria-label="Upcoming phases">
+      <aside class="hero-tiers tier-reveal" aria-label="Included in Ula">
         <div class="mini-tier mini-tier-1">
-          <span class="mini-label">Now</span>
-          <strong>30 verified places</strong>
+          <span class="mini-label">Curated Data</span>
+          <strong>30 verified places &amp; food notes</strong>
         </div>
         <div class="mini-tier mini-tier-2">
-          <span class="mini-label">Phase 2</span>
-          <strong>Itinerary builder &amp; map</strong>
+          <span class="mini-label">Planner</span>
+          <strong>Feasibility estimates &amp; map</strong>
         </div>
         <div class="mini-tier mini-tier-3">
-          <span class="mini-label">Phase 3</span>
-          <strong>Tamil/English audio, QR &amp; offline</strong>
+          <span class="mini-label">Offline-ready</span>
+          <strong>Saved places &amp; printable QR</strong>
         </div>
       </aside>
     </div>
@@ -60,6 +63,28 @@ const thanjavurPlaces = loadCityPlaces('thanjavur');
         <p class="section-desc">{CITY_META.madurai.tagline}</p>
       </div>
       <CityDirectory client:load city="madurai" places={maduraiPlaces} />
+      {maduraiFood && (
+        <div class="food-section">
+          <h3 class="food-heading">Local Food Traditions · Madurai</h3>
+          <p class="food-note">{maduraiFood.note}</p>
+          <ul class="food-grid">
+            {maduraiFood.items.map((item) => (
+              <li class="food-card">
+                <div class="food-top">
+                  <span class="cat-tag">{item.type === 'beverage' ? 'Beverage' : item.type === 'area-style' ? 'Dining Style' : 'Dish'}</span>
+                  <span class="duration">{item.veg_note}</span>
+                </div>
+                <h4 class="food-title">{item.name_en}</h4>
+                <p class="card-ta tamil" lang="ta">{item.name_ta}</p>
+                <p class="food-desc">{item.description_en}</p>
+                <p class="food-where"><strong>Look around:</strong> {item.where_to_look}</p>
+                <p class="food-hours">{item.hours_note}</p>
+                <a class="food-src" href={item.source} target="_blank" rel="noopener noreferrer">Source ({item.checked_date})</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 
@@ -71,6 +96,28 @@ const thanjavurPlaces = loadCityPlaces('thanjavur');
         <p class="section-desc">{CITY_META.thanjavur.tagline}</p>
       </div>
       <CityDirectory client:load city="thanjavur" places={thanjavurPlaces} />
+      {thanjavurFood && (
+        <div class="food-section">
+          <h3 class="food-heading">Local Food Traditions · Thanjavur</h3>
+          <p class="food-note">{thanjavurFood.note}</p>
+          <ul class="food-grid">
+            {thanjavurFood.items.map((item) => (
+              <li class="food-card">
+                <div class="food-top">
+                  <span class="cat-tag">{item.type === 'beverage' ? 'Beverage' : item.type === 'area-style' ? 'Dining Style' : 'Dish'}</span>
+                  <span class="duration">{item.veg_note}</span>
+                </div>
+                <h4 class="food-title">{item.name_en}</h4>
+                <p class="card-ta tamil" lang="ta">{item.name_ta}</p>
+                <p class="food-desc">{item.description_en}</p>
+                <p class="food-where"><strong>Look around:</strong> {item.where_to_look}</p>
+                <p class="food-hours">{item.hours_note}</p>
+                <a class="food-src" href={item.source} target="_blank" rel="noopener noreferrer">Source ({item.checked_date})</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 </BaseLayout>
@@ -343,7 +390,6 @@ const thanjavurPlaces = loadCityPlaces('thanjavur');
   :global(.tier-card) {
     background: var(--bg);
     border: 1px solid var(--border);
-    border-top: 4px solid var(--vermilion);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
     transition: transform var(--dur-fast) var(--ease-snappy),
@@ -351,17 +397,11 @@ const thanjavurPlaces = loadCityPlaces('thanjavur');
       border-color var(--dur-fast) var(--ease-snappy);
   }
 
-  :global(.tier-card:nth-child(3n+2)) {
-    border-top-color: var(--turmeric);
-  }
-
-  :global(.tier-card:nth-child(3n)) {
-    border-top-color: var(--purple);
-  }
-
-  :global(.tier-card:hover) {
+  :global(.tier-card:hover),
+  :global(.tier-card:focus-within) {
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
   }
 
   :global(.card-link) {
@@ -409,8 +449,10 @@ const thanjavurPlaces = loadCityPlaces('thanjavur');
     margin-top: auto;
     padding-top: 0.65rem;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 0.4rem;
   }
 
   :global(.badge-verify),
@@ -431,9 +473,86 @@ const thanjavurPlaces = loadCityPlaces('thanjavur');
     color: var(--badge-ok-ink);
   }
 
-  :global(.card-arrow) {
-    color: var(--vermilion);
-    font-weight: 700;
+  :global(.crowd-chip) {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  /* Curated Local Food Section */
+  .food-section {
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed var(--border-strong);
+  }
+
+  .food-heading {
+    font-size: 1.3rem;
+    color: var(--ink);
+  }
+
+  .food-note {
+    margin-top: 0.3rem;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    max-width: 65ch;
+  }
+
+  .food-grid {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 640px) {
+    .food-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .food-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .food-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .food-title {
     font-size: 1.05rem;
+    color: var(--ink);
+  }
+
+  .food-desc {
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  .food-where,
+  .food-hours {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .food-src {
+    margin-top: auto;
+    padding-top: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 600;
   }
 </style>

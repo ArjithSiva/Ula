@@ -4,14 +4,53 @@
   "name_en": "Airavatesvara Temple (Darasuram)",
   "name_ta": "ஐராவதேசுவரர் கோயில் (தாராசுரம்)",
   "category": "temple",
-  "coordinates": { "lat": 10.9484, "lng": 79.3567 },
+  "coordinates": {
+    "lat": 10.9484,
+    "lng": 79.3567
+  },
   "visit_duration_minutes": 90,
   "hours": "verify locally",
   "entry_fee": "Free (verify locally)",
   "history_en": "Built in the 12th century by Rajaraja Chola II at Darasuram near Kumbakonam, Airavatesvara Temple is part of UNESCO's Great Living Chola Temples. It is prized for its chariot-shaped mandapam, musical stone steps, and miniature frieze carvings.",
   "history_ta": "12-ஆம் நூற்றாண்டில் இரண்டாம் இராஜராஜ சோழனால் கட்டப்பட்ட யுனெஸ்கோ உலக பாரம்பரியச் சின்னம். தேர் வடிவ மண்டபம், இசைப் படிகள் மற்றும் நுட்பமான சிற்ப வேலைப்பாடுகளுக்காகப் புகழ்பெற்றது.",
   "source": "https://en.wikipedia.org/wiki/Airavatesvara_Temple",
-  "checked_date": "2026-12-26",
+  "checked_date": "2026-12-27",
   "verify_notes": "Located in Darasuram (~35 km northeast of Thanjavur town). Confirm daily hours locally.",
-  "audio": { "ta": null, "en": null }
+  "audio": {
+    "ta": null,
+    "en": null
+  },
+  "official_url": "https://thanjavur.nic.in/tourist-places/",
+  "best_time": "Early morning (6:00–9:00 AM) or late afternoon (4:30–7:00 PM) to avoid midday heat and closures.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Quieter than Brihadeeswarar Temple; morning light is best for carvings."
+  },
+  "booking_links": [
+    {
+      "label": "TN HR&CE Temple Portal",
+      "url": "https://hrce.tn.gov.in",
+      "type": "darshan"
+    },
+    {
+      "label": "ASI Official Portal",
+      "url": "https://asi.nic.in",
+      "type": "ticket"
+    },
+    {
+      "label": "TTDC Official Tours & Stays",
+      "url": "https://ttdconline.com",
+      "type": "tour"
+    },
+    {
+      "label": "Thanjavur District Info",
+      "url": "https://thanjavur.nic.in/tourist-places/",
+      "type": "tour"
+    },
+    {
+      "label": "Directions in Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=10.9484,79.3567",
+      "type": "directions"
+    }
+  ]
 }

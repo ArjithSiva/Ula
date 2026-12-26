@@ -2,6 +2,17 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
 
+const BookingLinkSchema = z.object({
+  label: z.string().min(2),
+  url: z.string().url(),
+  type: z.enum(['darshan', 'ticket', 'tour', 'directions']),
+});
+
+const TypicalCrowdSchema = z.object({
+  level: z.enum(['Low', 'Moderate', 'High']),
+  note: z.string().min(4),
+});
+
 const PlaceSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   city: z.enum(['madurai', 'thanjavur']),
@@ -30,12 +41,35 @@ const PlaceSchema = z.object({
   history_en: z.string().min(20),
   history_ta: z.string().min(5),
   source: z.string().url(),
+  official_url: z.string().url().optional(),
+  best_time: z.string().min(2).optional(),
+  typical_crowd: TypicalCrowdSchema.optional(),
+  booking_links: z.array(BookingLinkSchema).optional(),
   checked_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   verify_notes: z.string().optional(),
   audio: z.object({
     ta: z.string().nullable(),
     en: z.string().nullable(),
   }),
+});
+
+const FoodItemSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  name_en: z.string().min(2),
+  name_ta: z.string().min(1),
+  type: z.enum(['dish', 'beverage', 'area-style']),
+  veg_note: z.string().min(2),
+  description_en: z.string().min(15),
+  where_to_look: z.string().min(4),
+  hours_note: z.string().min(4),
+  source: z.string().url(),
+  checked_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+});
+
+const CityFoodSchema = z.object({
+  city: z.enum(['madurai', 'thanjavur']),
+  note: z.string().min(10),
+  items: z.array(FoodItemSchema).min(1),
 });
 
 const cities = ['madurai', 'thanjavur'];
@@ -90,12 +124,36 @@ for (const city of cities) {
   console.log(`City "${city}": ${files.length} place JSON files checked.`);
 }
 
+// Validate curated regional food JSON files
+let foodTotal = 0;
+for (const city of cities) {
+  const foodPath = join(process.cwd(), 'content', 'food', `${city}.json`);
+  if (!existsSync(foodPath)) {
+    console.error(`ERROR: Missing food JSON ${foodPath}`);
+    errors++;
+    continue;
+  }
+  try {
+    const data = JSON.parse(readFileSync(foodPath, 'utf-8'));
+    const food = CityFoodSchema.parse(data);
+    if (food.city !== city) {
+      throw new Error(`city mismatch: expected "${city}", got "${food.city}"`);
+    }
+    foodTotal += food.items.length;
+    console.log(`Food "${city}": ${food.items.length} curated items valid.`);
+  } catch (err) {
+    errors++;
+    console.error(`INVALID: food/${city}.json`);
+    console.error(`  ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
 if (errors > 0) {
   console.error(`\nValidation FAILED with ${errors} error(s).`);
   process.exit(1);
 }
 
-console.log(`\nValidation PASSED: ${total} places valid.`);
+console.log(`\nValidation PASSED: ${total} places valid, ${foodTotal} food items valid.`);
 console.log(`Places flagged "verify locally": ${verifyFlags.length}`);
 for (const item of verifyFlags) {
   console.log(`  - ${item}`);

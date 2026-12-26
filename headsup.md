@@ -12,6 +12,14 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
+## V1.1 UI Polish & Tourism Enrichment (Live)
+- **Active Version ID:** `e115af07-a1df-41e1-b156-d69d55c87728` on `https://ula-tamil-nadu-guide.sec24ci016.workers.dev`.
+- **Visual fixes:** Removed colored `border-top` ("color lip") accents from `.tier-card`, `.planner-controls`, `.map-shell`, and `.saved-card` in favor of clean `1px solid var(--border)` borders; removed the right arrow (`→`) from `CityDirectory.tsx` cards; added themed global `select` styling with custom light/dark SVG chevrons in `src/styles/tokens.css`.
+- **Official-source enrichment (`2026-12-27`):** Added optional Zod-validated `official_url`, `best_time`, `typical_crowd` (explicitly labeled **"Typical (not live)"**), and `booking_links` across all 30 place JSON files. Cross-checked `madurai.nic.in/tourist-places/`, `thanjavur.nic.in/tourist-places/`, `ttdconline.com`, `hrce.tn.gov.in`, and `asi.nic.in` (Saraswathi Mahal Library timings confirmed on `thanjavur.nic.in`). Kept `"verify locally"` on all still-unconfirmed hours/fees.
+- **Deterministic feasibility (`src/lib/planner.ts`):** Added estimated road distance (`×1.35`), travel-time buffer estimates, **coverability badges** (`Comfortably coverable` / `Full day (tight)` / `Overpacked — consider removing a stop or adding a day`), typical crowd advisories, and one-tap multi-stop **Open route in Google Maps** links.
+- **Curated local food & Official Portals hub:** Added Zod-validated `content/food/{madurai,thanjavur}.json` (7 items, separated from monument routes with `"verify hours locally"` notes) and a collapsible Official Portals & Booking Links hub on `/itinerary` plus place pages.
+- **ASI ticket honesty check:** Did **not** attach `asi.payumoney.com` directly to free-entry temples (Brihadeeswarar, Airavatesvara, Gangaikonda Cholapuram) or state-protected Thirumalai Nayakkar Mahal; only linked `asi.nic.in` info and noted in the hub that online tickets apply only to ticketed ASI monuments.
+
 ## Phase 4 Deployment & Decisions (Live)
 - **Live URL:** `https://ula-tamil-nadu-guide.sec24ci016.workers.dev` (Version ID: `2ba9b719-2dbd-49f8-9aa1-97062293dc44`).
 - **Service Worker soft-navigation fix (`public/sw.js`):** Updated to handle **both** full document navigations (`req.mode === 'navigate'`) and Astro `<ClientRouter />` same-origin HTML `fetch()` requests, normalizing trailing slashes when matching `ula-saved-v1` and `ula-shell-v1`. Still excludes `maplibre-gl` and cross-origin requests.

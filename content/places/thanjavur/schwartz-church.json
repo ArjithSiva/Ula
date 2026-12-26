@@ -4,14 +4,43 @@
   "name_en": "Schwartz Church (CSI Christ Church)",
   "name_ta": "சுவார்ட்ஸ் தேவாலயம்",
   "category": "church",
-  "coordinates": { "lat": 10.7876, "lng": 79.137 },
+  "coordinates": {
+    "lat": 10.7876,
+    "lng": 79.137
+  },
   "visit_duration_minutes": 30,
   "hours": "9:00 AM – 5:00 PM (verify locally around Sunday services)",
   "entry_fee": "Free (verify locally)",
   "history_en": "Built in 1779 by Raja Serfoji II in the Sivaganga Little Fort area in honor of the Danish missionary Friedrich Christian Schwartz, his mentor and friend. It features a notable marble monument carved by John Flaxman.",
   "history_ta": "கி.பி. 1779-இல் மன்னர் இரண்டாம் சரபோஜியால் தனது ஆசிரியரும் நண்பருமான டேனிஷ் மிஷனரி ஃப்ரெட்ரிக் கிறிஸ்டியன் சுவார்ட்ஸ் நினைவாகக் கட்டப்பட்ட தேவாலயம்.",
   "source": "https://en.wikipedia.org/wiki/Schwartz_Church",
-  "checked_date": "2026-12-26",
+  "checked_date": "2026-12-27",
   "verify_notes": "Active church; confirm open hours outside services and maintenance.",
-  "audio": { "ta": null, "en": null }
+  "audio": {
+    "ta": null,
+    "en": null
+  },
+  "official_url": "https://thanjavur.nic.in/tourist-places/",
+  "best_time": "Morning or late afternoon for cooler weather and comfortable walking.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Generally relaxed outside local festival days."
+  },
+  "booking_links": [
+    {
+      "label": "TTDC Official Tours & Stays",
+      "url": "https://ttdconline.com",
+      "type": "tour"
+    },
+    {
+      "label": "Thanjavur District Info",
+      "url": "https://thanjavur.nic.in/tourist-places/",
+      "type": "tour"
+    },
+    {
+      "label": "Directions in Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=10.7876,79.137",
+      "type": "directions"
+    }
+  ]
 }

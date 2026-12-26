@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useAutoAnimate } from '@formkit/auto-animate/preact';
-import { CATEGORY_LABELS, CITY_META, type CityId, type Place, type PlaceCategory } from '@/lib/schema';
+import {
+  CATEGORY_LABELS,
+  CITY_META,
+  OFFICIAL_PORTALS,
+  type CityId,
+  type Place,
+  type PlaceCategory,
+} from '@/lib/schema';
 import {
   applyCustomOrder,
   buildItinerary,
@@ -357,13 +364,41 @@ export default function ItineraryPlanner({ allPlaces }: Props) {
                     <div>
                       <h2>{day.title}</h2>
                       <p class="day-tier-meta">
-                        {day.totalVisitMinutes} min visit · ~{day.approxSpanKm.toFixed(1)} km straight-line span
+                        {day.totalVisitMinutes} min visit + ~{day.estTravelMinutes} min travel (est.) ·{' '}
+                        ~{day.approxSpanKm.toFixed(1)} km straight-line (~{day.approxRoadKm.toFixed(1)} km road est.)
                       </p>
                     </div>
                     <span class={`zone-badge ${day.zoneSummary === 'day-trip' ? 'zone-outskirts' : 'zone-core'}`}>
                       {day.zoneSummary === 'day-trip' ? 'Day Trip' : 'Core City'}
                     </span>
                   </header>
+
+                  <div class="feasibility-box">
+                    <div class="feasibility-top">
+                      <span class={`cover-badge cover-${day.coverability}`}>
+                        {day.coverabilityLabel}
+                      </span>
+                      <span class="feasibility-total">
+                        Total day estimate: <strong>{(day.totalTripMinutes / 60).toFixed(1)} hrs</strong>
+                      </span>
+                      <a
+                        href={day.googleMapsDirectionsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="maps-route-btn no-print"
+                      >
+                        Open route in Google Maps
+                      </a>
+                    </div>
+                    {day.crowdAdvisory && (
+                      <p class="crowd-advisory">
+                        <strong>Crowd note — Typical (not live):</strong> {day.crowdAdvisory}
+                      </p>
+                    )}
+                    <p class="feasibility-disclaimer">
+                      Travel times and road distances are deterministic estimates from straight-line coordinates (×1.35 road factor + buffer), not live traffic.
+                    </p>
+                  </div>
 
                   <ol ref={isSelected ? listRef : undefined} class="route-tier-list">
                     {day.stops.map((stop, sIdx) => {
@@ -401,7 +436,17 @@ export default function ItineraryPlanner({ allPlaces }: Props) {
                               <span class={stop.needsVerifyFee ? 'badge-verify' : 'badge-ok'}>
                                 {stop.needsVerifyFee ? 'Fee: verify locally' : `Fee: ${stop.place.entry_fee}`}
                               </span>
+                              {stop.place.typical_crowd && (
+                                <span class="badge-crowd" title="Typical crowd pattern (not live data)">
+                                  {stop.place.typical_crowd.level} crowd · typical
+                                </span>
+                              )}
                             </div>
+                            {stop.place.best_time && (
+                              <p class="stop-best-time">
+                                <strong>Best time:</strong> {stop.place.best_time}
+                              </p>
+                            )}
 
                             <div class="stop-actions no-print">
                               <button
@@ -456,6 +501,25 @@ export default function ItineraryPlanner({ allPlaces }: Props) {
           )}
         </aside>
       </div>
+
+      {/* Collapsible Official Portals & Booking Links hub */}
+      <details class="portals-hub no-print">
+        <summary>Official Portals &amp; Booking Links ({CITY_META[input.city].name})</summary>
+        <p class="portals-hub-note">
+          Verified government and official portals. External sites open in a new tab with zero tracking.
+          Note: ASI online tickets apply only to ticketed ASI monuments.
+        </p>
+        <ul class="portals-hub-grid">
+          {OFFICIAL_PORTALS.filter((p) => p.scope === 'all' || p.scope === input.city).map((portal) => (
+            <li key={portal.url} class="portal-hub-card">
+              <a href={portal.url} target="_blank" rel="noopener noreferrer">
+                {portal.label}
+              </a>
+              <p>{portal.description}</p>
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   );
 }

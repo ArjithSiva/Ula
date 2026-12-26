@@ -4,14 +4,48 @@
   "name_en": "Alagar Kovil (Kallazhagar Temple)",
   "name_ta": "அழகர் கோவில் (கள்ளழகர் திருக்கோயில்)",
   "category": "temple",
-  "coordinates": { "lat": 10.0741, "lng": 78.2144 },
+  "coordinates": {
+    "lat": 10.0741,
+    "lng": 78.2144
+  },
   "visit_duration_minutes": 75,
   "hours": "6:00 AM – 12:30 PM, 3:30 PM – 7:30 PM (verify locally)",
   "entry_fee": "Free general entry; special darshan verify locally",
   "history_en": "An ancient Vishnu temple set at the base of the wooded Alagar Hills northeast of Madurai. Celebrated as one of the 108 Divya Desams, it plays a central role in Madurai's famous Chithirai festival.",
   "history_ta": "மதுரைக்கு வடகிழக்கே அழகர் மலை அடிவாரத்தில் அமைந்துள்ள பழமையான விஷ்ணு திருக்கோயில். 108 திவ்ய தேசங்களில் ஒன்றான இத்தலம் சித்திரைத் திருவிழாவில் முக்கிய இடம் பெறுகிறது.",
   "source": "https://en.wikipedia.org/wiki/Kallazhagar_temple",
-  "checked_date": "2026-12-26",
+  "checked_date": "2026-12-27",
   "verify_notes": "Coordinates corrected from Wikipedia (10°04'27\"N 78°12'52\"E, ~20 km northeast of central Madurai). Verify afternoon reopening time and festival crowd schedules locally.",
-  "audio": { "ta": null, "en": null }
+  "audio": {
+    "ta": null,
+    "en": null
+  },
+  "official_url": "https://madurai.nic.in/tourist-places/",
+  "best_time": "Early morning (6:00–9:00 AM) or late afternoon (4:30–7:00 PM) to avoid midday heat and closures.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Heavier on weekends, auspicious days & Chithirai festival season."
+  },
+  "booking_links": [
+    {
+      "label": "TN HR&CE Temple Portal",
+      "url": "https://hrce.tn.gov.in",
+      "type": "darshan"
+    },
+    {
+      "label": "TTDC Official Tours & Stays",
+      "url": "https://ttdconline.com",
+      "type": "tour"
+    },
+    {
+      "label": "Madurai District Info",
+      "url": "https://madurai.nic.in/tourist-places/",
+      "type": "tour"
+    },
+    {
+      "label": "Directions in Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=10.0741,78.2144",
+      "type": "directions"
+    }
+  ]
 }

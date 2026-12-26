@@ -4,14 +4,43 @@
   "name_en": "Mahamaham Tank (Kumbakonam)",
   "name_ta": "மகாமகம் குளம் (கும்பகோணம்)",
   "category": "tank",
-  "coordinates": { "lat": 10.9558, "lng": 79.3817 },
+  "coordinates": {
+    "lat": 10.9558,
+    "lng": 79.3817
+  },
   "visit_duration_minutes": 45,
   "hours": "verify locally",
   "entry_fee": "Free (verify locally)",
   "history_en": "A monumental 6.2-acre temple tank surrounded by 16 small mandapams in the heart of Kumbakonam (Thanjavur district). Once every 12 years it hosts the Mahamaham festival, drawing pilgrims from across South India.",
   "history_ta": "கும்பகோணத்தின் மையத்தில் 6.2 ஏக்கர் பரப்பளவில் 16 மண்டபங்களால் சூழப்பட்டுள்ள வரலாற்றுச் சிறப்புமிக்க திருக்குளம். 12 ஆண்டுகளுக்கு ஒருமுறை நடைபெறும் மகாமகத் திருவிழா மிகவும் புகழ்பெற்றது.",
   "source": "https://en.wikipedia.org/wiki/Mahamaham_tank",
-  "checked_date": "2026-12-26",
+  "checked_date": "2026-12-27",
   "verify_notes": "Located in Kumbakonam (~40 km northeast of Thanjavur town). Confirm bathing ghat rules locally.",
-  "audio": { "ta": null, "en": null }
+  "audio": {
+    "ta": null,
+    "en": null
+  },
+  "official_url": "https://thanjavur.nic.in/tourist-places/",
+  "best_time": "Early morning or sunset (5:00–6:30 PM) for cooler air and soft light.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Lively mornings and evenings; very busy during Masi Magam & festival dates."
+  },
+  "booking_links": [
+    {
+      "label": "TTDC Official Tours & Stays",
+      "url": "https://ttdconline.com",
+      "type": "tour"
+    },
+    {
+      "label": "Thanjavur District Info",
+      "url": "https://thanjavur.nic.in/tourist-places/",
+      "type": "tour"
+    },
+    {
+      "label": "Directions in Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=10.9558,79.3817",
+      "type": "directions"
+    }
+  ]
 }

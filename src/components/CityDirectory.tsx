@@ -65,7 +65,11 @@ export default function CityDirectory({ city, places }: Props) {
                   <span class={verifyFlag ? 'badge-verify' : 'badge-ok'}>
                     {verifyFlag ? 'Verify locally' : 'Hours listed'}
                   </span>
-                  <span class="card-arrow" aria-hidden="true">→</span>
+                  {place.typical_crowd && (
+                    <span class="crowd-chip" title="Typical crowd pattern (not live data)">
+                      {place.typical_crowd.level} crowd · typical
+                    </span>
+                  )}
                 </div>
               </a>
             </li>
