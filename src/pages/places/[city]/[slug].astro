@@ -1,0 +1,362 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { loadAllPlaces, loadCityPlaces, needsLocalVerification } from '@/lib/places';
+import { CATEGORY_LABELS, CITY_META, type Place } from '@/lib/schema';
+
+export function getStaticPaths() {
+  const places = loadAllPlaces();
+  return places.map((place) => ({
+    params: { city: place.city, slug: place.slug },
+    props: { place },
+  }));
+}
+
+interface Props {
+  place: Place;
+}
+
+const { place } = Astro.props;
+const cityMeta = CITY_META[place.city];
+const cityPlaces = loadCityPlaces(place.city);
+const idx = cityPlaces.findIndex((p) => p.slug === place.slug);
+const prev = idx > 0 ? cityPlaces[idx - 1] : null;
+const next = idx < cityPlaces.length - 1 ? cityPlaces[idx + 1] : null;
+const verifyFlag = needsLocalVerification(place);
+---
+
+<BaseLayout
+  title={`${place.name_en} (${cityMeta.name}) — Ula`}
+  description={place.history_en}
+>
+  <article class="container place-page tier-reveal">
+    <nav class="breadcrumb no-print" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href={`/#${place.city}`}>{cityMeta.name}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{place.name_en}</span>
+    </nav>
+
+    <header class="place-header">
+      <div class="header-tags">
+        <span class="pill pill-purple">{cityMeta.name}</span>
+        <span class="pill pill-vermilion">{CATEGORY_LABELS[place.category]}</span>
+        {verifyFlag && <span class="pill pill-verify">Verify locally</span>}
+      </div>
+      <h1>{place.name_en}</h1>
+      <p class="place-ta tamil" lang="ta">{place.name_ta}</p>
+    </header>
+
+    <section class="facts-grid" aria-label="Visit information">
+      <div class="fact-card">
+        <span class="fact-label">Typical Visit</span>
+        <strong class="fact-value">{place.visit_duration_minutes} minutes</strong>
+      </div>
+      <div class="fact-card">
+        <span class="fact-label">Hours</span>
+        <strong class="fact-value">{place.hours}</strong>
+      </div>
+      <div class="fact-card">
+        <span class="fact-label">Entry Fee</span>
+        <strong class="fact-value">{place.entry_fee}</strong>
+      </div>
+      <div class="fact-card">
+        <span class="fact-label">Coordinates</span>
+        <strong class="fact-value">
+          {place.coordinates.lat.toFixed(4)}° N, {place.coordinates.lng.toFixed(4)}° E
+        </strong>
+      </div>
+    </section>
+
+    <section class="story-grid">
+      <div class="story-card">
+        <h2>About &amp; History</h2>
+        <p>{place.history_en}</p>
+      </div>
+      <div class="story-card story-ta">
+        <h2 class="tamil" lang="ta">வரலாறு</h2>
+        <p class="tamil" lang="ta">{place.history_ta}</p>
+      </div>
+    </section>
+
+    {place.verify_notes && (
+      <aside class="notice-box" aria-label="Local verification note">
+        <strong>Visitor note:</strong> {place.verify_notes}
+      </aside>
+    )}
+
+    <section class="audio-placeholder no-print" aria-label="Audio guide status">
+      <h2>Audio Guide (Phase 3)</h2>
+      <p>
+        Tamil and English narration generated via Bhashini (compressed MP3/Opus for small offline
+        storage) will appear here in Phase 3.
+      </p>
+    </section>
+
+    <section class="source-box">
+      <h2>Source &amp; Verification</h2>
+      <p>
+        <strong>Reference:</strong>{' '}
+        <a href={place.source} target="_blank" rel="noopener noreferrer">{place.source}</a>
+      </p>
+      <p>
+        <strong>Checked date:</strong> {place.checked_date}
+      </p>
+      <div class="print-row no-print">
+        <button type="button" class="print-btn" onclick="window.print()">
+          Print this place card
+        </button>
+      </div>
+    </section>
+
+    <nav class="pager no-print" aria-label={`More places in ${cityMeta.name}`}>
+      {prev ? (
+        <a href={`/places/${prev.city}/${prev.slug}`} class="pager-link">
+          <span class="pager-label">← Previous</span>
+          <strong>{prev.name_en}</strong>
+        </a>
+      ) : (
+        <span />
+      )}
+      {next ? (
+        <a href={`/places/${next.city}/${next.slug}`} class="pager-link pager-next">
+          <span class="pager-label">Next →</span>
+          <strong>{next.name_en}</strong>
+        </a>
+      ) : (
+        <span />
+      )}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .place-page {
+    padding-block: clamp(1.5rem, 4vw, 2.75rem);
+    max-width: 56rem;
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .breadcrumb a {
+    color: var(--ink-muted);
+  }
+
+  .place-header {
+    padding-bottom: 1.25rem;
+    border-bottom: 3px solid var(--turmeric);
+    margin-bottom: 1.5rem;
+  }
+
+  .header-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.22rem 0.6rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .pill-purple {
+    background: var(--purple);
+    color: var(--on-purple);
+  }
+
+  .pill-vermilion {
+    background: var(--vermilion);
+    color: var(--on-vermilion);
+  }
+
+  .pill-verify {
+    background: var(--badge-verify-bg);
+    color: var(--badge-verify-ink);
+  }
+
+  .place-header h1 {
+    font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+    color: var(--ink);
+  }
+
+  .place-ta {
+    margin-top: 0.35rem;
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+    color: var(--vermilion);
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .fact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .fact-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+  }
+
+  .fact-value {
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .story-grid {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (min-width: 720px) {
+    .story-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .story-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--purple);
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+  }
+
+  .story-ta {
+    border-left-color: var(--vermilion);
+  }
+
+  .story-card h2 {
+    font-size: 1.15rem;
+    margin-bottom: 0.55rem;
+    color: var(--ink);
+  }
+
+  .story-card p {
+    color: var(--ink);
+    line-height: 1.65;
+  }
+
+  .notice-box {
+    background: var(--badge-verify-bg);
+    color: var(--badge-verify-ink);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1.05rem;
+    font-size: 0.92rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .audio-placeholder,
+  .source-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.05rem 1.15rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .audio-placeholder h2,
+  .source-box h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .audio-placeholder p,
+  .source-box p {
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    word-break: break-word;
+  }
+
+  .source-box p + p {
+    margin-top: 0.3rem;
+  }
+
+  .print-row {
+    margin-top: 0.85rem;
+  }
+
+  .print-btn {
+    padding: 0.55rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  .print-btn:hover {
+    background: var(--purple-soft);
+    border-color: var(--purple);
+  }
+
+  .pager {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+
+  .pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .pager-link:hover {
+    border-color: var(--vermilion);
+  }
+
+  .pager-next {
+    text-align: right;
+  }
+
+  .pager-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--vermilion);
+  }
+
+  @media (max-width: 520px) {
+    .pager {
+      grid-template-columns: 1fr;
+    }
+    .pager-next {
+      text-align: left;
+    }
+  }
+</style>

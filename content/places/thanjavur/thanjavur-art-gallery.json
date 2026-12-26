@@ -1,0 +1,17 @@
+{
+  "slug": "thanjavur-art-gallery",
+  "city": "thanjavur",
+  "name_en": "Thanjavur Royal Museum & Art Gallery",
+  "name_ta": "தஞ்சாவூர் கலைக்கூடம் & அருங்காட்சியகம்",
+  "category": "museum",
+  "coordinates": { "lat": 10.7908, "lng": 79.1385 },
+  "visit_duration_minutes": 75,
+  "hours": "9:00 AM – 1:00 PM, 3:00 PM – 6:00 PM (closed national holidays; verify locally)",
+  "entry_fee": "verify locally",
+  "history_en": "Located within the Maratha Palace complex, the Art Gallery displays an extraordinary collection of Chola-period bronze icons and granite sculptures spanning the 9th to 18th centuries.",
+  "history_ta": "அரண்மனை வளாகத்தில் அமைந்துள்ள கலைக்கூடம். 9-ஆம் முதல் 18-ஆம் நூற்றாண்டு வரையிலான சோழர் கால வெண்கலச் சிலைகள் மற்றும் கருங்கல் சிற்பங்கள் இங்கு பாதுகாக்கப்படுகின்றன.",
+  "source": "https://thanjavur.nic.in/",
+  "checked_date": "2026-12-26",
+  "verify_notes": "Verify current entry fee, camera fee, and afternoon reopening time locally.",
+  "audio": { "ta": null, "en": null }
+}

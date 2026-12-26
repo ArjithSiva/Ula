@@ -1,0 +1,17 @@
+{
+  "slug": "puthu-mandapam",
+  "city": "madurai",
+  "name_en": "Puthu Mandapam",
+  "name_ta": "புது மண்டபம்",
+  "category": "heritage-hall",
+  "coordinates": { "lat": 9.9252, "lng": 78.1198 },
+  "visit_duration_minutes": 45,
+  "hours": "verify locally",
+  "entry_fee": "Free (restoration access verify locally)",
+  "history_en": "Commissioned by King Thirumalai Nayaka in the 17th century opposite the East Gopuram of Meenakshi Amman Temple, this pillared stone hall features intricately carved sculptures depicting Nayaka rulers and mythological scenes.",
+  "history_ta": "மீனாட்சி அம்மன் கோயிலின் கிழக்குக் கோபுரத்திற்கு எதிரே திருமலை நாயக்கரால் கட்டப்பட்ட சிற்ப வேலைப்பாடுகள் நிறைந்த பழமையான தூண் மண்டபம்.",
+  "source": "https://en.wikipedia.org/wiki/Meenakshi_Temple",
+  "checked_date": "2026-12-26",
+  "verify_notes": "Restoration work has periodically closed sections or relocated shops; verify current public access locally.",
+  "audio": { "ta": null, "en": null }
+}

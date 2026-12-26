@@ -1,0 +1,17 @@
+{
+  "slug": "thiruvaiyaru-panchanadeeswarar-temple",
+  "city": "thanjavur",
+  "name_en": "Thiruvaiyaru Panchanadeeswarar Temple",
+  "name_ta": "திருவையாறு பஞ்சநதீசுவரர் கோயில்",
+  "category": "temple",
+  "coordinates": { "lat": 10.8824, "lng": 79.1034 },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Situated on the banks of the Cauvery River north of Thanjavur, Thiruvaiyaru is famed for this ancient Chola-era Shiva temple and for the annual Tyagaraja Aradhana Carnatic music festival held at Saint Tyagaraja's samadhi nearby.",
+  "history_ta": "தஞ்சாவூருக்கு வடக்கே காவிரிக் கரையில் அமைந்துள்ள திருவையாறு. பழமையான பஞ்சநதீசுவரர் கோயிலுக்கும், ஆண்டுதோறும் நடைபெறும் தியாகராஜர் ஆராதனை இசை விழாவிற்கும் புகழ்பெற்றது.",
+  "source": "https://en.wikipedia.org/wiki/Thiruvaiyaru",
+  "checked_date": "2026-12-26",
+  "verify_notes": "Confirm darshan timings and annual Tyagaraja Aradhana dates (typically January) locally.",
+  "audio": { "ta": null, "en": null }
+}

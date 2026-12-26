@@ -1,0 +1,17 @@
+{
+  "slug": "pazhamudircholai-murugan-temple",
+  "city": "madurai",
+  "name_en": "Pazhamudircholai Murugan Temple",
+  "name_ta": "பழமுதிர்சோலை முருகன் கோயில்",
+  "category": "temple",
+  "coordinates": { "lat": 10.2, "lng": 78.2333 },
+  "visit_duration_minutes": 60,
+  "hours": "5:30 AM – 1:00 PM, 4:00 PM – 9:00 PM (verify locally)",
+  "entry_fee": "Free general entry; uphill shuttle verify locally",
+  "history_en": "Situated higher up the lush Alagar Hills above Kallazhagar Temple, Pazhamudircholai is revered as one of the six sacred abodes (Arupadaiveedu) of Lord Murugan, surrounded by dense forest.",
+  "history_ta": "அழகர் மலை உச்சியில் பசுமையான காட்டுப் பகுதியில் அமைந்துள்ள முருகனின் ஆறுபடை வீடுகளில் ஒன்றான பழமுதிர்சோலை திருக்கோயில்.",
+  "source": "https://en.wikipedia.org/wiki/Pazhamudircholai_Murugan_temple",
+  "checked_date": "2026-12-26",
+  "verify_notes": "Verify uphill temple bus/shuttle fare and hours locally.",
+  "audio": { "ta": null, "en": null }
+}

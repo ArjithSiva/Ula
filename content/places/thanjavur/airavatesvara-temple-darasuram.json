@@ -1,0 +1,17 @@
+{
+  "slug": "airavatesvara-temple-darasuram",
+  "city": "thanjavur",
+  "name_en": "Airavatesvara Temple (Darasuram)",
+  "name_ta": "ஐராவதேசுவரர் கோயில் (தாராசுரம்)",
+  "category": "temple",
+  "coordinates": { "lat": 10.9484, "lng": 79.3567 },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "Free (verify locally)",
+  "history_en": "Built in the 12th century by Rajaraja Chola II at Darasuram near Kumbakonam, Airavatesvara Temple is part of UNESCO's Great Living Chola Temples. It is prized for its chariot-shaped mandapam, musical stone steps, and miniature frieze carvings.",
+  "history_ta": "12-ஆம் நூற்றாண்டில் இரண்டாம் இராஜராஜ சோழனால் கட்டப்பட்ட யுனெஸ்கோ உலக பாரம்பரியச் சின்னம். தேர் வடிவ மண்டபம், இசைப் படிகள் மற்றும் நுட்பமான சிற்ப வேலைப்பாடுகளுக்காகப் புகழ்பெற்றது.",
+  "source": "https://en.wikipedia.org/wiki/Airavatesvara_Temple",
+  "checked_date": "2026-12-26",
+  "verify_notes": "Located in Darasuram (~35 km northeast of Thanjavur town). Confirm daily hours locally.",
+  "audio": { "ta": null, "en": null }
+}

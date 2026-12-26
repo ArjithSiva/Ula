@@ -1,0 +1,427 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CityDirectory from '@/components/CityDirectory';
+import { loadCityPlaces } from '@/lib/places';
+import { CITY_META } from '@/lib/schema';
+
+const maduraiPlaces = loadCityPlaces('madurai');
+const thanjavurPlaces = loadCityPlaces('thanjavur');
+---
+
+<BaseLayout
+  title="Ula — Tamil Nadu Heritage Guide (Madurai & Thanjavur)"
+  description="Plan a short Tamil Nadu trip across Madurai and Thanjavur with verified heritage places, history, timings, and sources. No accounts, no database."
+>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy tier-reveal">
+        <p class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Phase 1 · Place Directory &amp; Sources
+        </p>
+        <h1 class="hero-title">
+          Plan a short Tamil Nadu trip.
+          <span class="hero-accent tamil" lang="ta">மதுரை &amp; தஞ்சாவூர்</span>
+        </h1>
+        <p class="hero-lead">
+          Browse 30 curated heritage stops across Madurai and Thanjavur with bilingual history,
+          source citations, and checked dates. No accounts, no database, pinch-zoom friendly,
+          and built for 360px phones.
+        </p>
+        <div class="hero-actions no-print">
+          <a href="#madurai" class="btn btn-primary">Explore Madurai ({maduraiPlaces.length})</a>
+          <a href="#thanjavur" class="btn btn-secondary">Explore Thanjavur ({thanjavurPlaces.length})</a>
+        </div>
+      </div>
+
+      <aside class="hero-tiers tier-reveal" aria-label="Upcoming phases">
+        <div class="mini-tier mini-tier-1">
+          <span class="mini-label">Now</span>
+          <strong>30 verified places</strong>
+        </div>
+        <div class="mini-tier mini-tier-2">
+          <span class="mini-label">Phase 2</span>
+          <strong>Itinerary builder &amp; map</strong>
+        </div>
+        <div class="mini-tier mini-tier-3">
+          <span class="mini-label">Phase 3</span>
+          <strong>Tamil/English audio, QR &amp; offline</strong>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="madurai" class="city-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge section-badge-vermilion">City 01</div>
+        <h2>{CITY_META.madurai.name} <span class="tamil city-ta" lang="ta">{CITY_META.madurai.name_ta}</span></h2>
+        <p class="section-desc">{CITY_META.madurai.tagline}</p>
+      </div>
+      <CityDirectory client:load city="madurai" places={maduraiPlaces} />
+    </div>
+  </section>
+
+  <section id="thanjavur" class="city-section city-section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge section-badge-purple">City 02</div>
+        <h2>{CITY_META.thanjavur.name} <span class="tamil city-ta" lang="ta">{CITY_META.thanjavur.name_ta}</span></h2>
+        <p class="section-desc">{CITY_META.thanjavur.tagline}</p>
+      </div>
+      <CityDirectory client:load city="thanjavur" places={thanjavurPlaces} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 5vw, 4rem);
+    background:
+      linear-gradient(180deg, var(--purple-soft) 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-inner {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 820px) {
+    .hero-inner {
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 3rem;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 0.85rem;
+  }
+
+  .eyebrow-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--vermilion);
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    color: var(--ink);
+  }
+
+  .hero-accent {
+    display: block;
+    margin-top: 0.45rem;
+    font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+    color: var(--vermilion);
+  }
+
+  .hero-lead {
+    margin-top: 1rem;
+    max-width: 58ch;
+    color: var(--ink-muted);
+    font-size: 1.02rem;
+  }
+
+  .hero-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.15rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform var(--dur-fast) var(--ease-snappy),
+      background-color var(--dur-fast) var(--ease-snappy);
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-primary {
+    background: var(--vermilion);
+    color: var(--on-vermilion);
+  }
+
+  .btn-primary:hover {
+    background: var(--vermilion-hover);
+    color: var(--on-vermilion);
+  }
+
+  .btn-secondary {
+    background: var(--turmeric);
+    color: var(--on-turmeric);
+  }
+
+  .btn-secondary:hover {
+    filter: brightness(0.95);
+    color: var(--on-turmeric);
+  }
+
+  /* Stacked-tier visual motif */
+  .hero-tiers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .mini-tier {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mini-tier-1 {
+    background: var(--purple);
+    color: var(--on-purple);
+    border-color: transparent;
+  }
+
+  .mini-tier-2 {
+    background: var(--surface-elevated);
+    color: var(--ink);
+    margin-inline: 0.65rem;
+  }
+
+  .mini-tier-3 {
+    background: var(--surface);
+    color: var(--ink);
+    margin-inline: 1.3rem;
+  }
+
+  .mini-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.88;
+  }
+
+  .city-section {
+    padding-block: clamp(2.25rem, 5vw, 3.5rem);
+  }
+
+  .city-section-alt {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    margin-bottom: 1.25rem;
+  }
+
+  .section-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-badge-vermilion {
+    background: var(--vermilion);
+    color: var(--on-vermilion);
+  }
+
+  .section-badge-purple {
+    background: var(--purple);
+    color: var(--on-purple);
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .city-ta {
+    font-size: 0.65em;
+    color: var(--ink-muted);
+  }
+
+  .section-desc {
+    margin-top: 0.4rem;
+    color: var(--ink-muted);
+    max-width: 60ch;
+  }
+
+  /* Directory component styles (global so Preact island receives them cleanly) */
+  :global(.filter-bar) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+  }
+
+  :global(.chip) {
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-snappy),
+      color var(--dur-fast) var(--ease-snappy),
+      border-color var(--dur-fast) var(--ease-snappy);
+  }
+
+  :global(.chip:hover) {
+    background: var(--purple-soft);
+    border-color: var(--purple);
+  }
+
+  :global(.chip-active) {
+    background: var(--purple);
+    color: var(--on-purple);
+    border-color: var(--purple);
+  }
+
+  :global(.tier-list) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 640px) {
+    :global(.tier-list) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 980px) {
+    :global(.tier-list) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  :global(.tier-card) {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--vermilion);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--dur-fast) var(--ease-snappy),
+      box-shadow var(--dur-fast) var(--ease-snappy),
+      border-color var(--dur-fast) var(--ease-snappy);
+  }
+
+  :global(.tier-card:nth-child(3n+2)) {
+    border-top-color: var(--turmeric);
+  }
+
+  :global(.tier-card:nth-child(3n)) {
+    border-top-color: var(--purple);
+  }
+
+  :global(.tier-card:hover) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  :global(.card-link) {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1rem 1.05rem;
+    text-decoration: none;
+    color: inherit;
+    gap: 0.4rem;
+  }
+
+  :global(.card-top) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  :global(.cat-tag) {
+    font-weight: 700;
+    color: var(--purple);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  :global(.duration) {
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  :global(.card-title) {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+
+  :global(.card-ta) {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  :global(.card-meta) {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  :global(.badge-verify),
+  :global(.badge-ok) {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-sm);
+  }
+
+  :global(.badge-verify) {
+    background: var(--badge-verify-bg);
+    color: var(--badge-verify-ink);
+  }
+
+  :global(.badge-ok) {
+    background: var(--badge-ok-bg);
+    color: var(--badge-ok-ink);
+  }
+
+  :global(.card-arrow) {
+    color: var(--vermilion);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+</style>

@@ -1,0 +1,26 @@
+{
+  "name": "ula-tamil-nadu-guide",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ula — Short Tamil Nadu heritage trip planner & audio guide (no accounts, no database).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "pnpm run validate:places && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "validate:places": "node scripts/validate-places.mjs",
+    "audio:build": "node scripts/build-audio-placeholder.mjs"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^4.1.0",
+    "@formkit/auto-animate": "^0.8.2",
+    "astro": "^5.7.0",
+    "preact": "^10.26.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.2"
+  }
+}

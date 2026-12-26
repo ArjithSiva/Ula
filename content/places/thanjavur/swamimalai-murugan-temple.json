@@ -1,0 +1,17 @@
+{
+  "slug": "swamimalai-murugan-temple",
+  "city": "thanjavur",
+  "name_en": "Swamimalai Swaminatha Swamy Temple",
+  "name_ta": "சுவாமிமலை சுவாமிநாத சுவாமி கோயில்",
+  "category": "temple",
+  "coordinates": { "lat": 10.9596, "lng": 79.3325 },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Revered as the fourth of Lord Murugan's six sacred abodes (Arupadaiveedu), this temple sits atop an artificial hillock reached by 60 steps symbolizing the Tamil cycle of years. The nearby town is also famous for traditional bronze casting.",
+  "history_ta": "முருகனின் ஆறுபடை வீடுகளில் நான்காம் படை வீடான சுவாமிமலை. தமிழ் ஆண்டுகளைக் குறிக்கும் 60 படிகளைக் கொண்ட இத்தலமும், அருகிலுள்ள வெண்கலச் சிலை வார்ப்புக் கலையும் புகழ்பெற்றவை.",
+  "source": "https://en.wikipedia.org/wiki/Swamimalai",
+  "checked_date": "2026-12-26",
+  "verify_notes": "Located near Kumbakonam in Thanjavur district. Confirm daily pooja intervals locally.",
+  "audio": { "ta": null, "en": null }
+}

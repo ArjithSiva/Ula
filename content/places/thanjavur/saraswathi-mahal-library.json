@@ -1,0 +1,17 @@
+{
+  "slug": "saraswathi-mahal-library",
+  "city": "thanjavur",
+  "name_en": "Saraswathi Mahal Library",
+  "name_ta": "சரசுவதி மகால் நூலகம்",
+  "category": "library",
+  "coordinates": { "lat": 10.7903, "lng": 79.138 },
+  "visit_duration_minutes": 60,
+  "hours": "10:00 AM – 1:00 PM, 1:30 PM – 5:30 PM (closed Wednesdays & govt holidays)",
+  "entry_fee": "verify locally",
+  "history_en": "One of Asia's oldest libraries, located inside the Thanjavur Palace complex. Developed under the Nayaks and greatly enriched by Maratha ruler Serfoji II, it preserves rare palm-leaf and paper manuscripts in Tamil, Sanskrit, Marathi, and Telugu.",
+  "history_ta": "ஆசியாவின் மிகப் பழமையான நூலகங்களில் ஒன்று. மன்னர் இரண்டாம் சரபோஜி காலத்தில் வளர்த்தெடுக்கப்பட்ட இந்நூலகத்தில் தமிழ், சமஸ்கிருதம், மராத்தி, தெலுங்கு உள்ளிட்ட மொழிகளின் அரிய ஓலைச்சுவடிகள் பாதுகாக்கப்படுகின்றன.",
+  "source": "https://en.wikipedia.org/wiki/Saraswathi_Mahal_Library",
+  "checked_date": "2026-12-26",
+  "verify_notes": "Museum wing hours and photography rules should be confirmed at the desk.",
+  "audio": { "ta": null, "en": null }
+}

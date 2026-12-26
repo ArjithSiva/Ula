@@ -1,0 +1,77 @@
+import { useState } from 'preact/hooks';
+import { useAutoAnimate } from '@formkit/auto-animate/preact';
+import { CATEGORY_LABELS, type CityId, type Place, type PlaceCategory } from '@/lib/schema';
+
+interface Props {
+  city: CityId;
+  places: Place[];
+}
+
+export default function CityDirectory({ city, places }: Props) {
+  const [selectedCategory, setSelectedCategory] = useState<'all' | PlaceCategory>('all');
+  const [listRef] = useAutoAnimate<HTMLUListElement>();
+
+  const categories = Array.from(new Set(places.map((p) => p.category))).sort();
+  const visible =
+    selectedCategory === 'all'
+      ? places
+      : places.filter((p) => p.category === selectedCategory);
+
+  return (
+    <div class="directory">
+      <div class="filter-bar no-print" role="group" aria-label={`Filter ${city} places by category`}>
+        <button
+          type="button"
+          class={`chip ${selectedCategory === 'all' ? 'chip-active' : ''}`}
+          aria-pressed={selectedCategory === 'all'}
+          onClick={() => setSelectedCategory('all')}
+        >
+          All ({places.length})
+        </button>
+        {categories.map((cat) => {
+          const count = places.filter((p) => p.category === cat).length;
+          return (
+            <button
+              key={cat}
+              type="button"
+              class={`chip ${selectedCategory === cat ? 'chip-active' : ''}`}
+              aria-pressed={selectedCategory === cat}
+              onClick={() => setSelectedCategory(cat)}
+            >
+              {CATEGORY_LABELS[cat]} ({count})
+            </button>
+          );
+        })}
+      </div>
+
+      <ul ref={listRef} class="tier-list">
+        {visible.map((place) => {
+          const verifyFlag =
+            place.hours.toLowerCase().includes('verify locally') ||
+            place.entry_fee.toLowerCase().includes('verify locally');
+          return (
+            <li
+              key={place.slug}
+              class="tier-card"
+            >
+              <a href={`/places/${place.city}/${place.slug}`} class="card-link">
+                <div class="card-top">
+                  <span class="cat-tag">{CATEGORY_LABELS[place.category]}</span>
+                  <span class="duration">{place.visit_duration_minutes} min</span>
+                </div>
+                <h3 class="card-title">{place.name_en}</h3>
+                <p class="card-ta tamil" lang="ta">{place.name_ta}</p>
+                <div class="card-meta">
+                  <span class={verifyFlag ? 'badge-verify' : 'badge-ok'}>
+                    {verifyFlag ? 'Verify locally' : 'Hours listed'}
+                  </span>
+                  <span class="card-arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}

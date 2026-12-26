@@ -1,0 +1,17 @@
+{
+  "slug": "punnainallur-mariamman-temple",
+  "city": "thanjavur",
+  "name_en": "Punnainallur Mariamman Temple",
+  "name_ta": "புன்னைநல்லூர் மாரியம்மன் கோயில்",
+  "category": "temple",
+  "coordinates": { "lat": 10.785, "lng": 79.19 },
+  "visit_duration_minutes": 45,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located east of Thanjavur town, this widely revered Amman temple has deep ties to the Maratha rulers of Thanjavur and is visited by devotees throughout the year, especially during Sundays and annual festivals.",
+  "history_ta": "தஞ்சாவூருக்குக் கிழக்கே அமைந்துள்ள புகழ்பெற்ற மாரியம்மன் திருக்கோயில். தஞ்சை மராட்டிய மன்னர்களின் வரலாற்றுத் தொடர்பு கொண்ட இத்தலத்தில் ஞாயிற்றுக்கிழமைகளில் பக்தர்கள் கூட்டம் அதிகமாக இருக்கும்.",
+  "source": "https://en.wikipedia.org/wiki/Punnainallur",
+  "checked_date": "2026-12-26",
+  "verify_notes": "Verify daily hours and Sunday crowd timings locally.",
+  "audio": { "ta": null, "en": null }
+}

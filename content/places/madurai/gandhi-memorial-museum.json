@@ -1,0 +1,17 @@
+{
+  "slug": "gandhi-memorial-museum",
+  "city": "madurai",
+  "name_en": "Gandhi Memorial Museum",
+  "name_ta": "காந்தி நினைவு அருங்காட்சியகம்",
+  "category": "museum",
+  "coordinates": { "lat": 9.9299, "lng": 78.1386 },
+  "visit_duration_minutes": 90,
+  "hours": "10:00 AM – 5:00 PM (closed Fridays; typical lunch break 1:00 PM – 2:00 PM)",
+  "entry_fee": "verify locally",
+  "history_en": "Housed in the historic Tamukkam Palace built by Rani Mangammal in the 17th century, this memorial museum was established in 1959 to preserve India's freedom struggle history and exhibits related to Mahatma Gandhi.",
+  "history_ta": "ராணி மங்கம்மாள் கட்டிய தமுக்கம் அரண்மனையில் 1959-இல் அமைக்கப்பட்ட காந்தி நினைவு அருங்காட்சியகம். இந்திய விடுதலைப் போராட்ட வரலாறு மற்றும் மகாத்மா காந்தியுடன் தொடர்புடைய ஆவணங்கள் இங்கு காட்சிப்படுத்தப்பட்டுள்ளன.",
+  "source": "https://en.wikipedia.org/wiki/Gandhi_Memorial_Museum,_Madurai",
+  "checked_date": "2026-12-26",
+  "verify_notes": "Confirm entry fee and holiday closures before visiting.",
+  "audio": { "ta": null, "en": null }
+}

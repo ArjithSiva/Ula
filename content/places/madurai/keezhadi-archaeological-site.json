@@ -1,0 +1,17 @@
+{
+  "slug": "keezhadi-archaeological-site",
+  "city": "madurai",
+  "name_en": "Keezhadi Archaeological Site & Museum",
+  "name_ta": "கீழடி அகழ்வாராய்ச்சி தளம் & அருங்காட்சியகம்",
+  "category": "museum",
+  "coordinates": { "lat": 9.8631, "lng": 78.1822 },
+  "visit_duration_minutes": 120,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located southeast of Madurai along the Vaigai valley (Sivaganga district), the Keezhadi excavations uncovered brick structures, drainage channels, Tamil-Brahmi inscribed potsherds, and artifacts linked to an urban Sangam-era settlement.",
+  "history_ta": "வைகை நதிக்கரையில் மதுரைக்குத் தென்கிழக்கே அமைந்துள்ள கீழடி அகழ்வாராய்ச்சித் தளம். சங்க கால நகர்ப்புற நாகரிகத்தை வெளிப்படுத்தும் செங்கல் கட்டுமானங்கள் மற்றும் தமிழ்-பிராமி எழுத்துப் பொறித்த மட்கலங்கள் இங்கு கிடைத்துள்ளன.",
+  "source": "https://en.wikipedia.org/wiki/Keeladi_excavation_site",
+  "checked_date": "2026-12-26",
+  "verify_notes": "Museum is in Sivaganga district just outside Madurai (~12 km). Verify weekly closing day and entry fees locally.",
+  "audio": { "ta": null, "en": null }
+}

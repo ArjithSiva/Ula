@@ -1,0 +1,17 @@
+{
+  "slug": "yanaimalai-narasimha-temple",
+  "city": "madurai",
+  "name_en": "Yanaimalai Narasinga Perumal Temple",
+  "name_ta": "யானைமலை நரசிங்கப் பெருமாள் கோயில்",
+  "category": "hill-heritage",
+  "coordinates": { "lat": 9.9667, "lng": 78.1889 },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A rock-cut cave temple dedicated to Yoga Narasimha carved into the base of Yanaimalai (Elephant Hill), northeast of Madurai. The hill itself is also known for early Pandya inscriptions and nearby Jain rock carvings.",
+  "history_ta": "மதுரைக்கு வடகிழக்கே யானையைப் போன்ற தோற்றமுடைய யானைமலை அடிவாரத்தில் குடைந்து அமைக்கப்பட்ட யோக நரசிங்கப் பெருமாள் குகைக் கோயில்.",
+  "source": "https://en.wikipedia.org/wiki/Narasingam_Yoga_Narasimha_Perumal_Temple",
+  "checked_date": "2026-12-26",
+  "verify_notes": "Confirm morning/evening shrine timings locally before traveling outside city center.",
+  "audio": { "ta": null, "en": null }
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "thiruparankundram-murugan-temple",
+  "city": "madurai",
+  "name_en": "Thiruparankundram Murugan Temple",
+  "name_ta": "திருப்பரங்குன்றம் முருகன் கோயில்",
+  "category": "temple",
+  "coordinates": { "lat": 9.8823, "lng": 78.072 },
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "An ancient rock-cut cave temple built into a granite hill southwest of Madurai and revered as the first of Lord Murugan's six sacred abodes (Arupadaiveedu). Tradition marks it as the wedding site of Murugan and Deivanai.",
+  "history_ta": "மதுரைக்கு தென்மேற்கே குன்றைக் குடைந்து அமைக்கப்பட்ட பழமையான குகைக் கோயில். முருகனின் ஆறுபடை வீடுகளில் முதற்படை வீடாகக் கருதப்படும் திருப்பரங்குன்றம்.",
+  "source": "https://en.wikipedia.org/wiki/Thiruparankundram_Murugan_Temple",
+  "checked_date": "2026-12-26",
+  "verify_notes": "Verify daily pooja breaks and darshan hours locally.",
+  "audio": { "ta": null, "en": null }
+}

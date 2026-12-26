@@ -1,0 +1,17 @@
+{
+  "slug": "samanar-hills",
+  "city": "madurai",
+  "name_en": "Samanar Hills (Samanar Malai)",
+  "name_ta": "சமணர் மலை",
+  "category": "hill-heritage",
+  "coordinates": { "lat": 9.9228, "lng": 78.0472 },
+  "visit_duration_minutes": 90,
+  "hours": "Daylight hours recommended (verify locally)",
+  "entry_fee": "verify locally",
+  "history_en": "A hillock complex near Keelakuyilkudi west of Madurai famous for ancient Jain rock-cut caves, stone beds, Tamil-Brahmi inscriptions, and relief sculptures dating back over a thousand years.",
+  "history_ta": "மதுரைக்கு மேற்கே கீழக்குயில்குடி அருகே அமைந்துள்ள சமணர் மலை. பழமையான சமணக் குகைகள், கற்படுக்கைகள், தமிழ்-பிராமி கல்வெட்டுகள் மற்றும் சிற்பங்கள் இங்கு காணப்படுகின்றன.",
+  "source": "https://en.wikipedia.org/wiki/Samanar_Hills",
+  "checked_date": "2026-12-26",
+  "verify_notes": "Protected monument site; go early morning or late afternoon for cooler weather and verify access locally.",
+  "audio": { "ta": null, "en": null }
+}

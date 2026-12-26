@@ -1,0 +1,17 @@
+{
+  "slug": "meenakshi-amman-temple",
+  "city": "madurai",
+  "name_en": "Meenakshi Amman Temple",
+  "name_ta": "மதுரை மீனாட்சி அம்மன் கோயில்",
+  "category": "temple",
+  "coordinates": { "lat": 9.9195, "lng": 78.119 },
+  "visit_duration_minutes": 120,
+  "hours": "5:00 AM – 12:30 PM, 4:00 PM – 9:30 PM (daily; confirm festival breaks)",
+  "entry_fee": "Free general entry; special darshan verify locally",
+  "history_en": "Historic Hindu temple on the southern bank of the Vaigai River dedicated to Meenakshi (Parvati) and Sundareshwarar (Shiva). Rebuilt largely between the 16th and 17th centuries under the Nayaka rulers, it is renowned for its towering sculpted gopurams and the Thousand Pillar Hall.",
+  "history_ta": "வைகை ஆற்றின் தென்கரையில் அமைந்துள்ள மீனாட்சி அம்மன் மற்றும் சுந்தரேசுவரர் திருக்கோயில். நாயக்கர் காலத்தில் விரிவுபடுத்தப்பட்ட இக்கோயில், வண்ணமயமான கோபுரங்களுக்கும் ஆயிரங்கால் மண்டபத்திற்கும் புகழ்பெற்றது.",
+  "source": "https://en.wikipedia.org/wiki/Meenakshi_Temple",
+  "checked_date": "2026-12-26",
+  "verify_notes": "Special darshan fees and phone/camera deposit rules can change; confirm at the entrance counter.",
+  "audio": { "ta": null, "en": null }
+}
