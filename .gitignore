@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Astro & build outputs
+.astro/
+dist/
+
+# Cloudflare Wrangler
+.wrangler/
+.dev.vars*
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Audio build temp files (generated raw WAVs before compression)
+scripts/tmp/
+*.wav
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
