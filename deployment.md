@@ -5,7 +5,7 @@ Target host: **Cloudflare Workers with Static Assets** (`wrangler.jsonc`).
 > Note: `ULA_PLAN_v2.md` originally referenced "Cloudflare Pages and Worker". Cloudflare now recommends **Workers with Static Assets** as the unified default for new Astro sites (serving static `dist/` assets alongside optional Worker API routes).
 
 ## Current Status
-- **Phase 1:** Local static build only (`output: 'static'`). Deployment is scheduled for **Phase 4**.
+- **Phase 2:** Local static build only (`output: 'static'`). Includes `/itinerary` with lazy-loaded MapLibre GL JS + OpenFreeMap online tiles. Offline map caching decision (regional PMTiles vs. OpenFreeMap user-triggered limits) is deferred to **Phase 3**, and deployment is scheduled for **Phase 4**.
 
 ## Configuration (`wrangler.jsonc`)
 ```jsonc

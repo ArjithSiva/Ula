@@ -10,12 +10,14 @@
     "preview": "astro preview",
     "check": "astro check",
     "validate:places": "node scripts/validate-places.mjs",
+    "test:planner": "node scripts/test-planner.mjs",
     "audio:build": "node scripts/build-audio-placeholder.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^4.1.0",
     "@formkit/auto-animate": "^0.8.2",
     "astro": "^5.7.0",
+    "maplibre-gl": "^6.23.1",
     "preact": "^10.26.0",
     "zod": "^3.24.2"
   },

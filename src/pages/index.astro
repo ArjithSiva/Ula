@@ -29,8 +29,9 @@ const thanjavurPlaces = loadCityPlaces('thanjavur');
           and built for 360px phones.
         </p>
         <div class="hero-actions no-print">
-          <a href="#madurai" class="btn btn-primary">Explore Madurai ({maduraiPlaces.length})</a>
-          <a href="#thanjavur" class="btn btn-secondary">Explore Thanjavur ({thanjavurPlaces.length})</a>
+          <a href="/itinerary" class="btn btn-primary">Plan itinerary →</a>
+          <a href="#madurai" class="btn btn-secondary">Explore Madurai ({maduraiPlaces.length})</a>
+          <a href="#thanjavur" class="btn btn-outline-hero">Thanjavur ({thanjavurPlaces.length})</a>
         </div>
       </div>
 
@@ -175,6 +176,17 @@ const thanjavurPlaces = loadCityPlaces('thanjavur');
   .btn-secondary:hover {
     filter: brightness(0.95);
     color: var(--on-turmeric);
+  }
+
+  .btn-outline-hero {
+    border: 1.5px solid var(--purple);
+    color: var(--purple);
+    background: var(--bg);
+  }
+
+  .btn-outline-hero:hover {
+    background: var(--purple-soft);
+    color: var(--purple);
   }
 
   /* Stacked-tier visual motif */

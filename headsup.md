@@ -12,7 +12,21 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
-## Deferred / Planned Notes (Not Built in V1 Phase 1)
+## Phase 2 Architecture & Map Provider Notes
+- **OpenFreeMap + MapLibre GL JS (online map only):**
+  - Styles used: `https://tiles.openfreemap.org/styles/liberty` (light mode) and `https://tiles.openfreemap.org/styles/dark` (dark mode). No API key required.
+  - Required attribution shown directly under the map and in compact control: `© OpenFreeMap · © OpenMapTiles · Data from OpenStreetMap`.
+  - **Lazy-loaded:** `MapView.tsx` is dynamically imported inside `ItineraryPlanner.tsx` only on `/itinerary`, so `/` and all 30 place pages never download MapLibre.
+  - **Mobile scroll safety:** `cooperativeGestures: true` plus a dedicated mobile **Show/Hide Day Map** toggle prevents vertical scroll trapping at 360px while keeping page pinch-zoom enabled.
+  - **Route lines:** Dashed lines represent **straight-line stop order only**, not turn-by-turn road navigation or live traffic.
+- **Deterministic Planner (`src/lib/planner.ts`):**
+  - Pure code (no LLM). Uses Haversine distance and greedy nearest-neighbor ordering anchored at Meenakshi Amman Temple (Madurai) and Brihadeeswarar Temple (Thanjavur).
+  - Separates **core city stops** from **outskirts/day-trip sites** (`alagar-kovil`, `pazhamudircholai-murugan-temple`, `keezhadi-archaeological-site`, `samanar-hills`, `yanaimalai-narasimha-temple` in Madurai; `airavatesvara-temple-darasuram`, `gangaikonda-cholapuram`, `swamimalai-murugan-temple`, `alangudi-aapatsahayeereswarar-temple`, `thiruvaiyaru-panchanadeeswarar-temple`, `manora-fort`, `mahamaham-tank-kumbakonam` in Thanjavur).
+  - Outskirts sites are grouped into direction sub-clusters (e.g., `kumbakonam-ne` vs. `south-coast`) so day trips never ping-pong across districts.
+  - All trip state lives strictly in **shareable URL query parameters** (zero server storage, zero logging, zero DB).
+  - Budget summary never invents rupee prices; it counts confirmed free stops vs. `"verify locally"` fees.
+
+## Deferred / Planned Notes (Not Built in V1 Phase 2)
 - **Groq AI ("ask about a place"):** Under *Later* scope in `ULA_PLAN_v2.md`. No live Groq routes or API keys are added in V1. When built later, the Worker endpoint must keep the key server-side, avoid logging personal input, enable **Groq Zero Data Retention (ZDR)** in the Groq Console (*Data Controls*), and show a clear user notice that prompts are sent to an AI service.
 - **Bhashini TTS Audio (Phase 3):** The build script must convert Bhashini's base64 WAV output to **MP3 or Opus** to keep static bundles and offline phone storage small. Missing Bhashini credentials must skip generation cleanly and **never** break `pnpm build`.
 - **Offline Map Tiles (Phase 2/3):** **Never** prefetch, bulk-download, or scrape `tile.openstreetmap.org`. Keep offline caching strictly for saved places, text, and audio first. Before Phase 2, choose between:
