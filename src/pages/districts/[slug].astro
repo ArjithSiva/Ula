@@ -1,0 +1,630 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CityDirectory from '@/components/CityDirectory';
+import { loadAllDistricts } from '@/lib/districts';
+import { loadCityPlaces } from '@/lib/places';
+import { loadCityFood } from '@/lib/food';
+import { loadAllArrivals, loadAllFestivals } from '@/lib/trip-extras';
+import type { CityId, District } from '@/lib/schema';
+
+export function getStaticPaths() {
+  return loadAllDistricts().map((district) => ({
+    params: { slug: district.slug },
+    props: { district },
+  }));
+}
+
+interface Props {
+  district: District;
+}
+
+const { district } = Astro.props;
+const isFullPlanner = district.mode === 'full-planner';
+const cityId = isFullPlanner ? (district.slug as CityId) : null;
+const places = cityId ? loadCityPlaces(cityId) : [];
+const food = cityId ? loadCityFood(cityId) : null;
+const arrival = cityId ? loadAllArrivals()[cityId] : null;
+const festivals = cityId ? loadAllFestivals()[cityId] : null;
+
+const mapsDiscoverUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`tourist attractions in ${district.name_en}, Tamil Nadu`)}`;
+const mapsHotelsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`hotels in ${district.hq}, Tamil Nadu`)}`;
+const wikiUrl = `https://en.wikipedia.org/wiki/${encodeURIComponent(`${district.name_en}_district`)}`;
+const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${encodeURIComponent(district.name_en)}`;
+---
+
+<BaseLayout
+  title={`${district.name_en} District Guide — Ula`}
+  description={`Official government tourism links, stay search, transport booking, and trip wrapper for ${district.name_en} district, Tamil Nadu.`}
+>
+  <article class="container district-page tier-reveal">
+    <nav class="breadcrumb no-print" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/districts/">Districts</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{district.name_en}</span>
+    </nav>
+
+    <header class="district-header">
+      <div class="header-tags">
+        <span class={isFullPlanner ? 'pill pill-ok' : 'pill pill-wrap'}>
+          {isFullPlanner ? 'Full Planner Ready (15 curated stops)' : 'Portal Wrapper'}
+        </span>
+        <span class="pill pill-neutral">{district.region} Tamil Nadu</span>
+        <span class="pill pill-neutral">HQ: {district.hq}</span>
+      </div>
+      <h1>{district.name_en}</h1>
+      <p class="district-ta tamil" lang="ta">{district.name_ta}</p>
+      <p class="district-lead">
+        {isFullPlanner
+          ? `Curated day-wise itinerary planner, 15 verified heritage stops, regional food notes, transit guide, and official portal links for ${district.name_en}.`
+          : `Official portal wrapper for ${district.name_en} district. No stop lists are fabricated here—use the verified official government portal and external launchers below. Curated stop planner coming next.`}
+      </p>
+      {isFullPlanner && (
+        <div class="header-cta no-print">
+          <a href={`/itinerary/?city=${district.slug}&days=1`} class="btn-primary">
+            Plan {district.name_en} Itinerary
+          </a>
+          <a href="/qr/" class="btn-secondary">Printable QR Sheet</a>
+        </div>
+      )}
+    </header>
+
+    <section class="wrapper-grid" aria-label="Official portals and stays">
+      <div class="info-panel">
+        <h2>Official Government Sources</h2>
+        <ul class="link-list">
+          <li>
+            <a href={district.nic_tourism_url} target="_blank" rel="noopener noreferrer">
+              {district.name_en} Official District {district.nic_tourism_verified ? 'Tourism Page' : 'Portal'}
+            </a>
+            <span class="link-sub">Verified: {district.checked_date}</span>
+          </li>
+          <li>
+            <a href="https://www.tamilnadutourism.tn.gov.in/" target="_blank" rel="noopener noreferrer">
+              Tamil Nadu Tourism (Official Dept.)
+            </a>
+          </li>
+          <li>
+            <a href="https://hrce.tn.gov.in/" target="_blank" rel="noopener noreferrer">
+              TN HR&amp;CE Temple Services
+            </a>
+          </li>
+          <li>
+            <a href="https://asi.nic.in/" target="_blank" rel="noopener noreferrer">
+              Archaeological Survey of India (ASI)
+            </a>
+          </li>
+          {district.forest_or_trek && (
+            <li>
+              <a href="https://www.trektamilnadu.com/" target="_blank" rel="noopener noreferrer">
+                Trek Tamil Nadu (TN Forest Dept.)
+              </a>
+              <span class="link-sub">Official trekking permit portal for hill &amp; forest trails</span>
+            </li>
+          )}
+        </ul>
+      </div>
+
+      <div class="info-panel">
+        <h2>Places to Stay &amp; Booking Links</h2>
+        <p class="panel-note">External links only—no invented hotel names, ratings, or prices.</p>
+        <ul class="link-list">
+          <li>
+            <a href="https://ttdconline.com" target="_blank" rel="noopener noreferrer">
+              TTDC Official Hotels &amp; Tours
+            </a>
+            <span class="link-sub">Hotel Tamil Nadu stays &amp; tour packages</span>
+          </li>
+          <li>
+            <a href="https://www.irctc.co.in/" target="_blank" rel="noopener noreferrer">
+              IRCTC Trains &amp; Retiring Rooms
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tnstc.in/OTRSOnline/" target="_blank" rel="noopener noreferrer">
+              TNSTC / SETC Bus Booking
+            </a>
+          </li>
+          <li>
+            <a href={mapsHotelsUrl} target="_blank" rel="noopener noreferrer">
+              Search hotels in {district.hq} (Google Maps)
+            </a>
+            <span class="link-sub">External third-party search</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="discover-box no-print" aria-label="Discover places externally">
+      <h2>Discover Places (External Third-Party Links)</h2>
+      <p class="panel-note">These links leave Ula and open third-party discovery pages—always confirm timings locally.</p>
+      <div class="discover-links">
+        <a href={mapsDiscoverUrl} target="_blank" rel="noopener noreferrer" class="disc-btn">
+          Google Maps: Attractions in {district.name_en}
+        </a>
+        <a href={wikiUrl} target="_blank" rel="noopener noreferrer" class="disc-btn">
+          Wikipedia: {district.name_en} District
+        </a>
+        <a href={wikivoyageUrl} target="_blank" rel="noopener noreferrer" class="disc-btn">
+          Wikivoyage Search
+        </a>
+      </div>
+    </section>
+
+    {isFullPlanner && cityId && (
+      <>
+        <section class="curated-section">
+          <h2>Curated Heritage Stops ({places.length})</h2>
+          <p class="panel-note">
+            Concise wrapper cards—click any place for bilingual history, voice reader, offline save, and official links.
+          </p>
+          <CityDirectory client:load city={cityId} places={places} />
+        </section>
+
+        {food && (
+          <section class="curated-section">
+            <h2>Local Food Traditions · {district.name_en}</h2>
+            <p class="panel-note">{food.note}</p>
+            <ul class="food-grid">
+              {food.items.map((item) => (
+                <li class="food-card">
+                  <div class="food-top">
+                    <span class="cat-tag">{item.type}</span>
+                    <span class="duration">{item.veg_note}</span>
+                  </div>
+                  <h3>{item.name_en}</h3>
+                  <p class="tamil card-ta" lang="ta">{item.name_ta}</p>
+                  <p class="food-desc">{item.description_en}</p>
+                  <p class="food-meta"><strong>Look around:</strong> {item.where_to_look}</p>
+                  <p class="food-meta">{item.hours_note}</p>
+                  <a href={item.source} target="_blank" rel="noopener noreferrer" class="food-src">
+                    Source ({item.checked_date})
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {arrival && (
+          <section class="wrapper-grid">
+            <div class="info-panel">
+              <h2>Arrival &amp; Local Transit</h2>
+              <ul class="plain-list">
+                {arrival.hubs.map((h) => (
+                  <li>
+                    <strong>{h.label}:</strong> {h.note}
+                  </li>
+                ))}
+                {arrival.transit_notes.map((n) => (
+                  <li>{n}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="info-panel">
+              <h2>Know Before You Go</h2>
+              <ul class="plain-list">
+                {arrival.checklist.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {festivals && (
+          <section class="info-panel festivals-panel">
+            <h2>Major Festival &amp; Peak-Day Notes</h2>
+            <p class="panel-note">Static annual cycles (not live dates)—confirm exact festival dates locally.</p>
+            <ul class="plain-list">
+              {festivals.items.map((f) => (
+                <li>
+                  <strong>{f.name}</strong> ({f.window}) — {f.impact}{' '}
+                  <a href={f.source} target="_blank" rel="noopener noreferrer">Source</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .district-page {
+    padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.1rem;
+  }
+
+  .breadcrumb a {
+    color: var(--ink-muted);
+  }
+
+  .district-header {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+  }
+
+  .header-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .pill {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.58rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .pill-ok {
+    background: var(--badge-ok-bg);
+    color: var(--badge-ok-ink);
+  }
+
+  .pill-wrap {
+    background: var(--purple-soft);
+    color: var(--purple);
+  }
+
+  .pill-neutral {
+    background: var(--surface);
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+  }
+
+  h1 {
+    font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  }
+
+  .district-ta {
+    margin-top: 0.25rem;
+    font-size: 1.15rem;
+    color: var(--vermilion);
+  }
+
+  .district-lead {
+    margin-top: 0.65rem;
+    color: var(--ink-muted);
+    max-width: 66ch;
+  }
+
+  .header-cta {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.58rem 1rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .btn-primary {
+    background: var(--vermilion);
+    color: var(--on-vermilion);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .wrapper-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  @media (min-width: 760px) {
+    .wrapper-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .info-panel,
+  .discover-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.1rem 1.15rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .wrapper-grid .info-panel {
+    margin-bottom: 0;
+  }
+
+  .info-panel h2,
+  .discover-box h2,
+  .curated-section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .panel-note {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.7rem;
+  }
+
+  .link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .link-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .link-list a {
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  .link-sub {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .discover-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .disc-btn {
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .disc-btn:hover {
+    border-color: var(--purple);
+    color: var(--purple);
+  }
+
+  .curated-section {
+    margin-block: 1.75rem;
+  }
+
+  .plain-list {
+    margin: 0.35rem 0 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .food-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 0.85rem;
+  }
+
+  .food-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .food-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.4rem;
+    font-size: 0.74rem;
+  }
+
+  .food-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .food-desc {
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .food-meta {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .food-src {
+    margin-top: auto;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  /* Reuse CityDirectory card styling */
+  :global(.filter-bar) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.15rem;
+  }
+
+  :global(.chip) {
+    padding: 0.38rem 0.72rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  :global(.chip-active) {
+    background: var(--purple);
+    color: var(--on-purple);
+    border-color: var(--purple);
+  }
+
+  :global(.tier-list) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 0.85rem;
+  }
+
+  :global(.tier-card) {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+  }
+
+  :global(.tier-card:hover) {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  :global(.card-link) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0.95rem 1rem 0.7rem;
+    text-decoration: none;
+    color: inherit;
+    gap: 0.35rem;
+  }
+
+  :global(.card-top) {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+  }
+
+  :global(.cat-tag) {
+    font-weight: 700;
+    color: var(--purple);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  :global(.duration) {
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  :global(.card-title) {
+    font-size: 1.1rem;
+  }
+
+  :global(.card-ta) {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  :global(.card-meta) {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+
+  :global(.badge-verify),
+  :global(.badge-ok) {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.18rem 0.48rem;
+    border-radius: var(--radius-sm);
+  }
+
+  :global(.badge-verify) {
+    background: var(--badge-verify-bg);
+    color: var(--badge-verify-ink);
+  }
+
+  :global(.badge-ok) {
+    background: var(--badge-ok-bg);
+    color: var(--badge-ok-ink);
+  }
+
+  :global(.crowd-chip) {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  :global(.card-actions-bar) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  :global(.card-mini-link),
+  :global(.copy-loc-btn) {
+    padding: 0.24rem 0.55rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  :global(.card-mini-link:hover),
+  :global(.copy-loc-btn:hover) {
+    border-color: var(--purple);
+    color: var(--purple);
+    background: var(--purple-soft);
+  }
+</style>

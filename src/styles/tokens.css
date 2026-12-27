@@ -294,6 +294,141 @@ a:hover {
   color: var(--vermilion);
 }
 
+/* SearchableSelect combobox + listbox */
+.sselect-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.sselect-control {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  padding: 0.15rem 0.35rem 0.15rem 0.65rem;
+  transition: border-color var(--dur-fast) var(--ease-snappy),
+    box-shadow var(--dur-fast) var(--ease-snappy);
+}
+
+.sselect-control-open,
+.sselect-control:focus-within {
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus-ring) 25%, transparent);
+}
+
+.sselect-icon {
+  flex-shrink: 0;
+  color: var(--purple);
+}
+
+.sselect-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 500;
+  padding: 0.48rem 0.25rem;
+  outline: none;
+}
+
+.sselect-input::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+.sselect-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  background: transparent;
+  color: var(--purple);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.sselect-toggle:hover {
+  background: var(--purple-soft);
+}
+
+.sselect-menu {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  left: 0;
+  right: 0;
+  max-height: 18rem;
+  overflow-y: auto;
+  z-index: 90;
+  list-style: none;
+  margin: 0;
+  padding: 0.3rem;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+
+.sselect-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: calc(var(--radius-sm) - 2px);
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.sselect-option-active {
+  background: var(--purple-soft);
+}
+
+.sselect-opt-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sselect-opt-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sselect-option-selected .sselect-opt-label {
+  color: var(--vermilion);
+}
+
+.sselect-opt-sub {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.sselect-opt-badge {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.16rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: var(--turmeric-soft);
+  color: var(--on-turmeric);
+}
+
+.sselect-empty {
+  padding: 0.8rem 0.75rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
 .tamil {
   font-family: var(--font-tamil);
   font-weight: 500;

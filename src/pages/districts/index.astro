@@ -1,0 +1,181 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HomeDistrictJump from '@/components/HomeDistrictJump';
+import { DISTRICT_REGIONS, groupDistrictsByRegion, loadAllDistricts } from '@/lib/districts';
+
+const allDistricts = loadAllDistricts();
+const byRegion = groupDistrictsByRegion();
+
+const districtOptions = allDistricts.map((d) => ({
+  value: d.slug,
+  label: `${d.name_en} (${d.name_ta})`,
+  sublabel: `${d.region} TN · HQ: ${d.hq}`,
+  searchText: `${d.name_en} ${d.name_ta} ${d.hq} ${d.region} ${d.slug}`,
+  badge: d.mode === 'full-planner' ? 'Full Planner' : undefined,
+}));
+---
+
+<BaseLayout
+  title="All 38 Tamil Nadu Districts — Ula"
+  description="Browse official government tourism portals, stay searches, and transport links for all 38 districts of Tamil Nadu."
+>
+  <section class="container districts-page">
+    <header class="districts-head">
+      <p class="eyebrow">V1.3 · Official District Directory</p>
+      <h1>All 38 Tamil Nadu Districts</h1>
+      <p class="lead">
+        Madurai and Thanjavur include full curated itineraries (15 stops each). All other 36
+        districts act as verified official portal wrappers linking directly to <code>*.nic.in</code>,
+        TTDC, IRCTC, TNSTC, and external discovery searches—zero fabricated places.
+      </p>
+      <div class="search-row no-print">
+        <HomeDistrictJump client:load options={districtOptions} />
+      </div>
+    </header>
+
+    {DISTRICT_REGIONS.map((region) => (
+      <section class="region-section">
+        <h2>{region} Tamil Nadu <span>({byRegion[region].length})</span></h2>
+        <ul class="district-grid">
+          {byRegion[region].map((d) => (
+            <li class="district-card">
+              <a href={`/districts/${d.slug}/`} class="dcard-link">
+                <div class="dcard-top">
+                  <span class={d.mode === 'full-planner' ? 'badge-ok' : 'badge-wrap'}>
+                    {d.mode === 'full-planner' ? 'Full Planner Ready' : 'Portal Wrapper'}
+                  </span>
+                  <span class="dcard-hq">HQ: {d.hq}</span>
+                </div>
+                <h3>{d.name_en}</h3>
+                <p class="tamil dcard-ta" lang="ta">{d.name_ta}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .districts-page {
+    padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
+  }
+
+  .districts-head {
+    margin-bottom: 1.75rem;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 0.45rem;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+  }
+
+  .lead {
+    margin-top: 0.45rem;
+    color: var(--ink-muted);
+    max-width: 64ch;
+  }
+
+  .search-row {
+    margin-top: 1.1rem;
+    max-width: 34rem;
+  }
+
+  .region-section {
+    margin-top: 2rem;
+  }
+
+  .region-section h2 {
+    font-size: 1.3rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.9rem;
+  }
+
+  .region-section h2 span {
+    color: var(--ink-muted);
+    font-size: 0.8em;
+    font-weight: 500;
+  }
+
+  .district-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+    gap: 0.75rem;
+  }
+
+  .district-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: border-color var(--dur-fast) var(--ease-snappy),
+      box-shadow var(--dur-fast) var(--ease-snappy);
+  }
+
+  .district-card:hover {
+    border-color: var(--purple);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .dcard-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    padding: 0.9rem 1rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .dcard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+  }
+
+  .badge-ok,
+  .badge-wrap {
+    font-weight: 700;
+    padding: 0.16rem 0.45rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .badge-ok {
+    background: var(--badge-ok-bg);
+    color: var(--badge-ok-ink);
+  }
+
+  .badge-wrap {
+    background: var(--purple-soft);
+    color: var(--purple);
+  }
+
+  .dcard-hq {
+    color: var(--ink-muted);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .dcard-link h3 {
+    font-size: 1.08rem;
+    margin-top: 0.2rem;
+  }
+
+  .dcard-ta {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+</style>

@@ -1,0 +1,13 @@
+{
+  "slug": "ranipet",
+  "name_en": "Ranipet",
+  "name_ta": "ராணிப்பேட்டை",
+  "hq": "Ranipet",
+  "region": "North",
+  "mode": "portal-wrapper",
+  "nic_url": "https://ranipet.nic.in/",
+  "nic_tourism_url": "https://ranipet.nic.in/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": false,
+  "checked_date": "2026-12-27"
+}

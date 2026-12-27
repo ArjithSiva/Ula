@@ -1,0 +1,13 @@
+{
+  "slug": "dharmapuri",
+  "name_en": "Dharmapuri",
+  "name_ta": "தருமபுரி",
+  "hq": "Dharmapuri",
+  "region": "West",
+  "mode": "portal-wrapper",
+  "nic_url": "https://dharmapuri.nic.in/",
+  "nic_tourism_url": "https://dharmapuri.nic.in/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": true,
+  "checked_date": "2026-12-27"
+}

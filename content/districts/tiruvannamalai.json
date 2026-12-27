@@ -1,0 +1,13 @@
+{
+  "slug": "tiruvannamalai",
+  "name_en": "Tiruvannamalai",
+  "name_ta": "திருவண்ணாமலை",
+  "hq": "Tiruvannamalai",
+  "region": "North",
+  "mode": "portal-wrapper",
+  "nic_url": "https://tiruvannamalai.nic.in/",
+  "nic_tourism_url": "https://tiruvannamalai.nic.in/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": true,
+  "checked_date": "2026-12-27"
+}

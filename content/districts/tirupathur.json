@@ -1,0 +1,13 @@
+{
+  "slug": "tirupathur",
+  "name_en": "Tirupathur",
+  "name_ta": "திருப்பத்தூர்",
+  "hq": "Tirupathur",
+  "region": "North",
+  "mode": "portal-wrapper",
+  "nic_url": "https://tirupathur.nic.in/",
+  "nic_tourism_url": "https://tirupathur.nic.in/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": true,
+  "checked_date": "2026-12-27"
+}

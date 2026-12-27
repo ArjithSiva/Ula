@@ -2,8 +2,19 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ItineraryPlanner from '@/components/ItineraryPlanner';
 import { loadAllPlaces } from '@/lib/places';
+import { loadAllDistricts } from '@/lib/districts';
+import { loadAllArrivals, loadAllFestivals } from '@/lib/trip-extras';
 
 const allPlaces = loadAllPlaces();
+const arrivals = loadAllArrivals();
+const festivals = loadAllFestivals();
+const districtOptions = loadAllDistricts().map((d) => ({
+  value: d.slug,
+  label: `${d.name_en} (${d.name_ta})`,
+  sublabel: `${d.region} TN · HQ: ${d.hq}`,
+  searchText: `${d.name_en} ${d.name_ta} ${d.hq} ${d.region} ${d.slug}`,
+  badge: d.mode === 'full-planner' ? 'Full Planner' : undefined,
+}));
 ---
 
 <BaseLayout
@@ -14,7 +25,7 @@ const allPlaces = loadAllPlaces();
     <div class="container">
       <p class="eyebrow">
         <span class="eyebrow-dot" aria-hidden="true"></span>
-        V1.1 · Feasibility Planner &amp; Map
+        V1.3 · Smart Feasibility Planner &amp; Map
       </p>
       <h1>Build Your Itinerary</h1>
       <p class="lead">
@@ -26,7 +37,13 @@ const allPlaces = loadAllPlaces();
   </section>
 
   <section class="container planner-wrap">
-    <ItineraryPlanner client:load allPlaces={allPlaces} />
+    <ItineraryPlanner
+      client:load
+      allPlaces={allPlaces}
+      arrivals={arrivals}
+      festivals={festivals}
+      districtOptions={districtOptions}
+    />
   </section>
 </BaseLayout>
 
@@ -636,6 +653,97 @@ const allPlaces = loadAllPlaces();
     font-size: 0.79rem;
     color: var(--ink-muted);
     line-height: 1.45;
+  }
+
+  :global(.district-jump-row) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  :global(.weather-status) {
+    font-size: 0.86rem;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem;
+  }
+
+  :global(.weather-src) {
+    color: var(--ink-muted);
+    font-size: 0.78rem;
+  }
+
+  :global(.slot-tag) {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: var(--radius-pill);
+  }
+
+  :global(.slot-morning) {
+    background: var(--badge-ok-bg);
+    color: var(--badge-ok-ink);
+  }
+
+  :global(.slot-midday-indoor) {
+    background: var(--purple-soft);
+    color: var(--purple);
+  }
+
+  :global(.slot-evening) {
+    background: var(--turmeric-soft);
+    color: var(--on-turmeric);
+  }
+
+  :global(.extras-grid) {
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 760px) {
+    :global(.extras-grid) {
+      grid-template-columns: 1fr 1fr;
+    }
+    :global(.extra-panel-wide) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  :global(.extra-panel) {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+  }
+
+  :global(.extra-panel h3) {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+
+  :global(.extra-list) {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--ink);
+  }
+
+  :global(.extra-links) {
+    margin-top: 0.65rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.84rem;
+    font-weight: 700;
   }
 
   /* Official Portals Hub */

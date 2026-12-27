@@ -5,7 +5,8 @@ Target host: **Cloudflare Workers with Static Assets** (`wrangler.jsonc`).
 > Note: `ULA_PLAN_v2.md` originally referenced "Cloudflare Pages and Worker". Cloudflare now recommends **Workers with Static Assets** as the unified default for new Astro sites (serving static `dist/` assets alongside optional Worker API routes).
 
 ## Current Status
-- **V1.2 (LIVE):** Deployed to **Cloudflare Workers with Static Assets** at **https://ula-tamil-nadu-guide.sec24ci016.workers.dev** (Version ID: `dbf4af61-b8bd-4567-a61b-3f81227f0490`). Removed `BHASHINI_API_KEY` / `scripts/build-audio.mjs` in favor of zero-key browser-native `window.speechSynthesis`, fixed MapLibre GL v6 worker loading (`setWorkerUrl` → `/_astro/maplibre-gl-worker.CLgqgpg1.mjs`), added `ThemedSelect.tsx` custom dropdowns, removed colored side strips, and added prominent official links + copy/paste location buttons.
+- **V1.3 (LIVE):** Deployed to **Cloudflare Workers with Static Assets** at **https://ula-tamil-nadu-guide.sec24ci016.workers.dev** (Version ID: `98020556-97f6-464a-93ee-be2a19128d0e`). All-38-district trip wrapper (`/districts/` + 38 `/districts/{slug}/` pages), redesigned `/` homepage, `SearchableSelect.tsx`, stably sorted Morning/Midday/Evening planner grouping, Starting-Point Override (`?start=`), festival/arrival/checklist JSONs, and optional zero-key Open-Meteo weather check. All 30 `/places/{city}/{slug}/` QR routes preserved.
+- **V1.2 (previous):** Version ID `dbf4af61-b8bd-4567-a61b-3f81227f0490`.
 - **V1.1 (previous):** Version ID `e115af07-a1df-41e1-b156-d69d55c87728`.
 - **Phase 4 (previous V1):** Version ID `2ba9b719-2dbd-49f8-9aa1-97062293dc44`.
 - Total static bundle: **60 files, `1.91 MB`** (largest file: `dist/_astro/maplibre-gl.DAowx4NT.js` at `1,013.1 KB`, well below the 25 MiB per-file limit).

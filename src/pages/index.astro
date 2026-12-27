@@ -1,145 +1,178 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import CityDirectory from '@/components/CityDirectory';
-import { loadCityPlaces } from '@/lib/places';
-import { loadCityFood } from '@/lib/food';
-import { CITY_META } from '@/lib/schema';
+import HomeDistrictJump from '@/components/HomeDistrictJump';
+import { DISTRICT_REGIONS, groupDistrictsByRegion, loadAllDistricts } from '@/lib/districts';
+import { OFFICIAL_HELPLINES } from '@/lib/schema';
 
-const maduraiPlaces = loadCityPlaces('madurai');
-const thanjavurPlaces = loadCityPlaces('thanjavur');
-const maduraiFood = loadCityFood('madurai');
-const thanjavurFood = loadCityFood('thanjavur');
+const allDistricts = loadAllDistricts();
+const byRegion = groupDistrictsByRegion();
+
+const districtOptions = allDistricts.map((d) => ({
+  value: d.slug,
+  label: `${d.name_en} (${d.name_ta})`,
+  sublabel: `${d.region} TN · HQ: ${d.hq}`,
+  searchText: `${d.name_en} ${d.name_ta} ${d.hq} ${d.region} ${d.slug}`,
+  badge: d.mode === 'full-planner' ? 'Full Planner' : undefined,
+}));
 ---
 
 <BaseLayout
-  title="Ula — Tamil Nadu Heritage Guide (Madurai & Thanjavur)"
-  description="Plan a short Tamil Nadu trip across Madurai and Thanjavur with verified heritage places, history, timings, and sources. No accounts, no database."
+  title="Ula — Tamil Nadu Trip Wrapper & Heritage Planner"
+  description="Browse all 38 official Tamil Nadu districts, jump to government portals, and plan detailed heritage itineraries for Madurai and Thanjavur. No accounts, no database, zero API keys."
 >
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-copy tier-reveal">
         <p class="eyebrow">
           <span class="eyebrow-dot" aria-hidden="true"></span>
-          V1.1 · Heritage Directory, Planner &amp; Offline Guide
+          V1.3 · All 38 Tamil Nadu Districts
         </p>
         <h1 class="hero-title">
-          Plan a short Tamil Nadu trip.
-          <span class="hero-accent tamil" lang="ta">மதுரை &amp; தஞ்சாவூர்</span>
+          Plan a Tamil Nadu trip from official sources.
+          <span class="hero-accent tamil" lang="ta">தமிழ்நாடு முழுவதும் உலா</span>
         </h1>
         <p class="hero-lead">
-          Browse 30 curated heritage stops across Madurai and Thanjavur with bilingual history,
-          source citations, and checked dates. No accounts, no database, pinch-zoom friendly,
-          and built for 360px phones.
+          One clean offline-friendly wrapper linking all 38 official district portals, booking links,
+          and helplines—plus deep day-wise heritage planners for Madurai and Thanjavur. No accounts,
+          no database, zero API keys.
         </p>
+
+        <div class="hero-picker no-print">
+          <HomeDistrictJump client:load options={districtOptions} />
+        </div>
+
         <div class="hero-actions no-print">
-          <a href="/itinerary" class="btn btn-primary">Plan itinerary →</a>
-          <a href="#madurai" class="btn btn-secondary">Explore Madurai ({maduraiPlaces.length})</a>
-          <a href="#thanjavur" class="btn btn-outline-hero">Thanjavur ({thanjavurPlaces.length})</a>
+          <a href="/itinerary/" class="btn btn-primary">Open Itinerary Planner</a>
+          <a href="/districts/" class="btn btn-outline-hero">Browse All 38 Districts</a>
         </div>
       </div>
 
-      <aside class="hero-tiers tier-reveal" aria-label="Included in Ula">
-        <div class="mini-tier mini-tier-1">
-          <span class="mini-label">Curated Data</span>
-          <strong>30 verified places &amp; food notes</strong>
+      <aside class="hero-tiers tier-reveal" aria-label="Deep-planned cities">
+        <div class="featured-card">
+          <div class="featured-top">
+            <span class="mode-badge mode-full">Full Planner Ready</span>
+            <span class="featured-count">15 stops</span>
+          </div>
+          <h2>Madurai <span class="tamil" lang="ta">மதுரை</span></h2>
+          <p>Pandya &amp; Nayaka temples, museums, food traditions, and clustered outskirts day trips.</p>
+          <div class="featured-actions">
+            <a href="/districts/madurai/" class="mini-cta">District Guide</a>
+            <a href="/itinerary/?city=madurai&days=1" class="mini-cta mini-cta-fill">Plan Trip</a>
+          </div>
         </div>
-        <div class="mini-tier mini-tier-2">
-          <span class="mini-label">Planner</span>
-          <strong>Feasibility estimates &amp; map</strong>
-        </div>
-        <div class="mini-tier mini-tier-3">
-          <span class="mini-label">Offline-ready</span>
-          <strong>Saved places &amp; printable QR</strong>
+
+        <div class="featured-card">
+          <div class="featured-top">
+            <span class="mode-badge mode-full">Full Planner Ready</span>
+            <span class="featured-count">15 stops</span>
+          </div>
+          <h2>Thanjavur <span class="tamil" lang="ta">தஞ்சாவூர்</span></h2>
+          <p>Chola &amp; Maratha heritage, Big Temple, Saraswathi Mahal Library, and Kumbakonam day trips.</p>
+          <div class="featured-actions">
+            <a href="/districts/thanjavur/" class="mini-cta">District Guide</a>
+            <a href="/itinerary/?city=thanjavur&days=1" class="mini-cta mini-cta-fill">Plan Trip</a>
+          </div>
         </div>
       </aside>
     </div>
   </section>
 
-  <section id="madurai" class="city-section">
+  <section class="regions-section" aria-label="Browse all 38 districts by region">
     <div class="container">
-      <div class="section-header">
-        <div class="section-badge section-badge-vermilion">City 01</div>
-        <h2>{CITY_META.madurai.name} <span class="tamil city-ta" lang="ta">{CITY_META.madurai.name_ta}</span></h2>
-        <p class="section-desc">{CITY_META.madurai.tagline}</p>
+      <div class="section-head">
+        <h2>Browse All 38 Districts by Region</h2>
+        <p>Every district links straight to its verified official <code>*.nic.in</code> portal, stay search, and transport booking.</p>
       </div>
-      <CityDirectory client:load city="madurai" places={maduraiPlaces} />
-      {maduraiFood && (
-        <div class="food-section">
-          <h3 class="food-heading">Local Food Traditions · Madurai</h3>
-          <p class="food-note">{maduraiFood.note}</p>
-          <ul class="food-grid">
-            {maduraiFood.items.map((item) => (
-              <li class="food-card">
-                <div class="food-top">
-                  <span class="cat-tag">{item.type === 'beverage' ? 'Beverage' : item.type === 'area-style' ? 'Dining Style' : 'Dish'}</span>
-                  <span class="duration">{item.veg_note}</span>
-                </div>
-                <h4 class="food-title">{item.name_en}</h4>
-                <p class="card-ta tamil" lang="ta">{item.name_ta}</p>
-                <p class="food-desc">{item.description_en}</p>
-                <p class="food-where"><strong>Look around:</strong> {item.where_to_look}</p>
-                <p class="food-hours">{item.hours_note}</p>
-                <a class="food-src" href={item.source} target="_blank" rel="noopener noreferrer">Source ({item.checked_date})</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+
+      <div class="regions-grid">
+        {DISTRICT_REGIONS.map((region) => (
+          <div class="region-box">
+            <h3 class="region-title">
+              {region} Tamil Nadu <span>({byRegion[region].length})</span>
+            </h3>
+            <ul class="district-pills">
+              {byRegion[region].map((d) => (
+                <li>
+                  <a
+                    href={`/districts/${d.slug}/`}
+                    class:list={['district-pill', { 'district-pill-full': d.mode === 'full-planner' }]}
+                  >
+                    <span>{d.name_en}</span>
+                    {d.mode === 'full-planner' && <span class="pill-star" aria-label="Full planner ready">★</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section id="thanjavur" class="city-section city-section-alt">
+  <section class="portals-strip" aria-label="Official booking, stays and helplines">
     <div class="container">
-      <div class="section-header">
-        <div class="section-badge section-badge-purple">City 02</div>
-        <h2>{CITY_META.thanjavur.name} <span class="tamil city-ta" lang="ta">{CITY_META.thanjavur.name_ta}</span></h2>
-        <p class="section-desc">{CITY_META.thanjavur.tagline}</p>
+      <div class="section-head">
+        <h2>Official Booking, Stays &amp; Helplines</h2>
+        <p>Direct government and PSU links only—no affiliate tracking, no invented prices.</p>
       </div>
-      <CityDirectory client:load city="thanjavur" places={thanjavurPlaces} />
-      {thanjavurFood && (
-        <div class="food-section">
-          <h3 class="food-heading">Local Food Traditions · Thanjavur</h3>
-          <p class="food-note">{thanjavurFood.note}</p>
-          <ul class="food-grid">
-            {thanjavurFood.items.map((item) => (
-              <li class="food-card">
-                <div class="food-top">
-                  <span class="cat-tag">{item.type === 'beverage' ? 'Beverage' : item.type === 'area-style' ? 'Dining Style' : 'Dish'}</span>
-                  <span class="duration">{item.veg_note}</span>
-                </div>
-                <h4 class="food-title">{item.name_en}</h4>
-                <p class="card-ta tamil" lang="ta">{item.name_ta}</p>
-                <p class="food-desc">{item.description_en}</p>
-                <p class="food-where"><strong>Look around:</strong> {item.where_to_look}</p>
-                <p class="food-hours">{item.hours_note}</p>
-                <a class="food-src" href={item.source} target="_blank" rel="noopener noreferrer">Source ({item.checked_date})</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+
+      <div class="booking-grid">
+        <a class="booking-card" href="https://ttdconline.com" target="_blank" rel="noopener noreferrer">
+          <strong>TTDC Hotels &amp; Tours</strong>
+          <span>Official Hotel Tamil Nadu stays &amp; tour packages (ttdconline.com)</span>
+        </a>
+        <a class="booking-card" href="https://www.irctc.co.in/" target="_blank" rel="noopener noreferrer">
+          <strong>IRCTC Trains &amp; Stays</strong>
+          <span>Official rail tickets, retiring rooms &amp; tourism packages</span>
+        </a>
+        <a class="booking-card" href="https://www.tnstc.in/OTRSOnline/" target="_blank" rel="noopener noreferrer">
+          <strong>TNSTC / SETC Buses</strong>
+          <span>Official Tamil Nadu state express &amp; intercity bus booking</span>
+        </a>
+        <a class="booking-card" href="https://hrce.tn.gov.in/" target="_blank" rel="noopener noreferrer">
+          <strong>TN HR&amp;CE Temples</strong>
+          <span>Official temple darshan info, notices &amp; e-services</span>
+        </a>
+        <a class="booking-card" href="https://asi.nic.in/" target="_blank" rel="noopener noreferrer">
+          <strong>ASI Heritage Portal</strong>
+          <span>Archaeological Survey of India monument info</span>
+        </a>
+        <a class="booking-card" href="https://www.tamilnadutourism.tn.gov.in/" target="_blank" rel="noopener noreferrer">
+          <strong>TN Tourism Portal</strong>
+          <span>Department of Tourism official destinations directory</span>
+        </a>
+      </div>
+
+      <div class="helpline-row" aria-label="Emergency and tourist helplines">
+        {OFFICIAL_HELPLINES.map((h) => (
+          <div class="helpline-card">
+            <span class="helpline-label">{h.label}</span>
+            <a class="helpline-num" href={`tel:${h.tel}`}>{h.number}</a>
+            <span class="helpline-note">{h.note}</span>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .hero {
-    padding-block: clamp(2rem, 5vw, 4rem);
-    background:
-      linear-gradient(180deg, var(--purple-soft) 0%, var(--bg) 100%);
+    padding-block: clamp(2rem, 5vw, 3.75rem);
+    background: linear-gradient(180deg, var(--purple-soft) 0%, var(--bg) 100%);
     border-bottom: 1px solid var(--border);
   }
 
   .hero-inner {
     display: grid;
     gap: 2rem;
-    align-items: center;
+    align-items: start;
   }
 
-  @media (min-width: 820px) {
+  @media (min-width: 860px) {
     .hero-inner {
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 3rem;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 2.75rem;
     }
   }
 
@@ -147,12 +180,12 @@ const thanjavurFood = loadCityFood('thanjavur');
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--purple);
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.75rem;
   }
 
   .eyebrow-dot {
@@ -163,46 +196,45 @@ const thanjavurFood = loadCityFood('thanjavur');
   }
 
   .hero-title {
-    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-size: clamp(1.95rem, 4.8vw, 3.1rem);
     color: var(--ink);
   }
 
   .hero-accent {
     display: block;
-    margin-top: 0.45rem;
-    font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+    margin-top: 0.4rem;
+    font-size: clamp(1.05rem, 2.3vw, 1.45rem);
     color: var(--vermilion);
   }
 
   .hero-lead {
-    margin-top: 1rem;
+    margin-top: 0.9rem;
     max-width: 58ch;
     color: var(--ink-muted);
-    font-size: 1.02rem;
+    font-size: 0.98rem;
+  }
+
+  .hero-picker {
+    margin-top: 1.25rem;
+    max-width: 34rem;
   }
 
   .hero-actions {
-    margin-top: 1.5rem;
+    margin-top: 1rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.7rem 1.15rem;
+    padding: 0.65rem 1.1rem;
     border-radius: var(--radius-sm);
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     text-decoration: none;
-    transition: transform var(--dur-fast) var(--ease-snappy),
-      background-color var(--dur-fast) var(--ease-snappy);
-  }
-
-  .btn:hover {
-    transform: translateY(-1px);
   }
 
   .btn-primary {
@@ -213,16 +245,6 @@ const thanjavurFood = loadCityFood('thanjavur');
   .btn-primary:hover {
     background: var(--vermilion-hover);
     color: var(--on-vermilion);
-  }
-
-  .btn-secondary {
-    background: var(--turmeric);
-    color: var(--on-turmeric);
-  }
-
-  .btn-secondary:hover {
-    filter: brightness(0.95);
-    color: var(--on-turmeric);
   }
 
   .btn-outline-hero {
@@ -236,355 +258,266 @@ const thanjavurFood = loadCityFood('thanjavur');
     color: var(--purple);
   }
 
-  /* Stacked-tier visual motif */
   .hero-tiers {
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
-  }
-
-  .mini-tier {
-    padding: 0.85rem 1rem;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .mini-tier-1 {
-    background: var(--purple);
-    color: var(--on-purple);
-    border-color: transparent;
-  }
-
-  .mini-tier-2 {
-    background: var(--surface-elevated);
-    color: var(--ink);
-    margin-inline: 0.65rem;
-  }
-
-  .mini-tier-3 {
-    background: var(--surface);
-    color: var(--ink);
-    margin-inline: 1.3rem;
-  }
-
-  .mini-label {
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    opacity: 0.88;
-  }
-
-  .city-section {
-    padding-block: clamp(2.25rem, 5vw, 3.5rem);
-  }
-
-  .city-section-alt {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-  }
-
-  .section-header {
-    margin-bottom: 1.25rem;
-  }
-
-  .section-badge {
-    display: inline-block;
-    padding: 0.2rem 0.6rem;
-    border-radius: var(--radius-pill);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
-
-  .section-badge-vermilion {
-    background: var(--vermilion);
-    color: var(--on-vermilion);
-  }
-
-  .section-badge-purple {
-    background: var(--purple);
-    color: var(--on-purple);
-  }
-
-  .section-header h2 {
-    font-size: clamp(1.6rem, 3.5vw, 2.25rem);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.6rem;
-  }
-
-  .city-ta {
-    font-size: 0.65em;
-    color: var(--ink-muted);
-  }
-
-  .section-desc {
-    margin-top: 0.4rem;
-    color: var(--ink-muted);
-    max-width: 60ch;
-  }
-
-  /* Directory component styles (global so Preact island receives them cleanly) */
-  :global(.filter-bar) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-bottom: 1.25rem;
-  }
-
-  :global(.chip) {
-    padding: 0.4rem 0.75rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border-strong);
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color var(--dur-fast) var(--ease-snappy),
-      color var(--dur-fast) var(--ease-snappy),
-      border-color var(--dur-fast) var(--ease-snappy);
-  }
-
-  :global(.chip:hover) {
-    background: var(--purple-soft);
-    border-color: var(--purple);
-  }
-
-  :global(.chip-active) {
-    background: var(--purple);
-    color: var(--on-purple);
-    border-color: var(--purple);
-  }
-
-  :global(.tier-list) {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: 1fr;
     gap: 0.85rem;
   }
 
-  @media (min-width: 640px) {
-    :global(.tier-list) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 980px) {
-    :global(.tier-list) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  :global(.tier-card) {
+  .featured-card {
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
     box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
-    transition: transform var(--dur-fast) var(--ease-snappy),
-      box-shadow var(--dur-fast) var(--ease-snappy),
-      border-color var(--dur-fast) var(--ease-snappy);
+    gap: 0.45rem;
   }
 
-  :global(.tier-card:hover),
-  :global(.tier-card:focus-within) {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--border-strong);
-  }
-
-  :global(.card-link) {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 1rem 1.05rem 0.75rem;
-    text-decoration: none;
-    color: inherit;
-    gap: 0.4rem;
-  }
-
-  :global(.card-actions-bar) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.55rem 1.05rem 0.85rem;
-    border-top: 1px solid var(--border);
-  }
-
-  :global(.card-mini-link),
-  :global(.copy-loc-btn) {
-    padding: 0.24rem 0.55rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  :global(.card-mini-link:hover),
-  :global(.copy-loc-btn:hover) {
-    border-color: var(--purple);
-    color: var(--purple);
-    background: var(--purple-soft);
-  }
-
-  :global(.card-top) {
+  .featured-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    font-size: 0.78rem;
   }
 
-  :global(.cat-tag) {
+  .mode-badge {
+    font-size: 0.7rem;
     font-weight: 700;
-    color: var(--purple);
     text-transform: uppercase;
     letter-spacing: 0.04em;
+    padding: 0.18rem 0.5rem;
+    border-radius: var(--radius-pill);
   }
 
-  :global(.duration) {
-    color: var(--ink-muted);
-    font-weight: 600;
-  }
-
-  :global(.card-title) {
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    color: var(--ink);
-  }
-
-  :global(.card-ta) {
-    font-size: 0.9rem;
-    color: var(--ink-muted);
-  }
-
-  :global(.card-meta) {
-    margin-top: auto;
-    padding-top: 0.65rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.4rem;
-  }
-
-  :global(.badge-verify),
-  :global(.badge-ok) {
-    font-size: 0.74rem;
-    font-weight: 700;
-    padding: 0.2rem 0.5rem;
-    border-radius: var(--radius-sm);
-  }
-
-  :global(.badge-verify) {
-    background: var(--badge-verify-bg);
-    color: var(--badge-verify-ink);
-  }
-
-  :global(.badge-ok) {
+  .mode-full {
     background: var(--badge-ok-bg);
     color: var(--badge-ok-ink);
   }
 
-  :global(.crowd-chip) {
-    font-size: 0.72rem;
+  .featured-count {
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--ink-muted);
   }
 
-  /* Curated Local Food Section */
-  .food-section {
-    margin-top: 2.25rem;
-    padding-top: 1.5rem;
-    border-top: 1px dashed var(--border-strong);
-  }
-
-  .food-heading {
+  .featured-card h2 {
     font-size: 1.3rem;
-    color: var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
   }
 
-  .food-note {
-    margin-top: 0.3rem;
+  .featured-card h2 .tamil {
+    font-size: 0.72em;
+    color: var(--ink-muted);
+  }
+
+  .featured-card p {
     font-size: 0.88rem;
     color: var(--ink-muted);
-    max-width: 65ch;
   }
 
-  .food-grid {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 0;
+  .featured-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .mini-cta {
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .mini-cta:hover {
+    border-color: var(--purple);
+    color: var(--purple);
+  }
+
+  .mini-cta-fill {
+    background: var(--turmeric);
+    color: var(--on-turmeric);
+    border-color: transparent;
+  }
+
+  .mini-cta-fill:hover {
+    filter: brightness(0.95);
+    color: var(--on-turmeric);
+  }
+
+  .regions-section,
+  .portals-strip {
+    padding-block: clamp(2rem, 4.5vw, 3rem);
+  }
+
+  .portals-strip {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .section-head {
+    margin-bottom: 1.25rem;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.45rem, 3vw, 2rem);
+  }
+
+  .section-head p {
+    margin-top: 0.35rem;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    max-width: 64ch;
+  }
+
+  .regions-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.85rem;
+    gap: 1rem;
   }
 
-  @media (min-width: 640px) {
-    .food-grid {
+  @media (min-width: 720px) {
+    .regions-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  .food-card {
+  .region-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.05rem;
+  }
+
+  .region-title {
+    font-size: 1.08rem;
+    margin-bottom: 0.7rem;
+    color: var(--ink);
+  }
+
+  .region-title span {
+    color: var(--ink-muted);
+    font-size: 0.85em;
+    font-weight: 500;
+  }
+
+  .district-pills {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+  }
+
+  .district-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.32rem 0.65rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .district-pill:hover {
+    border-color: var(--purple);
+    background: var(--purple-soft);
+    color: var(--purple);
+  }
+
+  .district-pill-full {
+    border-color: var(--vermilion);
+    color: var(--vermilion);
+  }
+
+  .pill-star {
+    font-size: 0.75em;
+  }
+
+  .booking-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .booking-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.9rem 1rem;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    padding: 0.95rem 1.05rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color var(--dur-fast) var(--ease-snappy),
+      box-shadow var(--dur-fast) var(--ease-snappy);
+  }
+
+  .booking-card:hover {
+    border-color: var(--purple);
     box-shadow: var(--shadow-sm);
   }
 
-  .food-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.4rem;
-    font-size: 0.75rem;
+  .booking-card strong {
+    color: var(--vermilion);
+    font-size: 0.94rem;
   }
 
-  .food-title {
-    font-size: 1.05rem;
-    color: var(--ink);
-  }
-
-  .food-desc {
-    font-size: 0.88rem;
-    color: var(--ink);
-    line-height: 1.55;
-  }
-
-  .food-where,
-  .food-hours {
+  .booking-card span {
     font-size: 0.8rem;
     color: var(--ink-muted);
   }
 
-  .food-src {
-    margin-top: auto;
-    padding-top: 0.3rem;
+  .helpline-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.75rem;
+  }
+
+  .helpline-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.85rem 1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .helpline-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+  }
+
+  .helpline-num {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--purple);
+    text-decoration: none;
+  }
+
+  .helpline-note {
     font-size: 0.78rem;
-    font-weight: 600;
+    color: var(--ink-muted);
   }
 </style>

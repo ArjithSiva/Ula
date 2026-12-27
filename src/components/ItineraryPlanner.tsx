@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useAutoAnimate } from '@formkit/auto-animate/preact';
 import ThemedSelect, { type SelectOption } from './ThemedSelect';
+import SearchableSelect, { type SearchableOption } from './SearchableSelect';
 import CopyLocationButton from './CopyLocationButton';
 import {
   CATEGORY_LABELS,
   CITY_META,
   OFFICIAL_PORTALS,
+  type CityArrival,
+  type CityFestivals,
   type CityId,
   type Place,
   type PlaceCategory,
@@ -47,6 +50,7 @@ import {
   buildItinerary,
   decodePlanFromQuery,
   encodePlanToQuery,
+  START_HUBS,
   type BudgetTier,
   type PlannedDay,
   type TripInput,
@@ -62,6 +66,9 @@ interface MapProps {
 
 interface Props {
   allPlaces: Place[];
+  arrivals: Record<CityId, CityArrival>;
+  festivals: Record<CityId, CityFestivals>;
+  districtOptions: SearchableOption[];
 }
 
 const DEFAULT_INPUT: TripInput = {
@@ -70,15 +77,29 @@ const DEFAULT_INPUT: TripInput = {
   interests: [],
   budget: 'moderate',
   includeDayTrips: false,
+  startHub: 'center',
 };
 
-export default function ItineraryPlanner({ allPlaces }: Props) {
+interface WeatherState {
+  status: 'idle' | 'loading' | 'ready' | 'error' | 'offline';
+  maxTempC?: number;
+  rainProbPct?: number;
+  date?: string;
+}
+
+export default function ItineraryPlanner({
+  allPlaces,
+  arrivals,
+  festivals,
+  districtOptions,
+}: Props) {
   const [input, setInput] = useState<TripInput>(DEFAULT_INPUT);
   const [customOrder, setCustomOrder] = useState<string[][] | null>(null);
   const [selectedDayIdx, setSelectedDayIdx] = useState(0);
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const [showMobileMap, setShowMobileMap] = useState(false);
   const [shareStatus, setShareStatus] = useState<string | null>(null);
+  const [weather, setWeather] = useState<WeatherState>({ status: 'idle' });
   const [hydrated, setHydrated] = useState(false);
   const [MapComponent, setMapComponent] = useState<ComponentType<MapProps> | null>(null);
   const [listRef] = useAutoAnimate<HTMLOListElement>();
@@ -142,8 +163,40 @@ export default function ItineraryPlanner({ allPlaces }: Props) {
     setSelectedDayIdx(0);
     setActiveSlug(null);
     setShareStatus(null);
+    if (patch.city && patch.city !== input.city) {
+      setWeather({ status: 'idle' });
+    }
     setInput((prev) => ({ ...prev, ...patch }));
   }
+
+  async function handleCheckWeather() {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      setWeather({ status: 'offline' });
+      return;
+    }
+    const center = START_HUBS[input.city][0];
+    setWeather({ status: 'loading' });
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${center.lat}&longitude=${center.lng}&daily=temperature_2m_max,precipitation_probability_max&forecast_days=1&timezone=auto`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP error');
+      const data = await res.json();
+      const maxTempC = data?.daily?.temperature_2m_max?.[0];
+      const rainProbPct = data?.daily?.precipitation_probability_max?.[0];
+      const date = data?.daily?.time?.[0];
+      if (typeof maxTempC !== 'number') throw new Error('Missing temp');
+      setWeather({ status: 'ready', maxTempC, rainProbPct, date });
+    } catch {
+      setWeather({ status: 'error' });
+    }
+  }
+
+  const startHubOptions: SelectOption[] = START_HUBS[input.city].map((h) => ({
+    value: h.id,
+    label: h.label,
+  }));
+  const cityArrival = arrivals[input.city];
+  const cityFestivals = festivals[input.city];
 
   function toggleInterest(cat: PlaceCategory) {
     setCustomOrder(null);
@@ -228,7 +281,18 @@ export default function ItineraryPlanner({ allPlaces }: Props) {
               label="City"
               value={input.city}
               options={CITY_OPTIONS}
-              onChange={(city) => updateInput({ city, interests: [] })}
+              onChange={(city) => updateInput({ city, interests: [], startHub: 'center' })}
+            />
+          </div>
+
+          <div class="control-group">
+            <label for="plan-start" class="control-label">Starting near (no GPS)</label>
+            <ThemedSelect
+              id="plan-start"
+              label="Starting near"
+              value={input.startHub}
+              options={startHubOptions}
+              onChange={(startHub) => updateInput({ startHub })}
             />
           </div>
 
@@ -295,6 +359,9 @@ export default function ItineraryPlanner({ allPlaces }: Props) {
                 Reset order
               </button>
             )}
+            <button type="button" class="btn-outline" onClick={handleCheckWeather}>
+              {weather.status === 'loading' ? 'Checking…' : 'Check weather'}
+            </button>
             <button type="button" class="btn-outline" onClick={handleShare}>
               Share link
             </button>
@@ -303,6 +370,38 @@ export default function ItineraryPlanner({ allPlaces }: Props) {
             </button>
           </div>
         </div>
+
+        <div class="district-jump-row">
+          <span class="control-label">Other TN district?</span>
+          <SearchableSelect
+            id="planner-district-jump"
+            label="Jump to any Tamil Nadu district wrapper"
+            placeholder="Jump to any of the 38 districts…"
+            value={input.city}
+            options={districtOptions}
+            onChange={(slug) => {
+              if (slug === 'madurai' || slug === 'thanjavur') {
+                updateInput({ city: slug, interests: [], startHub: 'center' });
+              } else {
+                window.location.href = `/districts/${slug}/`;
+              }
+            }}
+          />
+        </div>
+
+        {weather.status === 'ready' && (
+          <p class="weather-status" role="status">
+            <strong>Today ({weather.date}) — {CITY_META[input.city].name}:</strong>{' '}
+            High {weather.maxTempC?.toFixed(0)}°C · Rain chance {weather.rainProbPct ?? '—'}%{' '}
+            <span class="weather-src">(via Open-Meteo, online only, zero user data stored)</span>
+          </p>
+        )}
+        {weather.status === 'offline' && (
+          <p class="weather-status" role="status">Offline — weather check requires an internet connection.</p>
+        )}
+        {weather.status === 'error' && (
+          <p class="weather-status" role="status">Could not reach Open-Meteo right now. Try again online.</p>
+        )}
 
         {shareStatus && (
           <p class="share-status" role="status" aria-live="polite">
@@ -436,7 +535,9 @@ export default function ItineraryPlanner({ allPlaces }: Props) {
 
                           <div class="stop-body">
                             <div class="stop-top">
-                              <span class="cat-tag">{CATEGORY_LABELS[stop.place.category]}</span>
+                              <span class={`slot-tag slot-${stop.timeSlot}`}>
+                                {stop.timeSlotLabel}
+                              </span>
                               <span class="duration">{stop.place.visit_duration_minutes} min</span>
                             </div>
 
@@ -544,6 +645,56 @@ export default function ItineraryPlanner({ allPlaces }: Props) {
           )}
         </aside>
       </div>
+
+      {/* Practical Arrival, Know Before You Go & Festival Notes */}
+      {(cityArrival || cityFestivals) && (
+        <section class="extras-grid no-print" aria-label="Practical trip tips">
+          {cityArrival && (
+            <div class="extra-panel">
+              <h3>Arrival &amp; Local Transit ({CITY_META[input.city].name})</h3>
+              <ul class="extra-list">
+                {cityArrival.hubs.map((h) => (
+                  <li key={h.id}>
+                    <strong>{h.label}:</strong> {h.note}
+                  </li>
+                ))}
+                {cityArrival.transit_notes.map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
+              <div class="extra-links">
+                <a href="https://www.irctc.co.in/" target="_blank" rel="noopener noreferrer">IRCTC Trains</a>
+                <a href="https://www.tnstc.in/OTRSOnline/" target="_blank" rel="noopener noreferrer">TNSTC Buses</a>
+              </div>
+            </div>
+          )}
+
+          {cityArrival && (
+            <div class="extra-panel">
+              <h3>Know Before You Go</h3>
+              <ul class="extra-list">
+                {cityArrival.checklist.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {cityFestivals && (
+            <div class="extra-panel extra-panel-wide">
+              <h3>Festival &amp; Peak-Day Notes (Static Cycles)</h3>
+              <ul class="extra-list">
+                {cityFestivals.items.map((f) => (
+                  <li key={f.name}>
+                    <strong>{f.name}</strong> ({f.window}) — {f.impact}{' '}
+                    <a href={f.source} target="_blank" rel="noopener noreferrer">Source</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Collapsible Official Portals & Booking Links hub */}
       <details class="portals-hub no-print">

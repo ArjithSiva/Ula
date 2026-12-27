@@ -1,0 +1,13 @@
+{
+  "slug": "cuddalore",
+  "name_en": "Cuddalore",
+  "name_ta": "கடலூர்",
+  "hq": "Cuddalore",
+  "region": "North",
+  "mode": "portal-wrapper",
+  "nic_url": "https://cuddalore.nic.in/",
+  "nic_tourism_url": "https://cuddalore.nic.in/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": false,
+  "checked_date": "2026-12-27"
+}

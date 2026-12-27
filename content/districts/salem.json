@@ -1,0 +1,13 @@
+{
+  "slug": "salem",
+  "name_en": "Salem",
+  "name_ta": "சேலம்",
+  "hq": "Salem",
+  "region": "West",
+  "mode": "portal-wrapper",
+  "nic_url": "https://salem.nic.in/",
+  "nic_tourism_url": "https://salem.nic.in/tourism/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": true,
+  "checked_date": "2026-12-27"
+}

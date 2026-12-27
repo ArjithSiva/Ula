@@ -1,0 +1,13 @@
+{
+  "slug": "tiruvarur",
+  "name_en": "Tiruvarur",
+  "name_ta": "திருவாரூர்",
+  "hq": "Tiruvarur",
+  "region": "Central",
+  "mode": "portal-wrapper",
+  "nic_url": "https://tiruvarur.nic.in/",
+  "nic_tourism_url": "https://tiruvarur.nic.in/tourism/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": false,
+  "checked_date": "2026-12-27"
+}

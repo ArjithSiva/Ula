@@ -1,0 +1,13 @@
+{
+  "slug": "tirunelveli",
+  "name_en": "Tirunelveli",
+  "name_ta": "திருநெல்வேலி",
+  "hq": "Tirunelveli",
+  "region": "South",
+  "mode": "portal-wrapper",
+  "nic_url": "https://tirunelveli.nic.in/",
+  "nic_tourism_url": "https://tirunelveli.nic.in/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": true,
+  "checked_date": "2026-12-27"
+}

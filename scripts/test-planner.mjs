@@ -102,6 +102,19 @@ assert.ok(m1.days[0].crowdAdvisory && m1.days[0].crowdAdvisory.includes('high-cr
 assert.ok(t2.days[1].coverability === 'tight' || t2.days[1].coverability === 'overpacked', 'Thanjavur Day 2 outskirts day trip flagged tight/overpacked');
 console.log('PASS: Feasibility estimates, coverability badges, crowd advisory & Google Maps URL');
 
+// 6c. V1.3 Starting-Point Override & Morning/Midday/Evening time-slot grouping
+const mRail = buildItinerary(madurai, { city: 'madurai', days: 1, interests: [], budget: 'moderate', includeDayTrips: false, startHub: 'railway' });
+const mRailQs = encodePlanToQuery(mRail.input);
+assert.ok(mRailQs.includes('start=railway'), 'startHub encodes into shareable URL query');
+const mRailDec = decodePlanFromQuery(mRailQs);
+assert.equal(mRailDec.input.startHub, 'railway', 'startHub decodes cleanly');
+assert.ok(mRail.notes.some((n) => n.includes('Madurai Railway Junction')), 'Starting-point note included');
+const validSlots = new Set(['morning', 'midday-indoor', 'evening']);
+assert.ok(m1.days[0].stops.every((s) => validSlots.has(s.timeSlot)), 'Every stop has valid Morning/Midday/Evening slot');
+const tBus = buildItinerary(thanjavur, { city: 'thanjavur', days: 1, interests: [], budget: 'moderate', includeDayTrips: false, startHub: 'bus' });
+assert.ok(tBus.notes.some((n) => n.includes('Thanjavur New Bus Stand')), 'Thanjavur bus stand starting-point note included');
+console.log('PASS: Starting-Point Override & Morning/Midday/Evening time-slot grouping');
+
 // 7. Sanity-check distances from anchor for all 30 places
 console.log('\n=== COORDINATE SANITY CHECK (distance from city anchor) ===');
 for (const [label, places] of [['madurai', madurai], ['thanjavur', thanjavur]]) {
@@ -120,7 +133,7 @@ function printSample(title, plan) {
     console.log(`  ${d.title} (${d.totalVisitMinutes} min visit, ~${d.approxSpanKm.toFixed(1)} km span)`);
     d.stops.forEach((s, i) => {
       const flags = [s.needsVerifyHours ? 'hours?' : '', s.needsVerifyFee ? 'fee?' : ''].filter(Boolean).join(',');
-      console.log(`    ${i + 1}. ${s.place.name_en} [${s.zone}] (${s.place.visit_duration_minutes} min) — ${s.approxTravelNote}${flags ? ` [${flags}]` : ''}`);
+      console.log(`    ${i + 1}. [${s.timeSlot}] ${s.place.name_en} [${s.zone}] (${s.place.visit_duration_minutes} min) — ${s.approxTravelNote}${flags ? ` [${flags}]` : ''}`);
     });
   }
   for (const n of plan.notes) console.log(`  Note: ${n}`);

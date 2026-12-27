@@ -1,0 +1,39 @@
+{
+  "city": "thanjavur",
+  "checked_date": "2026-12-27",
+  "hubs": [
+    {
+      "id": "center",
+      "label": "City Center (Brihadeeswarar Temple)",
+      "lat": 10.7828,
+      "lng": 79.1318,
+      "note": "Heritage core near the Big Temple and Maratha Palace."
+    },
+    {
+      "id": "railway",
+      "label": "Thanjavur Railway Junction (TJ)",
+      "lat": 10.7781,
+      "lng": 79.1381,
+      "note": "Main railhead ~1 km southeast of Brihadeeswarar Temple."
+    },
+    {
+      "id": "bus",
+      "label": "Thanjavur New Bus Stand",
+      "lat": 10.7501,
+      "lng": 79.1124,
+      "note": "Primary intercity bus terminal ~4 km southwest of the Big Temple."
+    }
+  ],
+  "transit_notes": [
+    "Nearest major airport is Tiruchirappalli International Airport (TRZ) — allow extra road transfer time.",
+    "Core sites (Big Temple, Sivaganga Park, Schwartz Church, Maratha Palace, Saraswathi Mahal Library) sit close together.",
+    "Outskirts clusters (Darasuram, Swamimalai, Kumbakonam, Gangaikonda Cholapuram) are 30–60 km northeast — plan a dedicated day trip by bus or cab."
+  ],
+  "checklist": [
+    "Slip-on footwear recommended for temple stone courtyards (granite floors get hot midday).",
+    "Modest dress expected inside active shrines (Brihadeeswarar, Swamimalai, Alangudi, Airavatesvara).",
+    "Saraswathi Mahal Library is closed Wednesdays and government holidays — confirm museum wing photography rules at the desk.",
+    "Carry water, sun protection, and verify midday temple closure breaks before setting out.",
+    "Check bus return timings early if visiting Gangaikonda Cholapuram or Manora Fort."
+  ]
+}

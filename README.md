@@ -1,18 +1,20 @@
-# Ula — Tamil Nadu Heritage Trip Planner & Voice Guide
+# Ula — Tamil Nadu Trip Wrapper & Heritage Planner
 
-Plan a short Tamil Nadu trip and listen to a guide at each place. **No accounts, no database, zero API keys.**
+Browse all **38 official Tamil Nadu districts** in one fast, offline-friendly wrapper—plus deep day-wise heritage planners for **Madurai** and **Thanjavur**. **No accounts, no database, zero API keys.**
 
 > Historical reference: [`ULA_PLAN_v2.md`](./ULA_PLAN_v2.md) (kept untouched)  
-> Current status: **V1.2 — Live on Cloudflare Workers with Static Assets**  
-> Live URL: **https://ula-tamil-nadu-guide.sec24ci016.workers.dev** (`dbf4af61-b8bd-4567-a61b-3f81227f0490`)
+> Current status: **V1.3 — Live on Cloudflare Workers with Static Assets**  
+> Live URL: **https://ula-tamil-nadu-guide.sec24ci016.workers.dev** (`98020556-97f6-464a-93ee-be2a19128d0e`)
 
 ## Stack
 - **Framework:** Astro 5 (static output) + pure Preact + TypeScript
+- **Districts Layer (V1.3):** 38 Zod-validated `content/districts/*.json` entries (`37` verified `/tourist-places/` subpaths + `1` root `sivaganga.nic.in`), regional homepage, and `/districts/{slug}/` wrapper pages
 - **Mapping:** MapLibre GL JS (`^6.23.1`, lazy-loaded only on `/itinerary`, explicit v6 ES module worker URL) + **OpenFreeMap** (`liberty` light / `dark` dark styles; no API key required)
-- **Voice Narration:** Zero-key browser-native `window.speechSynthesis` reader (`AudioGuide.tsx`) with English/Tamil voice fallback, play/pause/resume/stop, and speed control
-- **QR Codes:** Build-time inline SVG QR codes via `qrcode` (`^1.5.4`) on `/qr` (zero client QR JS bloat)
-- **Offline / PWA:** `public/manifest.webmanifest` + vanilla `public/sw.js` (handles full navigations and `<ClientRouter />` soft HTML fetches) + client-only `localStorage` & Cache API (`src/lib/offline.ts`)
-- **UI Controls:** Custom accessible pure-Preact `ThemedSelect.tsx` (`role="listbox"`, keyboard nav) styled with Festival car light & dark tokens
+- **Planner (V1.3):** Morning / Midday Indoor / Evening temple-break grouping, Starting-Point Override (Railway/Bus/Airport/Center, no GPS), feasibility & coverability badges, festival notes, Know Before You Go checklist, and optional on-demand zero-key **Open-Meteo** weather hint
+- **Voice Narration:** Zero-key browser-native `window.speechSynthesis` reader (`AudioGuide.tsx`) with English/Tamil voice fallback
+- **QR Codes:** Build-time inline SVG QR codes via `qrcode` (`^1.5.4`) on `/qr` (all 30 `/places/{city}/{slug}/` routes preserved)
+- **Offline / PWA:** `public/manifest.webmanifest` + vanilla `public/sw.js` (caches shell + explicitly saved pages; never precaches all 38 districts or `maplibre-gl`)
+- **UI Controls:** Pure-Preact `ThemedSelect.tsx` & `SearchableSelect.tsx` (`combobox` + `role="listbox"`) styled with Festival car tokens
 - **Fonts:** `Fraunces` (headings), `Noto Sans Tamil` + `Noto Sans` (bilingual body)
 - **Hosting:** Cloudflare Workers with Static Assets (`wrangler.jsonc`)
 
@@ -20,8 +22,8 @@ Plan a short Tamil Nadu trip and listen to a guide at each place. **No accounts,
 ```bash
 pnpm install             # Install dependencies
 pnpm dev                 # Start local Astro dev server
-pnpm run validate:places # Validate all content/places/{city}/*.json and content/food/{city}.json files
-pnpm run test:planner    # Run deterministic planner & feasibility unit tests
+pnpm run validate:places # Validate all 38 districts, 30 places, 7 food items, festivals & arrival JSONs
+pnpm run test:planner    # Run deterministic planner, feasibility, start-hub & slot unit tests
 pnpm check               # Run astro check (TypeScript & Astro diagnostics)
 pnpm build               # Validate JSON data + build static site to dist/
 pnpm run verify:qr       # Verify all 30 QR SVG targets in dist/qr/index.html
@@ -30,4 +32,4 @@ pnpm preview             # Preview built site locally
 
 ## Environment Variables
 - `PUBLIC_SITE_URL` — Set to your live HTTPS origin before building `/qr` sheets for real-world printing (e.g., `https://ula-tamil-nadu-guide.sec24ci016.workers.dev`). When unset, `/qr` falls back to `http://localhost:4321` and displays a warning banner.
-- **No other API keys or secrets are required in V1.2.**
+- **Zero API keys or secrets required.**

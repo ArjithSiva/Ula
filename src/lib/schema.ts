@@ -81,6 +81,65 @@ export const CityFoodSchema = z.object({
 export type FoodItem = z.infer<typeof FoodItemSchema>;
 export type CityFood = z.infer<typeof CityFoodSchema>;
 
+export const DistrictRegionSchema = z.enum(['North', 'Central', 'West', 'South']);
+export type DistrictRegion = z.infer<typeof DistrictRegionSchema>;
+
+export const DistrictSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  name_en: z.string().min(2),
+  name_ta: z.string().min(1),
+  hq: z.string().min(2),
+  region: DistrictRegionSchema,
+  mode: z.enum(['full-planner', 'portal-wrapper']),
+  nic_url: z.string().url(),
+  nic_tourism_url: z.string().url(),
+  nic_tourism_verified: z.boolean(),
+  forest_or_trek: z.boolean().optional(),
+  checked_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+});
+
+export type District = z.infer<typeof DistrictSchema>;
+
+export const FestivalSchema = z.object({
+  city: z.enum(['madurai', 'thanjavur']),
+  checked_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  items: z.array(
+    z.object({
+      name: z.string().min(3),
+      window: z.string().min(3),
+      impact: z.string().min(10),
+      source: z.string().url(),
+    }),
+  ),
+});
+
+export type CityFestivals = z.infer<typeof FestivalSchema>;
+
+export const ArrivalHubSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  label: z.string().min(2),
+  lat: z.number().min(8).max(14),
+  lng: z.number().min(76).max(81),
+  note: z.string().min(3),
+});
+
+export const ArrivalSchema = z.object({
+  city: z.enum(['madurai', 'thanjavur']),
+  checked_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  hubs: z.array(ArrivalHubSchema).min(1),
+  transit_notes: z.array(z.string().min(5)),
+  checklist: z.array(z.string().min(5)),
+});
+
+export type CityArrival = z.infer<typeof ArrivalSchema>;
+export type ArrivalHub = z.infer<typeof ArrivalHubSchema>;
+
+export const OFFICIAL_HELPLINES = [
+  { label: 'Emergency (Police / Fire / Medical)', number: '112', tel: '112', note: 'All-India 24×7 emergency number' },
+  { label: 'India Tourist Helpline', number: '1363', tel: '1363', note: 'Ministry of Tourism 24×7 multilingual (or 1800 11 1363)' },
+  { label: 'Tamil Nadu Tourism Support', number: '1800 425 31111', tel: '180042531111', note: 'Toll-free TN Tourism / TTDC inquiry desk' },
+] as const;
+
 export const OFFICIAL_PORTALS: {
   label: string;
   url: string;

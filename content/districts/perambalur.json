@@ -1,0 +1,13 @@
+{
+  "slug": "perambalur",
+  "name_en": "Perambalur",
+  "name_ta": "பெரம்பலூர்",
+  "hq": "Perambalur",
+  "region": "Central",
+  "mode": "portal-wrapper",
+  "nic_url": "https://perambalur.nic.in/",
+  "nic_tourism_url": "https://perambalur.nic.in/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": false,
+  "checked_date": "2026-12-27"
+}

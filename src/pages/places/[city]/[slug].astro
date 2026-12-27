@@ -37,7 +37,7 @@ const copyLocationText = `${place.name_en} (${place.name_ta})\nCoordinates: ${pl
     <nav class="breadcrumb no-print" aria-label="Breadcrumb">
       <a href="/">Home</a>
       <span aria-hidden="true">/</span>
-      <a href={`/#${place.city}`}>{cityMeta.name}</a>
+      <a href={`/districts/${place.city}/`}>{cityMeta.name}</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">{place.name_en}</span>
     </nav>

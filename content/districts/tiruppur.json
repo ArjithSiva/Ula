@@ -1,0 +1,13 @@
+{
+  "slug": "tiruppur",
+  "name_en": "Tiruppur",
+  "name_ta": "திருப்பூர்",
+  "hq": "Tiruppur",
+  "region": "West",
+  "mode": "portal-wrapper",
+  "nic_url": "https://tiruppur.nic.in/",
+  "nic_tourism_url": "https://tiruppur.nic.in/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": false,
+  "checked_date": "2026-12-27"
+}

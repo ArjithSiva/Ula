@@ -1,0 +1,24 @@
+{
+  "city": "madurai",
+  "checked_date": "2026-12-27",
+  "items": [
+    {
+      "name": "Chithirai Festival (Meenakshi Thirukalyanam & Car Procession)",
+      "window": "Typically April (Tamil month Chithirai)",
+      "impact": "Extreme citywide crowds around Meenakshi Temple & Vaigai riverbed; road diversions and multi-hour darshan queues.",
+      "source": "https://madurai.nic.in/tourist-places/"
+    },
+    {
+      "name": "Float Festival (Thai Poosam / Teppakulam)",
+      "window": "Typically January–February",
+      "impact": "Very heavy evening crowds around Vandiyur Mariamman Teppakulam.",
+      "source": "https://madurai.nic.in/tourist-places/"
+    },
+    {
+      "name": "Navarathri & Avani Moolam",
+      "window": "Typically August–October",
+      "impact": "Increased temple footfall in the mornings and evenings; confirm exact annual dates locally.",
+      "source": "https://hrce.tn.gov.in/"
+    }
+  ]
+}

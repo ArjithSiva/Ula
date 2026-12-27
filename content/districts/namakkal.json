@@ -1,0 +1,13 @@
+{
+  "slug": "namakkal",
+  "name_en": "Namakkal",
+  "name_ta": "நாமக்கல்",
+  "hq": "Namakkal",
+  "region": "West",
+  "mode": "portal-wrapper",
+  "nic_url": "https://namakkal.nic.in/",
+  "nic_tourism_url": "https://namakkal.nic.in/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": true,
+  "checked_date": "2026-12-27"
+}

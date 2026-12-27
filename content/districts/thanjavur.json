@@ -1,0 +1,13 @@
+{
+  "slug": "thanjavur",
+  "name_en": "Thanjavur",
+  "name_ta": "தஞ்சாவூர்",
+  "hq": "Thanjavur",
+  "region": "Central",
+  "mode": "full-planner",
+  "nic_url": "https://thanjavur.nic.in/",
+  "nic_tourism_url": "https://thanjavur.nic.in/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": false,
+  "checked_date": "2026-12-27"
+}

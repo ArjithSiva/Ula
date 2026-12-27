@@ -1,0 +1,13 @@
+{
+  "slug": "thoothukudi",
+  "name_en": "Thoothukudi",
+  "name_ta": "தூத்துக்குடி",
+  "hq": "Thoothukudi",
+  "region": "South",
+  "mode": "portal-wrapper",
+  "nic_url": "https://thoothukudi.nic.in/",
+  "nic_tourism_url": "https://thoothukudi.nic.in/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": false,
+  "checked_date": "2026-12-27"
+}

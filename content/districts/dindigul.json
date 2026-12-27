@@ -1,0 +1,13 @@
+{
+  "slug": "dindigul",
+  "name_en": "Dindigul",
+  "name_ta": "திண்டுக்கல்",
+  "hq": "Dindigul",
+  "region": "South",
+  "mode": "portal-wrapper",
+  "nic_url": "https://dindigul.nic.in/",
+  "nic_tourism_url": "https://dindigul.nic.in/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": true,
+  "checked_date": "2026-12-27"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "karur",
+  "name_en": "Karur",
+  "name_ta": "கரூர்",
+  "hq": "Karur",
+  "region": "Central",
+  "mode": "portal-wrapper",
+  "nic_url": "https://karur.nic.in/",
+  "nic_tourism_url": "https://karur.nic.in/tourism/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": false,
+  "checked_date": "2026-12-27"
+}

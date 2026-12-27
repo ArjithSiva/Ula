@@ -10,9 +10,40 @@ export const TripInputSchema = z.object({
   interests: z.array(PlaceCategorySchema).default([]),
   budget: BudgetSchema.default('moderate'),
   includeDayTrips: z.boolean().default(false),
+  startHub: z.string().regex(/^[a-z0-9-]+$/).default('center'),
 });
 
 export type TripInput = z.infer<typeof TripInputSchema>;
+
+export interface StartHubPoint {
+  id: string;
+  label: string;
+  lat: number;
+  lng: number;
+}
+
+/** Verified starting-point coordinates (mirroring content/arrival/{city}.json) for pure Node/browser determinism. */
+export const START_HUBS: Record<CityId, StartHubPoint[]> = {
+  madurai: [
+    { id: 'center', label: 'City Center (Meenakshi Temple)', lat: 9.9195, lng: 78.119 },
+    { id: 'railway', label: 'Madurai Railway Junction (MDU)', lat: 9.92, lng: 78.1103 },
+    { id: 'bus', label: 'Mattuthavani Bus Stand (MGR)', lat: 9.9439, lng: 78.1561 },
+    { id: 'airport', label: 'Madurai Airport (IXM)', lat: 9.8336, lng: 78.0894 },
+  ],
+  thanjavur: [
+    { id: 'center', label: 'City Center (Brihadeeswarar Temple)', lat: 10.7828, lng: 79.1318 },
+    { id: 'railway', label: 'Thanjavur Railway Junction (TJ)', lat: 10.7781, lng: 79.1381 },
+    { id: 'bus', label: 'Thanjavur New Bus Stand', lat: 10.7501, lng: 79.1124 },
+  ],
+};
+
+export type TimeSlot = 'morning' | 'midday-indoor' | 'evening';
+
+export const TIME_SLOT_LABELS: Record<TimeSlot, string> = {
+  morning: 'Morning (before midday break)',
+  'midday-indoor': 'Midday Indoor (cool/shaded)',
+  evening: 'Evening (post-break reopen)',
+};
 
 export type PlaceZone = 'core' | 'outskirts';
 
@@ -74,6 +105,8 @@ export const CITY_CONFIG: Record<CityId, CityConfig> = {
 export interface PlannedStop {
   place: Place;
   zone: PlaceZone;
+  timeSlot: TimeSlot;
+  timeSlotLabel: string;
   distanceFromPrevKm: number | null;
   approxTravelNote: string;
   needsVerifyHours: boolean;
@@ -200,7 +233,40 @@ export function buildGoogleMapsDayUrl(stops: PlannedStop[]): string {
   return `https://www.google.com/maps/dir/?${params.toString()}`;
 }
 
-function buildDayFromStops(dayNumber: number, places: Place[]): PlannedDay {
+function assignTimeSlot(place: Place, index: number, total: number): TimeSlot {
+  if (
+    place.category === 'museum' ||
+    place.category === 'palace' ||
+    place.category === 'library' ||
+    place.category === 'heritage-hall'
+  ) {
+    return 'midday-indoor';
+  }
+  if (index === 0) return 'morning';
+  if (index >= total - 1 && total >= 3) return 'evening';
+  return index % 2 === 1 ? 'morning' : 'evening';
+}
+
+function resolveStartPoint(city: CityId, startHubId?: string): StartHubPoint {
+  const hubs = START_HUBS[city];
+  return hubs.find((h) => h.id === startHubId) ?? hubs[0];
+}
+
+const SLOT_ORDER: Record<TimeSlot, number> = {
+  morning: 0,
+  'midday-indoor': 1,
+  evening: 2,
+};
+
+function buildDayFromStops(dayNumber: number, rawPlaces: Place[]): PlannedDay {
+  const slotted = rawPlaces.map((place, idx) => ({
+    place,
+    timeSlot: assignTimeSlot(place, idx, rawPlaces.length),
+    origIdx: idx,
+  }));
+  // Stably sort so each day flows logically morning -> midday-indoor -> evening
+  slotted.sort((a, b) => SLOT_ORDER[a.timeSlot] - SLOT_ORDER[b.timeSlot] || a.origIdx - b.origIdx);
+
   let prev: Place | null = null;
   let totalVisitMinutes = 0;
   let approxSpanKm = 0;
@@ -212,7 +278,7 @@ function buildDayFromStops(dayNumber: number, places: Place[]): PlannedDay {
   let hasCore = false;
   let hasOutskirts = false;
 
-  const stops: PlannedStop[] = places.map((place) => {
+  const stops: PlannedStop[] = slotted.map(({ place, timeSlot }) => {
     const zone = getPlaceZone(place);
     if (zone === 'core') hasCore = true;
     else hasOutskirts = true;
@@ -235,6 +301,8 @@ function buildDayFromStops(dayNumber: number, places: Place[]): PlannedDay {
     return {
       place,
       zone,
+      timeSlot,
+      timeSlotLabel: TIME_SLOT_LABELS[timeSlot],
       distanceFromPrevKm: dist,
       approxTravelNote: estimateTravelNote(dist),
       needsVerifyHours: vHours,
@@ -331,18 +399,24 @@ export function buildItinerary(cityPlaces: Place[], rawInput: Partial<TripInput>
   const corePlaces = filtered.filter((p) => getPlaceZone(p) === 'core');
   const outskirtsPlaces = filtered.filter((p) => getPlaceZone(p) === 'outskirts');
 
-  // Sort core stops so the city anchor is visited first, then nearest-neighbor within core
-  const anchorPoint = { lat: cfg.anchorLat, lng: cfg.anchorLng };
+  // Sort core stops: when starting at "center", anchor first; otherwise nearest-neighbor from chosen transit hub!
+  const startHub = resolveStartPoint(input.city, input.startHub);
+  const anchorPoint = { lat: startHub.lat, lng: startHub.lng };
   const orderedCore = orderNearestNeighbor(
     [...corePlaces].sort((a, b) => {
-      if (a.slug === cfg.anchorSlug) return -1;
-      if (b.slug === cfg.anchorSlug) return 1;
+      if (startHub.id === 'center') {
+        if (a.slug === cfg.anchorSlug) return -1;
+        if (b.slug === cfg.anchorSlug) return 1;
+      }
       const br = budgetRank(a) - budgetRank(b);
       if (br !== 0) return br;
       return a.slug.localeCompare(b.slug);
     }),
     anchorPoint,
   );
+  if (startHub.id !== 'center') {
+    notes.push(`Ordered from starting point: ${startHub.label} (no GPS used).`);
+  }
 
   // Decide whether outskirts/day-trip sites are eligible
   const allowOutskirts = input.includeDayTrips;
@@ -473,6 +547,9 @@ export function encodePlanToQuery(
   if (input.includeDayTrips) {
     params.set('daytrips', '1');
   }
+  if (input.startHub && input.startHub !== 'center') {
+    params.set('start', input.startHub);
+  }
   if (customOrderByDay && customOrderByDay.length > 0) {
     const encoded = customOrderByDay.map((d) => d.join(',')).join('|');
     if (encoded) params.set('order', encoded);
@@ -497,12 +574,17 @@ export function decodePlanFromQuery(search: string): {
   const daysRes = TripInputSchema.shape.days.safeParse(params.get('days'));
   const budgetRes = BudgetSchema.safeParse(params.get('budget'));
 
+  const rawStart = params.get('start');
+  const city = cityRes.success ? cityRes.data : 'madurai';
+  const validStart = rawStart && START_HUBS[city].some((h) => h.id === rawStart) ? rawStart : 'center';
+
   const input: TripInput = {
-    city: cityRes.success ? cityRes.data : 'madurai',
+    city,
     days: daysRes.success ? daysRes.data : 1,
     interests,
     budget: budgetRes.success ? budgetRes.data : 'moderate',
     includeDayTrips: params.get('daytrips') === '1',
+    startHub: validStart,
   };
 
   const rawOrder = params.get('order');

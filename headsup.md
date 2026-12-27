@@ -12,6 +12,15 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
+## V1.3 All-38-District Trip Wrapper & Smarter Planner (Live)
+- **Active Version ID:** `98020556-97f6-464a-93ee-be2a19128d0e` on `https://ula-tamil-nadu-guide.sec24ci016.workers.dev`.
+- **All 38 official TN districts (`content/districts/*.json`):** Generated from verified official district list (`igod.gov.in` / `lokbhavan.tn.gov.in`) and live-checked on `2026-12-27`: **37/38** resolved HTTP `200` directly to `/tourist-places/` or `/tourism/tourist-places/`; **`sivaganga`** returned root `https://sivaganga.nic.in/` (`nic_tourism_verified: false`). Zero fabricated places for the 36 `Portal Wrapper` districts.
+- **Homepage redesign (`/`):** Replaced the 30-place wall of cards with a clean Festival car wrapper featuring the `SearchableSelect` district picker, 2 featured `Full Planner Ready` cards (Madurai & Thanjavur), all 38 districts grouped by region (North/Central/West/South), and official booking/stay/helpline cards (`112`, `1363`, `1800 425 31111`).
+- **Official portal URL checks (`2026-12-27`):** `tnstc.in` → `200` `https://www.tnstc.in/OTRSOnline/`, `hrce.tn.gov.in` → `200`, `asi.nic.in` → `200`. **TTDC:** `https://www.ttdcbooking.com/` is TTDC's current official booking domain (alongside `ttdconline.com`; both timed out on Node HEAD probes, confirmed via official search results). Never linked commercial `tamilnadutourism.com`.
+- **Stable time-slot ordering (`src/lib/planner.ts`):** Each day's stops are stably sorted `morning` → `midday-indoor` → `evening` before computing hop distances and the multi-stop Google Maps link.
+- **Smarter Planner (`src/lib/planner.ts` & `/itinerary/`):** Added **Morning / Midday Indoor / Evening** slot grouping, **Starting-Point Override** (`center`, `railway`, `bus`, `airport` encoded in `?start=` URL query, zero GPS), **Know Before You Go** checklist, **Arrival & Local Transit** guide, static **Festival & Peak-Day** notes (`content/festivals/*.json`), and an optional on-demand zero-key **Open-Meteo** `Check weather` button (online only, never cached).
+- **Offline safety:** `public/sw.js` stays lightweight—shell + saved pages only; never precaches all 38 district pages or `maplibre-gl`. All 30 `/places/{city}/{slug}/` routes remain intact so printed QR sheets never break.
+
 ## V1.2 Fix & Scope Update (Live)
 - **Active Version ID:** `dbf4af61-b8bd-4567-a61b-3f81227f0490` on `https://ula-tamil-nadu-guide.sec24ci016.workers.dev`.
 - **Removed `BHASHINI_API_KEY` & build-time audio:** Deleted `scripts/build-audio.mjs`, `src/data/audio-manifest.json`, and the `audio:build` script. Replaced `AudioGuide.tsx` with a **zero-key browser-native `window.speechSynthesis` reader** (play/pause/resume/stop, speed control, English/Tamil voice detection, honest notice when a device lacks a Tamil voice).

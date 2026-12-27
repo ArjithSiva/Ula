@@ -1,0 +1,45 @@
+{
+  "city": "madurai",
+  "checked_date": "2026-12-27",
+  "hubs": [
+    {
+      "id": "center",
+      "label": "City Center (Meenakshi Temple)",
+      "lat": 9.9195,
+      "lng": 78.119,
+      "note": "Walkable core heritage area."
+    },
+    {
+      "id": "railway",
+      "label": "Madurai Railway Junction (MDU)",
+      "lat": 9.92,
+      "lng": 78.1103,
+      "note": "Main railhead ~1 km west of Meenakshi Temple."
+    },
+    {
+      "id": "bus",
+      "label": "Mattuthavani Bus Stand (MGR)",
+      "lat": 9.9439,
+      "lng": 78.1561,
+      "note": "Primary intercity bus terminal ~5 km northeast of the temple core."
+    },
+    {
+      "id": "airport",
+      "label": "Madurai Airport (IXM)",
+      "lat": 9.8336,
+      "lng": 78.0894,
+      "note": "Approx. 10–12 km south of central Madurai."
+    }
+  ],
+  "transit_notes": [
+    "Autos and city buses connect MDU Railway Junction, Mattuthavani (MGR) Bus Stand, and the Meenakshi Temple core.",
+    "Outskirts stops (Alagar Kovil, Pazhamudircholai, Keezhadi, Samanar Hills) are best covered as a separate half-day or full-day cab/bus cluster."
+  ],
+  "checklist": [
+    "Footwear must be left at manned stands outside temple gates (carry small change or slip-on shoes).",
+    "Modest dress is expected inside temples and religious shrines.",
+    "Mobile phones and cameras may need to be deposited at Meenakshi Temple lockers — confirm current rules at the entrance.",
+    "Carry drinking water and plan shaded/indoor stops during peak afternoon heat (12:00 PM–3:30 PM).",
+    "Most temples close midday (typically ~12:30 PM–4:00 PM); confirm exact timings locally."
+  ]
+}

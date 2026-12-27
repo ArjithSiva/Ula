@@ -1,0 +1,13 @@
+{
+  "slug": "coimbatore",
+  "name_en": "Coimbatore",
+  "name_ta": "கோயம்புத்தூர்",
+  "hq": "Coimbatore",
+  "region": "West",
+  "mode": "portal-wrapper",
+  "nic_url": "https://coimbatore.nic.in/",
+  "nic_tourism_url": "https://coimbatore.nic.in/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": true,
+  "checked_date": "2026-12-27"
+}

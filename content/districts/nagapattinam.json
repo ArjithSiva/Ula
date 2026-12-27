@@ -1,0 +1,13 @@
+{
+  "slug": "nagapattinam",
+  "name_en": "Nagapattinam",
+  "name_ta": "நாகப்பட்டினம்",
+  "hq": "Nagapattinam",
+  "region": "Central",
+  "mode": "portal-wrapper",
+  "nic_url": "https://nagapattinam.nic.in/",
+  "nic_tourism_url": "https://nagapattinam.nic.in/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": false,
+  "checked_date": "2026-12-27"
+}

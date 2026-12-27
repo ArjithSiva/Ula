@@ -1,0 +1,13 @@
+{
+  "slug": "vellore",
+  "name_en": "Vellore",
+  "name_ta": "வேலூர்",
+  "hq": "Vellore",
+  "region": "North",
+  "mode": "portal-wrapper",
+  "nic_url": "https://vellore.nic.in/",
+  "nic_tourism_url": "https://vellore.nic.in/tourist-places/",
+  "nic_tourism_verified": true,
+  "forest_or_trek": false,
+  "checked_date": "2026-12-27"
+}
