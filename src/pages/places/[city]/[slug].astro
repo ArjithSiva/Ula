@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import AudioGuide from '@/components/AudioGuide';
 import SaveOfflineButton from '@/components/SaveOfflineButton';
-import audioManifest from '@/data/audio-manifest.json';
+import CopyLocationButton from '@/components/CopyLocationButton';
 import { loadAllPlaces, loadCityPlaces, needsLocalVerification } from '@/lib/places';
 import { CATEGORY_LABELS, CITY_META, type Place } from '@/lib/schema';
 
@@ -25,11 +25,8 @@ const idx = cityPlaces.findIndex((p) => p.slug === place.slug);
 const prev = idx > 0 ? cityPlaces[idx - 1] : null;
 const next = idx < cityPlaces.length - 1 ? cityPlaces[idx + 1] : null;
 const verifyFlag = needsLocalVerification(place);
-const manifestFiles = (audioManifest.files ?? {}) as Record<
-  string,
-  { ta: string | null; en: string | null }
->;
-const audioEntry = manifestFiles[`${place.city}/${place.slug}`] ?? { ta: null, en: null };
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${place.coordinates.lat},${place.coordinates.lng}`;
+const copyLocationText = `${place.name_en} (${place.name_ta})\nCoordinates: ${place.coordinates.lat.toFixed(4)}, ${place.coordinates.lng.toFixed(4)}\nMaps: ${mapsUrl}`;
 ---
 
 <BaseLayout
@@ -60,9 +57,22 @@ const audioEntry = manifestFiles[`${place.city}/${place.slug}`] ?? { ta: null, e
           slug={place.slug}
           nameEn={place.name_en}
           nameTa={place.name_ta}
-          audioTa={audioEntry.ta}
-          audioEn={audioEntry.en}
+          audioTa={null}
+          audioEn={null}
         />
+        <CopyLocationButton
+          client:load
+          label="Copy location"
+          text={copyLocationText}
+        />
+        <a
+          href={mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="qr-link-btn"
+        >
+          Open in Google Maps
+        </a>
         <a href="/qr" class="qr-link-btn">View QR sheet</a>
       </div>
     </header>
@@ -119,12 +129,12 @@ const audioEntry = manifestFiles[`${place.city}/${place.slug}`] ?? { ta: null, e
       </aside>
     )}
 
-    <section class="no-print" aria-label="Audio guide">
+    <section class="no-print" aria-label="Voice reader">
       <AudioGuide
         client:load
         placeName={place.name_en}
-        audioTa={audioEntry.ta}
-        audioEn={audioEntry.en}
+        textEn={`${place.name_en}. ${place.history_en}`}
+        textTa={`${place.name_ta}. ${place.history_ta}`}
       />
     </section>
 
@@ -304,13 +314,12 @@ const audioEntry = manifestFiles[`${place.city}/${place.slug}`] ?? { ta: null, e
   .story-card {
     background: var(--bg);
     border: 1px solid var(--border);
-    border-left: 4px solid var(--purple);
     border-radius: var(--radius-md);
     padding: 1.15rem;
   }
 
   .story-ta {
-    border-left-color: var(--vermilion);
+    background: var(--surface);
   }
 
   .story-card h2 {
@@ -399,13 +408,65 @@ const audioEntry = manifestFiles[`${place.city}/${place.slug}`] ?? { ta: null, e
     font-weight: 600;
   }
 
+  :global(.copy-loc-main-btn) {
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--purple);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  :global(.copy-loc-main-btn:hover) {
+    background: var(--purple-soft);
+    border-color: var(--purple);
+  }
+
   :global(.audio-guide) {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-left: 4px solid var(--turmeric);
     border-radius: var(--radius-md);
     padding: 1.05rem 1.15rem;
     margin-bottom: 1.25rem;
+  }
+
+  :global(.audio-meta) {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.65rem;
+  }
+
+  :global(.audio-notice) {
+    font-size: 0.84rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--badge-verify-bg);
+    color: var(--badge-verify-ink);
+    margin-bottom: 0.65rem;
+  }
+
+  :global(.stop-btn) {
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+
+  :global(.stop-btn:disabled) {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  :global(.speed-control) {
+    margin-left: auto;
   }
 
   :global(.audio-head) {

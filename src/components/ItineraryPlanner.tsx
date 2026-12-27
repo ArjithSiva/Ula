@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useAutoAnimate } from '@formkit/auto-animate/preact';
+import ThemedSelect, { type SelectOption } from './ThemedSelect';
+import CopyLocationButton from './CopyLocationButton';
 import {
   CATEGORY_LABELS,
   CITY_META,
@@ -8,6 +10,38 @@ import {
   type Place,
   type PlaceCategory,
 } from '@/lib/schema';
+
+const CITY_OPTIONS: SelectOption<CityId>[] = [
+  { value: 'madurai', label: 'Madurai (மதுரை)' },
+  { value: 'thanjavur', label: 'Thanjavur (தஞ்சாவூர்)' },
+];
+
+const DAY_OPTIONS: SelectOption[] = [
+  { value: '1', label: '1 day' },
+  { value: '2', label: '2 days' },
+  { value: '3', label: '3 days' },
+];
+
+const BUDGET_OPTIONS: SelectOption<BudgetTier>[] = [
+  { value: 'budget', label: 'Budget (free stops first)' },
+  { value: 'moderate', label: 'Moderate' },
+  { value: 'flexible', label: 'Flexible' },
+];
+
+function formatStopLocation(stop: PlannedDay['stops'][number]): string {
+  const { place } = stop;
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${place.coordinates.lat},${place.coordinates.lng}`;
+  return `${place.name_en} (${place.name_ta})\nCoordinates: ${place.coordinates.lat.toFixed(4)}, ${place.coordinates.lng.toFixed(4)}\nMaps: ${mapsUrl}`;
+}
+
+function formatDayLocations(day: PlannedDay, cityName: string): string {
+  const lines = day.stops.map((stop, i) => {
+    const p = stop.place;
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${p.coordinates.lat},${p.coordinates.lng}`;
+    return `${i + 1}. ${p.name_en} — ${p.coordinates.lat.toFixed(4)}, ${p.coordinates.lng.toFixed(4)}\n   ${mapsUrl}`;
+  });
+  return `Ula · ${cityName} · ${day.title}\n${lines.join('\n')}\nRoute: ${day.googleMapsDirectionsUrl}`;
+}
 import {
   applyCustomOrder,
   buildItinerary,
@@ -189,54 +223,35 @@ export default function ItineraryPlanner({ allPlaces }: Props) {
         <div class="control-grid">
           <div class="control-group">
             <label for="plan-city" class="control-label">City</label>
-            <select
+            <ThemedSelect
               id="plan-city"
-              class="control-select"
+              label="City"
               value={input.city}
-              onChange={(e) =>
-                updateInput({
-                  city: (e.currentTarget as HTMLSelectElement).value as CityId,
-                  interests: [],
-                })
-              }
-            >
-              <option value="madurai">Madurai (மதுரை)</option>
-              <option value="thanjavur">Thanjavur (தஞ்சாவூர்)</option>
-            </select>
+              options={CITY_OPTIONS}
+              onChange={(city) => updateInput({ city, interests: [] })}
+            />
           </div>
 
           <div class="control-group">
             <label for="plan-days" class="control-label">Days</label>
-            <select
+            <ThemedSelect
               id="plan-days"
-              class="control-select"
+              label="Days"
               value={String(input.days)}
-              onChange={(e) =>
-                updateInput({ days: Number((e.currentTarget as HTMLSelectElement).value) })
-              }
-            >
-              <option value="1">1 day</option>
-              <option value="2">2 days</option>
-              <option value="3">3 days</option>
-            </select>
+              options={DAY_OPTIONS}
+              onChange={(val) => updateInput({ days: Number(val) })}
+            />
           </div>
 
           <div class="control-group">
             <label for="plan-budget" class="control-label">Budget pace</label>
-            <select
+            <ThemedSelect
               id="plan-budget"
-              class="control-select"
+              label="Budget pace"
               value={input.budget}
-              onChange={(e) =>
-                updateInput({
-                  budget: (e.currentTarget as HTMLSelectElement).value as BudgetTier,
-                })
-              }
-            >
-              <option value="budget">Budget (free stops first)</option>
-              <option value="moderate">Moderate</option>
-              <option value="flexible">Flexible</option>
-            </select>
+              options={BUDGET_OPTIONS}
+              onChange={(budget) => updateInput({ budget })}
+            />
           </div>
         </div>
 
@@ -381,6 +396,11 @@ export default function ItineraryPlanner({ allPlaces }: Props) {
                       <span class="feasibility-total">
                         Total day estimate: <strong>{(day.totalTripMinutes / 60).toFixed(1)} hrs</strong>
                       </span>
+                      <CopyLocationButton
+                        label="Copy itinerary locations"
+                        text={formatDayLocations(day, CITY_META[input.city].name)}
+                        compact
+                      />
                       <a
                         href={day.googleMapsDirectionsUrl}
                         target="_blank"
@@ -449,6 +469,29 @@ export default function ItineraryPlanner({ allPlaces }: Props) {
                             )}
 
                             <div class="stop-actions no-print">
+                              {stop.place.official_url && (
+                                <a
+                                  href={stop.place.official_url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  class="mini-btn mini-btn-link"
+                                >
+                                  Official
+                                </a>
+                              )}
+                              <a
+                                href={`https://www.google.com/maps/search/?api=1&query=${stop.place.coordinates.lat},${stop.place.coordinates.lng}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="mini-btn mini-btn-link"
+                              >
+                                Maps
+                              </a>
+                              <CopyLocationButton
+                                label="Copy location"
+                                text={formatStopLocation(stop)}
+                                compact
+                              />
                               <button
                                 type="button"
                                 class="mini-btn"

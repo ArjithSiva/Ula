@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Map as MapLibreMap, Marker } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type { PlannedStop } from '@/lib/planner';
 
 interface Props {
@@ -21,11 +22,21 @@ function detectDarkTheme(): boolean {
   return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 export default function MapView({ stops, dayNumber, activeSlug, onSelectSlug }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const markersRef = useRef<Marker[]>([]);
+  const appliedThemeRef = useRef<boolean | null>(null);
   const [mapReady, setMapReady] = useState(false);
+  const [styleLoaded, setStyleLoaded] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
   const [isDark, setIsDark] = useState(detectDarkTheme);
 
@@ -42,7 +53,7 @@ export default function MapView({ stops, dayNumber, activeSlug, onSelectSlug }: 
     };
   }, []);
 
-  // Initialize MapLibre once
+  // Initialize MapLibre v6 once with explicit ES module worker URL
   useEffect(() => {
     let cancelled = false;
     let mapInstance: MapLibreMap | null = null;
@@ -53,34 +64,67 @@ export default function MapView({ stops, dayNumber, activeSlug, onSelectSlug }: 
         const maplibregl = await import('maplibre-gl');
         if (cancelled || !containerRef.current) return;
 
+        // Required for maplibre-gl v6 in Vite / Astro ES module builds
+        if (typeof maplibregl.setWorkerUrl === 'function') {
+          maplibregl.setWorkerUrl(workerUrl);
+        }
+
+        const initialDark = detectDarkTheme();
+        appliedThemeRef.current = initialDark;
+
         const first = stops[0]?.place.coordinates ?? { lat: 9.9195, lng: 78.119 };
         mapInstance = new maplibregl.Map({
           container: containerRef.current,
-          style: isDark ? STYLE_DARK : STYLE_LIGHT,
+          style: initialDark ? STYLE_DARK : STYLE_LIGHT,
           center: [first.lng, first.lat],
           zoom: 12,
-          // Prevent map from trapping vertical page scroll on mobile/desktop
           cooperativeGestures: true,
           attributionControl: {
             compact: true,
-            customAttribution: '© <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>',
+            customAttribution:
+              '© <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>',
           },
         });
 
         mapInstance.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-        mapInstance.on('load', () => {
-          if (!cancelled) setMapReady(true);
-        });
-        mapInstance.on('error', () => {
+
+        mapInstance.on('style.load', () => {
           if (!cancelled) {
-            setMapError('Map tiles could not load right now (check connection). Stop order is still listed alongside.');
+            setStyleLoaded(true);
+            setMapError(null);
+          }
+        });
+
+        mapInstance.on('load', () => {
+          if (!cancelled) {
+            setMapReady(true);
+            setStyleLoaded(true);
+            setMapError(null);
+          }
+        });
+
+        mapInstance.on('error', (evt) => {
+          if (cancelled) return;
+          // Ignore minor non-fatal warnings (e.g., optional sprite/glyph misses)
+          const msg = evt?.error?.message || '';
+          const status = (evt?.error as { status?: number } | undefined)?.status;
+          const isFatal =
+            status === 404 ||
+            status === 403 ||
+            /worker|style|failed to fetch/i.test(msg);
+          if (isFatal) {
+            setMapError(
+              'Map tiles could not load right now (check connection). Stop pins and order remain available.',
+            );
           }
         });
 
         mapRef.current = mapInstance;
-      } catch {
+        setMapReady(true);
+      } catch (err) {
         if (!cancelled) {
-          setMapError('Interactive map failed to initialize in this browser.');
+          console.warn('MapLibre initialization failed:', err);
+          setMapError('Interactive map failed to initialize in this browser. Stop order is listed alongside.');
         }
       }
     }
@@ -95,24 +139,22 @@ export default function MapView({ stops, dayNumber, activeSlug, onSelectSlug }: 
         mapInstance.remove();
       }
       mapRef.current = null;
+      appliedThemeRef.current = null;
       setMapReady(false);
+      setStyleLoaded(false);
     };
   }, []);
 
-  // Update basemap style when theme toggles
+  // Update basemap style ONLY when theme actually changes after mount
   useEffect(() => {
     const map = mapRef.current;
-    if (!map) return;
-    setMapReady(false);
+    if (!map || appliedThemeRef.current === null || appliedThemeRef.current === isDark) return;
+    appliedThemeRef.current = isDark;
+    setStyleLoaded(false);
     map.setStyle(isDark ? STYLE_DARK : STYLE_LIGHT);
-    const onStyleLoad = () => setMapReady(true);
-    map.once('style.load', onStyleLoad);
-    return () => {
-      map.off('style.load', onStyleLoad);
-    };
   }, [isDark]);
 
-  // Draw numbered markers + straight-line approximate route whenever stops/theme/ready change
+  // Draw numbered Festival car markers immediately (never blocked on basemap tiles)
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
@@ -122,13 +164,8 @@ export default function MapView({ stops, dayNumber, activeSlug, onSelectSlug }: 
       const maplibregl = await import('maplibre-gl');
       if (cancelled || !mapRef.current) return;
 
-      // Clear previous markers
       markersRef.current.forEach((m) => m.remove());
       markersRef.current = [];
-
-      // Remove existing route source/layer if present
-      if (map.getLayer('ula-route-line')) map.removeLayer('ula-route-line');
-      if (map.getSource('ula-route')) map.removeSource('ula-route');
 
       if (stops.length === 0) return;
 
@@ -137,34 +174,6 @@ export default function MapView({ stops, dayNumber, activeSlug, onSelectSlug }: 
         s.place.coordinates.lat,
       ]);
 
-      // Add straight-line order connector
-      if (coords.length >= 2) {
-        map.addSource('ula-route', {
-          type: 'geojson',
-          data: {
-            type: 'Feature',
-            properties: {},
-            geometry: {
-              type: 'LineString',
-              coordinates: coords,
-            },
-          },
-        });
-        map.addLayer({
-          id: 'ula-route-line',
-          type: 'line',
-          source: 'ula-route',
-          layout: { 'line-join': 'round', 'line-cap': 'round' },
-          paint: {
-            'line-color': isDark ? '#F4B400' : '#4E1F5C',
-            'line-width': 3.5,
-            'line-dasharray': [2, 2],
-            'line-opacity': 0.9,
-          },
-        });
-      }
-
-      // Add numbered Festival car markers
       stops.forEach((stop, idx) => {
         const el = document.createElement('button');
         el.type = 'button';
@@ -179,10 +188,10 @@ export default function MapView({ stops, dayNumber, activeSlug, onSelectSlug }: 
         const popupHtml = `
           <div class="ula-popup">
             <div class="ula-popup-kicker">Day ${dayNumber} · Stop ${idx + 1}</div>
-            <strong>${stop.place.name_en}</strong>
-            <div class="ula-popup-ta" lang="ta">${stop.place.name_ta}</div>
+            <strong>${escapeHtml(stop.place.name_en)}</strong>
+            <div class="ula-popup-ta" lang="ta">${escapeHtml(stop.place.name_ta)}</div>
             <div class="ula-popup-meta">${stop.place.visit_duration_minutes} min · ${stop.zone === 'core' ? 'Core city' : 'Outskirts'}</div>
-            <a href="/places/${stop.place.city}/${stop.place.slug}">View place details →</a>
+            <a href="/places/${stop.place.city}/${stop.place.slug}">View place details</a>
           </div>
         `;
 
@@ -195,7 +204,6 @@ export default function MapView({ stops, dayNumber, activeSlug, onSelectSlug }: 
         markersRef.current.push(marker);
       });
 
-      // Fit bounds neatly
       if (coords.length === 1) {
         map.flyTo({ center: coords[0], zoom: 13.5, duration: 400 });
       } else {
@@ -210,7 +218,50 @@ export default function MapView({ stops, dayNumber, activeSlug, onSelectSlug }: 
     return () => {
       cancelled = true;
     };
-  }, [stops, dayNumber, mapReady, isDark, activeSlug]);
+  }, [stops, dayNumber, mapReady, activeSlug]);
+
+  // Draw dashed straight-line stop order route once style is loaded
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !styleLoaded) return;
+
+    try {
+      if (map.getLayer('ula-route-line')) map.removeLayer('ula-route-line');
+      if (map.getSource('ula-route')) map.removeSource('ula-route');
+      if (stops.length < 2) return;
+
+      const coords: [number, number][] = stops.map((s) => [
+        s.place.coordinates.lng,
+        s.place.coordinates.lat,
+      ]);
+
+      map.addSource('ula-route', {
+        type: 'geojson',
+        data: {
+          type: 'Feature',
+          properties: {},
+          geometry: {
+            type: 'LineString',
+            coordinates: coords,
+          },
+        },
+      });
+      map.addLayer({
+        id: 'ula-route-line',
+        type: 'line',
+        source: 'ula-route',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: {
+          'line-color': isDark ? '#F4B400' : '#4E1F5C',
+          'line-width': 3.5,
+          'line-dasharray': [2, 2],
+          'line-opacity': 0.9,
+        },
+      });
+    } catch {
+      // Non-fatal if style reloads mid-update
+    }
+  }, [stops, styleLoaded, isDark]);
 
   return (
     <div class="map-shell">

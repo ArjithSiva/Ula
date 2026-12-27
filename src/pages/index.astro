@@ -392,6 +392,8 @@ const thanjavurFood = loadCityFood('thanjavur');
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
     transition: transform var(--dur-fast) var(--ease-snappy),
       box-shadow var(--dur-fast) var(--ease-snappy),
       border-color var(--dur-fast) var(--ease-snappy);
@@ -407,11 +409,41 @@ const thanjavurFood = loadCityFood('thanjavur');
   :global(.card-link) {
     display: flex;
     flex-direction: column;
-    height: 100%;
-    padding: 1rem 1.05rem;
+    flex: 1;
+    padding: 1rem 1.05rem 0.75rem;
     text-decoration: none;
     color: inherit;
     gap: 0.4rem;
+  }
+
+  :global(.card-actions-bar) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.05rem 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+
+  :global(.card-mini-link),
+  :global(.copy-loc-btn) {
+    padding: 0.24rem 0.55rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  :global(.card-mini-link:hover),
+  :global(.copy-loc-btn:hover) {
+    border-color: var(--purple);
+    color: var(--purple);
+    background: var(--purple-soft);
   }
 
   :global(.card-top) {

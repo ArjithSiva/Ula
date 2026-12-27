@@ -1,6 +1,0 @@
-{
-  "generated_at": null,
-  "format": null,
-  "note": "No Bhashini audio files generated yet. Run pnpm run audio:build with BHASHINI_API_KEY and ffmpeg available.",
-  "files": {}
-}

@@ -11,8 +11,7 @@
     "check": "astro check",
     "validate:places": "node scripts/validate-places.mjs",
     "test:planner": "node scripts/test-planner.mjs",
-    "verify:qr": "node scripts/verify-qr.mjs",
-    "audio:build": "node scripts/build-audio.mjs"
+    "verify:qr": "node scripts/verify-qr.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^4.1.0",

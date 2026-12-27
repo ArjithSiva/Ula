@@ -1,10 +1,19 @@
 import { useState } from 'preact/hooks';
 import { useAutoAnimate } from '@formkit/auto-animate/preact';
+import CopyLocationButton from './CopyLocationButton';
 import { CATEGORY_LABELS, type CityId, type Place, type PlaceCategory } from '@/lib/schema';
 
 interface Props {
   city: CityId;
   places: Place[];
+}
+
+function buildMapsUrl(place: Place): string {
+  return `https://www.google.com/maps/search/?api=1&query=${place.coordinates.lat},${place.coordinates.lng}`;
+}
+
+function buildCopyText(place: Place): string {
+  return `${place.name_en} (${place.name_ta})\nCoordinates: ${place.coordinates.lat.toFixed(4)}, ${place.coordinates.lng.toFixed(4)}\nMaps: ${buildMapsUrl(place)}`;
 }
 
 export default function CityDirectory({ city, places }: Props) {
@@ -49,11 +58,9 @@ export default function CityDirectory({ city, places }: Props) {
           const verifyFlag =
             place.hours.toLowerCase().includes('verify locally') ||
             place.entry_fee.toLowerCase().includes('verify locally');
+          const mapsUrl = buildMapsUrl(place);
           return (
-            <li
-              key={place.slug}
-              class="tier-card"
-            >
+            <li key={place.slug} class="tier-card">
               <a href={`/places/${place.city}/${place.slug}`} class="card-link">
                 <div class="card-top">
                   <span class="cat-tag">{CATEGORY_LABELS[place.category]}</span>
@@ -72,6 +79,31 @@ export default function CityDirectory({ city, places }: Props) {
                   )}
                 </div>
               </a>
+              <div class="card-actions-bar no-print">
+                {place.official_url && (
+                  <a
+                    href={place.official_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-mini-link"
+                  >
+                    Official
+                  </a>
+                )}
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card-mini-link"
+                >
+                  Maps
+                </a>
+                <CopyLocationButton
+                  label="Copy location"
+                  text={buildCopyText(place)}
+                  compact
+                />
+              </div>
             </li>
           );
         })}

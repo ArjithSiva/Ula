@@ -12,6 +12,15 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
+## V1.2 Fix & Scope Update (Live)
+- **Active Version ID:** `dbf4af61-b8bd-4567-a61b-3f81227f0490` on `https://ula-tamil-nadu-guide.sec24ci016.workers.dev`.
+- **Removed `BHASHINI_API_KEY` & build-time audio:** Deleted `scripts/build-audio.mjs`, `src/data/audio-manifest.json`, and the `audio:build` script. Replaced `AudioGuide.tsx` with a **zero-key browser-native `window.speechSynthesis` reader** (play/pause/resume/stop, speed control, English/Tamil voice detection, honest notice when a device lacks a Tamil voice).
+- **MapLibre GL JS v6 worker fix (`src/components/MapView.tsx`):**
+  - Root cause: `maplibre-gl` v6.23.1 ships as ES modules with a separate `maplibre-gl-worker.mjs` that Vite/Astro cannot auto-resolve, causing worker/tile load failures (and rendering a black dark-mode canvas with `"Map tiles could not load right now"`). Both OpenFreeMap `liberty` and `dark` style endpoints returned HTTP `200 JSON`.
+  - Fix: Explicitly imported `maplibre-gl/dist/maplibre-gl-worker.mjs?url` and called `setWorkerUrl(workerUrl)` before `new Map(...)`, prevented redundant `setStyle` on mount, filtered non-fatal map errors, and decoupled numbered marker rendering from `style.load` so pins always render on a neutral surface even offline.
+- **Official links & copy/paste locations:** Added `CopyLocationButton.tsx` (clipboard API + textarea fallback), per-place **Official** / **Maps** / **Copy location** actions on directory cards, place pages, and itinerary stops, plus a per-day **Copy itinerary locations** button on `/itinerary`.
+- **Visual fixes:** Removed remaining colored `border-left` stripes (`.summary-banner`, `.story-card`, `.audio-guide`, `.saved-status-bar`) and replaced all native `<select>` controls with pure-Preact **`ThemedSelect.tsx`** (`role="listbox"`, `ArrowUp`/`ArrowDown`/`Enter`/`Escape`, click-outside close).
+
 ## V1.1 UI Polish & Tourism Enrichment (Live)
 - **Active Version ID:** `e115af07-a1df-41e1-b156-d69d55c87728` on `https://ula-tamil-nadu-guide.sec24ci016.workers.dev`.
 - **Visual fixes:** Removed colored `border-top` ("color lip") accents from `.tier-card`, `.planner-controls`, `.map-shell`, and `.saved-card` in favor of clean `1px solid var(--border)` borders; removed the right arrow (`→`) from `CityDirectory.tsx` cards; added themed global `select` styling with custom light/dark SVG chevrons in `src/styles/tokens.css`.
@@ -24,8 +33,8 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 - **Live URL:** `https://ula-tamil-nadu-guide.sec24ci016.workers.dev` (Version ID: `2ba9b719-2dbd-49f8-9aa1-97062293dc44`).
 - **Service Worker soft-navigation fix (`public/sw.js`):** Updated to handle **both** full document navigations (`req.mode === 'navigate'`) and Astro `<ClientRouter />` same-origin HTML `fetch()` requests, normalizing trailing slashes when matching `ula-saved-v1` and `ula-shell-v1`. Still excludes `maplibre-gl` and cross-origin requests.
 - **Security & cache headers (`public/_headers`):** Verified live via `curl -I` — `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy: camera=(), microphone=(), geolocation=()` on all routes; `/_astro/*` immutable (`max-age=31536000`); `/sw.js` `no-cache, must-revalidate`; HTML routes `public, max-age=0, must-revalidate`. Strict CSP deferred until verified in-browser against OpenFreeMap, MapLibre `blob:` workers, Google Fonts, and Astro inline scripts.
-- **Offline Maps (V1 decision):** Ships with **online-only OpenFreeMap** + offline saved places/text/audio. R2-hosted regional PMTiles deferred to Later.
-- **Bhashini Audio (V1 decision):** Ships with honest `"Audio not generated yet"` state until `BHASHINI_API_KEY` + `ffmpeg` are configured for a follow-up build.
+- **Offline Maps (V1 decision):** Ships with **online-only OpenFreeMap** + offline saved places/text. R2-hosted regional PMTiles deferred to Later.
+- **Audio (V1.2 decision):** Uses zero-key browser-native `window.speechSynthesis` narration (removed Bhashini/`BHASHINI_API_KEY`).
 
 ## Phase 3 Coordinate Audit Corrections (Verified Against Wikipedia)
 - `thanjavur/alangudi-aapatsahayeereswarar-temple.json`: corrected `10.7993, 79.1979` (`7.4 km`) → **`10.8300, 79.4103`** (`10°49'48"N 79°24'37"E`, ~31 km east of Brihadeeswarar Temple, Thiruvarur district).
@@ -33,11 +42,7 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 - `madurai/pazhamudircholai-murugan-temple.json`: corrected `10.2000, 78.2333` (`33.6 km`) → **`10.0942, 78.2233`** (`10°05'39"N 78°13'24"E`, ~22 km northeast of Meenakshi Temple).
 
 ## Phase 3 Architecture — Audio, QR & Offline
-- **Bhashini TTS (`scripts/build-audio.mjs`):**
-  - Uses `BHASHINI_API_KEY` (and optional `BHASHINI_TTS_SERVICE_TA` / `BHASHINI_TTS_SERVICE_EN` / `BHASHINI_TTS_GENDER` / `AUDIO_FORMAT=opus|mp3`).
-  - Idempotent: skips existing files unless `--force` is passed. Compresses raw base64 WAV → Opus (`24k` mono) or MP3 (`32k` mono) via `ffmpeg`.
-  - Safe exit `0` when `BHASHINI_API_KEY` or `ffmpeg` is missing—never breaks `pnpm build`.
-  - `src/data/audio-manifest.json` tracks real generated files so `AudioGuide.tsx` never triggers broken `404` requests.
+- **V1.2 Note (Historical):** Original Phase 3 Bhashini TTS script (`scripts/build-audio.mjs`) and `src/data/audio-manifest.json` were removed in V1.2 in favor of zero-key browser-native `window.speechSynthesis`.
 - **Printable QR Sheet (`/qr`):**
   - Uses build-time `qrcode` SVG rendering (zero runtime QR JS bundle).
   - Reads `PUBLIC_SITE_URL`; if unset, shows a visible warning banner on `/qr` so `localhost` QR sheets are never accidentally printed for real-world use.
@@ -65,7 +70,6 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 
 ## Deferred / Planned Notes (Not Built in V1 Phase 2)
 - **Groq AI ("ask about a place"):** Under *Later* scope in `ULA_PLAN_v2.md`. No live Groq routes or API keys are added in V1. When built later, the Worker endpoint must keep the key server-side, avoid logging personal input, enable **Groq Zero Data Retention (ZDR)** in the Groq Console (*Data Controls*), and show a clear user notice that prompts are sent to an AI service.
-- **Bhashini TTS Audio (Phase 3):** The build script must convert Bhashini's base64 WAV output to **MP3 or Opus** to keep static bundles and offline phone storage small. Missing Bhashini credentials must skip generation cleanly and **never** break `pnpm build`.
 - **Offline Map Tiles (Phase 2/3):** **Never** prefetch, bulk-download, or scrape `tile.openstreetmap.org`. Keep offline caching strictly for saved places, text, and audio first. Before Phase 2, choose between:
   - **PMTiles (recommended):** Pre-packaged regional Madurai & Thanjavur vector tile extracts served as static assets via `pmtiles://`.
   - **OpenFreeMap:** Only explicit user-triggered downloads under their public limits (max 3,000 tiles, 50 MB, max 4 parallel requests).

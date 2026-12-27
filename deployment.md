@@ -5,7 +5,8 @@ Target host: **Cloudflare Workers with Static Assets** (`wrangler.jsonc`).
 > Note: `ULA_PLAN_v2.md` originally referenced "Cloudflare Pages and Worker". Cloudflare now recommends **Workers with Static Assets** as the unified default for new Astro sites (serving static `dist/` assets alongside optional Worker API routes).
 
 ## Current Status
-- **V1.1 (LIVE):** Deployed to **Cloudflare Workers with Static Assets** at **https://ula-tamil-nadu-guide.sec24ci016.workers.dev** (Version ID: `e115af07-a1df-41e1-b156-d69d55c87728`). Includes `content/food/{city}.json` (7 curated items), enriched `content/places/{city}/*.json` (30 places checked `2026-12-27`), visual polish, themed `<select>` controls, feasibility planner, and Official Portals hub.
+- **V1.2 (LIVE):** Deployed to **Cloudflare Workers with Static Assets** at **https://ula-tamil-nadu-guide.sec24ci016.workers.dev** (Version ID: `dbf4af61-b8bd-4567-a61b-3f81227f0490`). Removed `BHASHINI_API_KEY` / `scripts/build-audio.mjs` in favor of zero-key browser-native `window.speechSynthesis`, fixed MapLibre GL v6 worker loading (`setWorkerUrl` → `/_astro/maplibre-gl-worker.CLgqgpg1.mjs`), added `ThemedSelect.tsx` custom dropdowns, removed colored side strips, and added prominent official links + copy/paste location buttons.
+- **V1.1 (previous):** Version ID `e115af07-a1df-41e1-b156-d69d55c87728`.
 - **Phase 4 (previous V1):** Version ID `2ba9b719-2dbd-49f8-9aa1-97062293dc44`.
 - Total static bundle: **60 files, `1.91 MB`** (largest file: `dist/_astro/maplibre-gl.DAowx4NT.js` at `1,013.1 KB`, well below the 25 MiB per-file limit).
 - Built with `PUBLIC_SITE_URL="https://ula-tamil-nadu-guide.sec24ci016.workers.dev"` and verified via `pnpm run verify:qr` (all 30 QR codes encode the live HTTPS origin; warning banner absent).
@@ -59,7 +60,6 @@ Keep all secrets server-side or build-side only. Never commit `.env` or `.dev.va
 
 | Variable | Where Used | Required in V1? | Notes |
 | :--- | :--- | :--- | :--- |
-| `BHASHINI_API_KEY` | Phase 3 build script only | No | Missing key skips audio synthesis; site build still succeeds. Output compressed WAV → MP3/Opus. |
 | `GROQ_API_KEY` | Future Worker API ("Later") | No | Only for future "ask about a place" feature. Enable **Groq ZDR** in Groq Console → Data Controls. |
 
 ## Build & Deploy Commands (Phase 4)
