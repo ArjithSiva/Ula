@@ -5,6 +5,7 @@ Target host: **Cloudflare Workers with Static Assets** (`wrangler.jsonc`).
 > Note: `ULA_PLAN_v2.md` originally referenced "Cloudflare Pages and Worker". Cloudflare now recommends **Workers with Static Assets** as the unified default for new Astro sites (serving static `dist/` assets alongside optional Worker API routes).
 
 ## Current Status
+- **Phase 0 Scaling Refactor (Local — Awaiting Approval):** Generalized `city` slugs, made `coordinates` optional (`{ lat, lng } | null`), slimmed `/itinerary/` serialized props, converted `/qr/` into a district directory + `/qr/{district}/` printable A4 sheets (keeping `/qr/{city}/{slug}/` intact), and updated `validate-places.mjs` + `verify-qr.mjs` for dynamic counts. Built **106 pages** locally with `PUBLIC_SITE_URL` set. **Not committed, pushed, or deployed.**
 - **V1.4 (LIVE):** Deployed to **Cloudflare Workers with Static Assets** at **https://ula-tamil-nadu-guide.sec24ci016.workers.dev** (Version ID: **`03ec2de7-9aeb-4a76-a166-a1101c733b17`**, commit `554c3b2`). Includes:
   - Phase 2: Android-installable PNG icons (`192`, `512`, `maskable`), updated `manifest.webmanifest`, `InstallAppButton.tsx`, `sw.js` `ula-shell-v2` + capped `ula-runtime-v1` (40 entries), `/_astro/*` cache-first (excluding `maplibre-gl`), and offline saved itineraries (`ula-saved-itineraries-v1`).
   - Phase 3: All 30 place JSONs migrated from Wikipedia to verified `.gov.in` / `.nic.in` sources (`2026-12-30`), enforced by `scripts/validate-places.mjs`.

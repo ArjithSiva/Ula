@@ -2,10 +2,10 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CityDirectory from '@/components/CityDirectory';
 import { loadAllDistricts } from '@/lib/districts';
-import { loadCityPlaces } from '@/lib/places';
+import { loadCityPlaces, hasVerifiedCoordinates, MIN_PLANNER_COORDS } from '@/lib/places';
 import { loadCityFood } from '@/lib/food';
 import { loadAllArrivals, loadAllFestivals } from '@/lib/trip-extras';
-import type { CityId, District } from '@/lib/schema';
+import type { District } from '@/lib/schema';
 
 export function getStaticPaths() {
   return loadAllDistricts().map((district) => ({
@@ -19,12 +19,13 @@ interface Props {
 }
 
 const { district } = Astro.props;
-const isFullPlanner = district.mode === 'full-planner';
-const cityId = isFullPlanner ? (district.slug as CityId) : null;
-const places = cityId ? loadCityPlaces(cityId) : [];
-const food = cityId ? loadCityFood(cityId) : null;
-const arrival = cityId ? loadAllArrivals()[cityId] : null;
-const festivals = cityId ? loadAllFestivals()[cityId] : null;
+const places = loadCityPlaces(district.slug);
+const hasStops = places.length > 0;
+const coordStopCount = places.filter(hasVerifiedCoordinates).length;
+const isPlannerEligible = coordStopCount >= MIN_PLANNER_COORDS;
+const food = loadCityFood(district.slug);
+const arrival = loadAllArrivals()[district.slug] ?? null;
+const festivals = loadAllFestivals()[district.slug] ?? null;
 
 const mapsDiscoverUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`tourist attractions in ${district.name_en}, Tamil Nadu`)}`;
 const mapsHotelsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`hotels in ${district.hq}, Tamil Nadu`)}`;
@@ -47,8 +48,12 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
 
     <header class="district-header">
       <div class="header-tags">
-        <span class={isFullPlanner ? 'pill pill-ok' : 'pill pill-wrap'}>
-          {isFullPlanner ? 'Full Planner Ready (15 curated stops)' : 'Portal Wrapper'}
+        <span class={isPlannerEligible ? 'pill pill-ok' : 'pill pill-wrap'}>
+          {isPlannerEligible
+            ? `Full Planner Ready (${places.length} curated stops)`
+            : hasStops
+              ? `Stop Guides Ready (${places.length} official stops)`
+              : 'Portal Wrapper'}
         </span>
         <span class="pill pill-neutral">{district.region} Tamil Nadu</span>
         <span class="pill pill-neutral">HQ: {district.hq}</span>
@@ -56,16 +61,22 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
       <h1>{district.name_en}</h1>
       <p class="district-ta tamil" lang="ta">{district.name_ta}</p>
       <p class="district-lead">
-        {isFullPlanner
-          ? `Curated day-wise itinerary planner, 15 verified heritage stops, regional food notes, transit guide, and official portal links for ${district.name_en}.`
-          : `Official portal wrapper for ${district.name_en} district. No stop lists are fabricated here—use the verified official government portal and external launchers below. Curated stop planner coming next.`}
+        {isPlannerEligible
+          ? `Curated day-wise itinerary planner, ${places.length} verified heritage stops, transit guide, and official portal links for ${district.name_en}.`
+          : hasStops
+            ? `${places.length} verified official stop guides with bilingual history, Listen UI, QR cards, and offline save for ${district.name_en}. Day-wise itinerary planning activates once at least ${MIN_PLANNER_COORDS} stops have verified map coordinates.`
+            : `Official portal wrapper for ${district.name_en} district. No stop lists are fabricated here—use the verified official government portal and external launchers below.`}
       </p>
-      {isFullPlanner && (
+      {hasStops && (
         <div class="header-cta no-print">
-          <a href={`/itinerary/?city=${district.slug}&days=1`} class="btn-primary">
-            Plan {district.name_en} Itinerary
+          {isPlannerEligible && (
+            <a href={`/itinerary/?city=${district.slug}&days=1`} class="btn-primary">
+              Plan {district.name_en} Itinerary
+            </a>
+          )}
+          <a href={`/qr/${district.slug}/`} class="btn-secondary">
+            Printable QR Sheet ({places.length})
           </a>
-          <a href="/qr/" class="btn-secondary">Printable QR Sheet</a>
         </div>
       )}
     </header>
@@ -152,14 +163,14 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
       </div>
     </section>
 
-    {isFullPlanner && cityId && (
+    {hasStops && (
       <>
         <section class="curated-section">
           <h2>Curated Heritage Stops ({places.length})</h2>
           <p class="panel-note">
             Concise wrapper cards—click any place for bilingual history, voice reader, offline save, and official links.
           </p>
-          <CityDirectory client:load city={cityId} places={places} />
+          <CityDirectory client:load city={district.slug} places={places} />
         </section>
 
         {food && (

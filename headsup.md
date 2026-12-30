@@ -12,6 +12,35 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
+## All-38-District Expansion — Phase 0: Schema & Scaling Refactor (Local — Awaiting Approval)
+- **Status:** Complete locally and verified (`validate:places`, `test:planner`, `check`, `build` with `PUBLIC_SITE_URL`, `verify:qr`). **Not committed, pushed, or deployed.**
+- **Approved Architecture Decisions (for all 38 districts):**
+  1. **Coordinates (Option A):** `coordinates` is now optional/nullable (`{ lat, lng } | null`) via `CoordinatesSchema.nullable().default(null)`. Stop pages without coordinates omit the pin and display `"Map pin: verify locally"` + a text-based Google Maps search link; `MapView.tsx` and `CityDirectory.tsx` handle `null` safely.
+  2. **`/qr/` Scaling (Option A):** Refactored `/qr/` (`src/pages/qr.astro`) into a district directory linking to new per-district printable A4 sheets at `/qr/{district}/` (`src/pages/qr/[district]/index.astro`). Existing single-stop printable cards at `/qr/{city}/{slug}/` remain intact. Updated `QrSheetFilter.tsx` to filter `All` vs `Saved only` dynamically per district.
+  3. **Itinerary Planner Threshold (Option A):** Generalised `city` from hardcoded `['madurai', 'thanjavur']` to any valid Tamil Nadu district slug across `schema.ts`, `places.ts`, `planner.ts`, `offline.ts`, `SaveOfflineButton.tsx`, `ItineraryPlanner.tsx`, `districts/[slug].astro`, `validate-places.mjs`, and `verify-qr.mjs`. Planner enables a district only when it has **≥ 3 stops with verified coordinates** (`MIN_PLANNER_COORDS = 3`).
+- **Slim `/itinerary/` Payload:** Added `PlannerPlaceSchema` / `toPlannerPlace()` so `itinerary.astro` passes only planner metadata (`slug`, `city`, `name_en`, `name_ta`, `category`, `coordinates`, `visit_duration_minutes`, `hours`, `entry_fee`, `official_url`, `best_time`, `typical_crowd`) — no full `history_en` / `history_ta` text serialized inline.
+- **Verification:** `validate:places` passed (38 districts, 30 places across 2 districts, 30 with verified coords, 7 food items); `test:planner` passed; `astro check` 0 errors / 0 warnings; `pnpm build` built **106 pages** in 4.81s; `verify:qr` passed (2 district sheets, 30 embedded stop-page QR SVGs, 30 single-stop cards against live `PUBLIC_SITE_URL`).
+- **Repo hygiene check:** Confirmed zero temporary probe scripts (no `discover-38.mjs`) in `D:\Project\ULA`.
+
+### Phase 0 File List (Added / Modified)
+- `src/lib/schema.ts` (modified)
+- `src/lib/places.ts` (modified)
+- `src/lib/planner.ts` (modified)
+- `src/lib/offline.ts` (modified)
+- `src/components/SaveOfflineButton.tsx` (modified)
+- `src/components/CityDirectory.tsx` (modified)
+- `src/components/MapView.tsx` (modified)
+- `src/components/ItineraryPlanner.tsx` (modified)
+- `src/components/QrSheetFilter.tsx` (modified)
+- `src/pages/itinerary.astro` (modified)
+- `src/pages/districts/[slug].astro` (modified)
+- `src/pages/places/[city]/[slug].astro` (modified)
+- `src/pages/qr.astro` (modified — district directory)
+- `src/pages/qr/[district]/index.astro` (new — per-district printable A4 sheet)
+- `src/pages/qr/[city]/[slug].astro` (modified — dynamic district link)
+- `scripts/validate-places.mjs` (modified)
+- `scripts/verify-qr.mjs` (modified)
+
 ## Phase 4 Listen UI & Per-Stop Printable QR (LIVE — V1.4)
 - **Status:** Committed (`554c3b2`), pushed to `origin/main`, and deployed live to `https://ula-tamil-nadu-guide.sec24ci016.workers.dev` (Version ID: **`03ec2de7-9aeb-4a76-a166-a1101c733b17`**).
 - **Upgraded `AudioGuide.tsx`:** Play/Pause/Resume/Stop, `ThemedSelect` speed selector, EN/TA toggle, clearly visible bilingual transcript synced to active language, official `source` domain link + `verify_notes` right inside the transcript panel, `voiceschanged` + `1200ms` fallback voice loading, clean cancel-and-restart fallback if Android Chrome `pause()`/`resume()` stalls, and actionable Android TTS setup instructions when no Tamil voice is installed.

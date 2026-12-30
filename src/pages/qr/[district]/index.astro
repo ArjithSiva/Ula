@@ -1,0 +1,313 @@
+---
+import QRCode from 'qrcode';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QrSheetFilter from '@/components/QrSheetFilter';
+import { getCitiesWithPlaces, loadCityPlaces } from '@/lib/places';
+import { findDistrict } from '@/lib/districts';
+import { getCityMeta } from '@/lib/schema';
+
+export function getStaticPaths() {
+  return getCitiesWithPlaces().map((district) => ({
+    params: { district },
+  }));
+}
+
+const { district: slug } = Astro.params;
+const districtInfo = findDistrict(slug);
+const meta = getCityMeta(slug, districtInfo);
+const places = loadCityPlaces(slug);
+
+const rawSiteUrl = (import.meta.env.PUBLIC_SITE_URL as string | undefined)?.trim();
+const isFallbackOrigin = !rawSiteUrl;
+const siteOrigin = (rawSiteUrl || 'http://localhost:4321').replace(/\/+$/, '');
+
+const entries = await Promise.all(
+  places.map(async (place) => {
+    const path = `/places/${place.city}/${place.slug}/`;
+    const fullUrl = `${siteOrigin}${path}`;
+    const svg = await QRCode.toString(fullUrl, {
+      type: 'svg',
+      margin: 1,
+      errorCorrectionLevel: 'M',
+      color: {
+        dark: '#000000',
+        light: '#FFFFFF',
+      },
+    });
+    return { place, path, fullUrl, svg };
+  }),
+);
+---
+
+<BaseLayout
+  title={`${meta.name} Printable QR Sheet — Ula`}
+  description={`Print high-contrast A4 QR code cards for all ${entries.length} heritage stops in ${meta.name}.`}
+>
+  <section class="container qr-page">
+    <nav class="breadcrumb no-print" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/qr/">QR Directory</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{meta.name}</span>
+    </nav>
+
+    <header class="qr-header">
+      <p class="eyebrow no-print">Printable A4 QR Sheet</p>
+      <h1>
+        {meta.name} <span class="tamil qr-city-ta" lang="ta">{meta.name_ta}</span>
+      </h1>
+      <p class="qr-lead no-print">
+        {entries.length} crisp SVG QR code{entries.length === 1 ? '' : 's'} linking directly to each
+        guide page. Filter to saved stops or print the full sheet cleanly on A4 paper.
+      </p>
+    </header>
+
+    {isFallbackOrigin && (
+      <aside class="qr-warn" role="alert">
+        <strong>Warning — Local preview URL in use:</strong>{' '}
+        <code>PUBLIC_SITE_URL</code> is not set, so these QR codes currently point to{' '}
+        <code>{siteOrigin}</code>. Set <code>PUBLIC_SITE_URL</code> to your live HTTPS domain
+        before printing QR sheets for real-world use.
+      </aside>
+    )}
+
+    <QrSheetFilter client:load totalCount={entries.length} districtName={meta.name} />
+
+    <p id="qr-saved-empty" class="qr-empty" hidden>
+      No places in {meta.name} are saved for offline yet. Open any place page and tap{' '}
+      <strong>Save for offline</strong>, then return here to print your custom QR sheet.
+    </p>
+
+    <section class="qr-section" data-qr-section={slug}>
+      <div class="qr-grid">
+        {entries.map(({ place, path, fullUrl, svg }) => (
+          <article
+            class="qr-card"
+            data-qr-card
+            data-city={place.city}
+            data-key={`${place.city}/${place.slug}`}
+            data-qr-target={path}
+            data-qr-url={fullUrl}
+          >
+            <div class="qr-svg" set:html={svg} />
+            <div class="qr-meta">
+              <h3>{place.name_en}</h3>
+              <p class="tamil qr-ta" lang="ta">{place.name_ta}</p>
+              <p class="qr-path">{path}</p>
+              <a href={`/qr/${place.city}/${place.slug}/`} class="qr-single-link no-print">
+                Single card
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .qr-page {
+    padding-block: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+
+  .breadcrumb a {
+    color: var(--ink-muted);
+  }
+
+  .qr-header {
+    margin-bottom: 1.25rem;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 0.45rem;
+  }
+
+  .qr-header h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .qr-city-ta {
+    font-size: 0.65em;
+    color: var(--ink-muted);
+  }
+
+  .qr-lead {
+    margin-top: 0.45rem;
+    color: var(--ink-muted);
+    max-width: 60ch;
+  }
+
+  .qr-warn {
+    background: var(--badge-verify-bg);
+    color: var(--badge-verify-ink);
+    border: 1px solid var(--turmeric);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+    margin-bottom: 1.15rem;
+  }
+
+  :global(.qr-toolbar) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  :global(.qr-filters) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  :global(.chip) {
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  :global(.chip-active) {
+    background: var(--purple);
+    color: var(--on-purple);
+    border-color: var(--purple);
+  }
+
+  :global(.print-qr-btn) {
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 0;
+    background: var(--turmeric);
+    color: var(--on-turmeric);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .qr-empty {
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--ink-muted);
+  }
+
+  .qr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.85rem;
+  }
+
+  .qr-card {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.75rem;
+    background: #ffffff;
+    color: #1f1024;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .qr-svg {
+    width: 5.5rem;
+    height: 5.5rem;
+    background: #ffffff;
+  }
+
+  .qr-svg :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .qr-meta h3 {
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    color: #1f1024;
+    line-height: 1.2;
+  }
+
+  .qr-ta {
+    margin-top: 0.15rem;
+    font-size: 0.78rem;
+    color: #55405c;
+  }
+
+  .qr-path {
+    margin-top: 0.3rem;
+    font-size: 0.68rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #4e1f5c;
+    word-break: break-all;
+  }
+
+  .qr-single-link {
+    display: inline-block;
+    margin-top: 0.28rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #b8321f;
+    text-decoration: none;
+  }
+
+  .qr-single-link:hover {
+    text-decoration: underline;
+  }
+
+  @media print {
+    .qr-page {
+      padding: 0;
+    }
+    .qr-warn {
+      display: none !important;
+    }
+    .qr-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+    }
+    .qr-card {
+      border: 1px solid #000000;
+      border-radius: 4px;
+      padding: 0.5rem;
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+    }
+    .qr-svg {
+      width: 4.5rem;
+      height: 4.5rem;
+    }
+    .qr-path {
+      color: #000000;
+    }
+  }
+</style>

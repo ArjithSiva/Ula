@@ -5,7 +5,8 @@ import AudioGuide from '@/components/AudioGuide';
 import SaveOfflineButton from '@/components/SaveOfflineButton';
 import CopyLocationButton from '@/components/CopyLocationButton';
 import { loadAllPlaces, loadCityPlaces, needsLocalVerification } from '@/lib/places';
-import { CATEGORY_LABELS, CITY_META, type Place } from '@/lib/schema';
+import { findDistrict } from '@/lib/districts';
+import { CATEGORY_LABELS, getCityMeta, type Place } from '@/lib/schema';
 
 export function getStaticPaths() {
   const places = loadAllPlaces();
@@ -20,20 +21,26 @@ interface Props {
 }
 
 const { place } = Astro.props;
-const cityMeta = CITY_META[place.city];
+const district = findDistrict(place.city);
+const cityMeta = getCityMeta(place.city, district);
 const cityPlaces = loadCityPlaces(place.city);
 const idx = cityPlaces.findIndex((p) => p.slug === place.slug);
 const prev = idx > 0 ? cityPlaces[idx - 1] : null;
 const next = idx < cityPlaces.length - 1 ? cityPlaces[idx + 1] : null;
 const verifyFlag = needsLocalVerification(place);
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${place.coordinates.lat},${place.coordinates.lng}`;
-const copyLocationText = `${place.name_en} (${place.name_ta})\nCoordinates: ${place.coordinates.lat.toFixed(4)}, ${place.coordinates.lng.toFixed(4)}\nMaps: ${mapsUrl}`;
+const mapsUrl = place.coordinates
+  ? `https://www.google.com/maps/search/?api=1&query=${place.coordinates.lat},${place.coordinates.lng}`
+  : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name_en}, ${cityMeta.name}, Tamil Nadu`)}`;
+const copyLocationText = place.coordinates
+  ? `${place.name_en} (${place.name_ta})\nCoordinates: ${place.coordinates.lat.toFixed(4)}, ${place.coordinates.lng.toFixed(4)}\nMaps: ${mapsUrl}`
+  : `${place.name_en} (${place.name_ta})\nMap pin: verify locally\nMaps: ${mapsUrl}`;
 const rawSiteUrl = (import.meta.env.PUBLIC_SITE_URL as string | undefined)?.trim();
 const isFallbackOrigin = !rawSiteUrl;
 const siteOrigin = (rawSiteUrl || 'http://localhost:4321').replace(/\/+$/, '');
 const stopPath = `/places/${place.city}/${place.slug}/`;
 const stopFullUrl = `${siteOrigin}${stopPath}`;
 const singleQrPath = `/qr/${place.city}/${place.slug}/`;
+const districtQrPath = `/qr/${place.city}/`;
 const stopQrSvg = await QRCode.toString(stopFullUrl, {
   type: 'svg',
   margin: 1,
@@ -109,7 +116,9 @@ const stopQrSvg = await QRCode.toString(stopFullUrl, {
       <div class="fact-card">
         <span class="fact-label">Coordinates</span>
         <strong class="fact-value">
-          {place.coordinates.lat.toFixed(4)}° N, {place.coordinates.lng.toFixed(4)}° E
+          {place.coordinates
+            ? `${place.coordinates.lat.toFixed(4)}° N, ${place.coordinates.lng.toFixed(4)}° E`
+            : 'Map pin: verify locally'}
         </strong>
       </div>
       {place.best_time && (
@@ -169,7 +178,8 @@ const stopQrSvg = await QRCode.toString(stopFullUrl, {
         )}
         <div class="stop-qr-actions no-print">
           <a href={singleQrPath} class="portal-pill">Open printable QR card</a>
-          <a href="/qr/" class="portal-pill">All 30 QR codes</a>
+          <a href={districtQrPath} class="portal-pill">{cityMeta.name} QR sheet ({cityPlaces.length})</a>
+          <a href="/qr/" class="portal-pill">All QR sheets</a>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 export interface SavedPlaceEntry {
   key: string; // `${city}/${slug}`
-  city: 'madurai' | 'thanjavur';
+  city: string;
   slug: string;
   name_en: string;
   name_ta: string;
@@ -20,7 +20,7 @@ export interface SavedItineraryStop {
 export interface SavedItineraryEntry {
   id: string; // deterministic key from query string (e.g. `?city=madurai&days=2...`)
   title: string;
-  city: 'madurai' | 'thanjavur';
+  city: string;
   days: number;
   startHub: string;
   query: string;

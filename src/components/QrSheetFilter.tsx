@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'preact/hooks';
 import { getSavedPlaces } from '@/lib/offline';
 
-type FilterMode = 'all' | 'madurai' | 'thanjavur' | 'saved';
+type FilterMode = 'all' | 'saved';
 
-export default function QrSheetFilter() {
+interface Props {
+  totalCount: number;
+  districtName?: string;
+}
+
+export default function QrSheetFilter({ totalCount, districtName }: Props) {
   const [mode, setMode] = useState<FilterMode>('all');
   const [savedKeys, setSavedKeys] = useState<Set<string>>(new Set());
 
@@ -21,13 +26,8 @@ export default function QrSheetFilter() {
     const cards = document.querySelectorAll<HTMLElement>('[data-qr-card]');
     let visibleCount = 0;
     cards.forEach((card) => {
-      const city = card.getAttribute('data-city');
       const key = card.getAttribute('data-key') || '';
-      const show =
-        mode === 'all' ||
-        (mode === 'madurai' && city === 'madurai') ||
-        (mode === 'thanjavur' && city === 'thanjavur') ||
-        (mode === 'saved' && savedKeys.has(key));
+      const show = mode === 'all' || (mode === 'saved' && savedKeys.has(key));
       card.hidden = !show;
       if (show) visibleCount++;
     });
@@ -37,18 +37,23 @@ export default function QrSheetFilter() {
       emptyEl.hidden = !(mode === 'saved' && visibleCount === 0);
     }
 
-    // Hide city section headings if all cards inside are hidden
     document.querySelectorAll<HTMLElement>('[data-qr-section]').forEach((sec) => {
       const anyVisible = sec.querySelector('[data-qr-card]:not([hidden])');
       sec.hidden = !anyVisible;
     });
   }, [mode, savedKeys]);
 
+  const savedInSheet = (() => {
+    if (typeof document === 'undefined') return 0;
+    const keys = Array.from(document.querySelectorAll<HTMLElement>('[data-qr-card]')).map(
+      (el) => el.getAttribute('data-key') || '',
+    );
+    return keys.filter((k) => savedKeys.has(k)).length;
+  })();
+
   const buttons: { id: FilterMode; label: string }[] = [
-    { id: 'all', label: 'All (30)' },
-    { id: 'madurai', label: 'Madurai (15)' },
-    { id: 'thanjavur', label: 'Thanjavur (15)' },
-    { id: 'saved', label: `Saved only (${savedKeys.size})` },
+    { id: 'all', label: districtName ? `All ${districtName} (${totalCount})` : `All (${totalCount})` },
+    { id: 'saved', label: `Saved only (${savedInSheet})` },
   ];
 
   return (

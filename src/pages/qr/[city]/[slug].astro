@@ -2,7 +2,8 @@
 import QRCode from 'qrcode';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { loadAllPlaces } from '@/lib/places';
-import { CATEGORY_LABELS, CITY_META, type Place } from '@/lib/schema';
+import { findDistrict } from '@/lib/districts';
+import { CATEGORY_LABELS, getCityMeta, type Place } from '@/lib/schema';
 
 export function getStaticPaths() {
   return loadAllPlaces().map((place) => ({
@@ -16,7 +17,8 @@ interface Props {
 }
 
 const { place } = Astro.props;
-const cityMeta = CITY_META[place.city];
+const cityMeta = getCityMeta(place.city, findDistrict(place.city));
+const districtQrPath = `/qr/${place.city}/`;
 const rawSiteUrl = (import.meta.env.PUBLIC_SITE_URL as string | undefined)?.trim();
 const isFallbackOrigin = !rawSiteUrl;
 const siteOrigin = (rawSiteUrl || 'http://localhost:4321').replace(/\/+$/, '');
@@ -49,7 +51,9 @@ try {
     <nav class="breadcrumb no-print" aria-label="Breadcrumb">
       <a href="/">Home</a>
       <span aria-hidden="true">/</span>
-      <a href="/qr/">QR Sheet</a>
+      <a href="/qr/">QR Directory</a>
+      <span aria-hidden="true">/</span>
+      <a href={districtQrPath}>{cityMeta.name}</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">{place.name_en}</span>
     </nav>
@@ -87,7 +91,8 @@ try {
         Print QR card
       </button>
       <a href={stopPath} class="link-btn">Back to stop guide</a>
-      <a href="/qr/" class="link-btn">All 30 QR codes</a>
+      <a href={districtQrPath} class="link-btn">{cityMeta.name} QR sheet</a>
+      <a href="/qr/" class="link-btn">QR Directory</a>
     </div>
   </section>
 </BaseLayout>

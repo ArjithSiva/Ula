@@ -13,9 +13,14 @@ const TypicalCrowdSchema = z.object({
   note: z.string().min(4),
 });
 
+const CoordinatesSchema = z.object({
+  lat: z.number().min(8).max(14),
+  lng: z.number().min(76).max(81),
+});
+
 const PlaceSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
-  city: z.enum(['madurai', 'thanjavur']),
+  city: z.string().regex(/^[a-z0-9-]+$/),
   name_en: z.string().min(2),
   name_ta: z.string().min(1),
   category: z.enum([
@@ -31,10 +36,7 @@ const PlaceSchema = z.object({
     'park',
     'heritage-hall',
   ]),
-  coordinates: z.object({
-    lat: z.number().min(8).max(14),
-    lng: z.number().min(76).max(81),
-  }),
+  coordinates: CoordinatesSchema.nullable().default(null),
   visit_duration_minutes: z.number().int().min(15).max(360),
   hours: z.string().min(2),
   entry_fee: z.string().min(2),
@@ -67,28 +69,45 @@ const FoodItemSchema = z.object({
 });
 
 const CityFoodSchema = z.object({
-  city: z.enum(['madurai', 'thanjavur']),
+  city: z.string().regex(/^[a-z0-9-]+$/),
   note: z.string().min(10),
   items: z.array(FoodItemSchema).min(1),
 });
 
-const cities = ['madurai', 'thanjavur'];
+const placesRoot = join(process.cwd(), 'content', 'places');
+const distDir = join(process.cwd(), 'content', 'districts');
+const validDistrictSlugs = existsSync(distDir)
+  ? new Set(
+      readdirSync(distDir)
+        .filter((f) => f.endsWith('.json'))
+        .map((f) => f.replace(/\.json$/, '')),
+    )
+  : new Set();
+
+const cities = existsSync(placesRoot)
+  ? readdirSync(placesRoot, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name)
+      .sort()
+  : [];
+
 let total = 0;
+let withCoords = 0;
 let errors = 0;
 const verifyFlags = [];
 
 for (const city of cities) {
-  const dir = join(process.cwd(), 'content', 'places', city);
-  if (!existsSync(dir)) {
-    console.error(`ERROR: Missing directory ${dir}`);
+  if (validDistrictSlugs.size > 0 && !validDistrictSlugs.has(city)) {
+    console.error(`ERROR: Unknown district slug directory "content/places/${city}"`);
     errors++;
     continue;
   }
-
+  const dir = join(placesRoot, city);
   const files = readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
     .sort();
   const seenSlugs = new Set();
+  let cityWithCoords = 0;
 
   for (const file of files) {
     const filePath = join(dir, file);
@@ -111,10 +130,15 @@ for (const city of cities) {
       }
       seenSlugs.add(place.slug);
       total++;
+      if (place.coordinates !== null) {
+        withCoords++;
+        cityWithCoords++;
+      }
 
       const flags = [];
       if (place.hours.toLowerCase().includes('verify locally')) flags.push('hours');
       if (place.entry_fee.toLowerCase().includes('verify locally')) flags.push('entry_fee');
+      if (place.coordinates === null) flags.push('map_pin');
       if (flags.length > 0) {
         verifyFlags.push(`${city}/${place.slug} (${flags.join(', ')})`);
       }
@@ -125,30 +149,28 @@ for (const city of cities) {
     }
   }
 
-  console.log(`City "${city}": ${files.length} place JSON files checked.`);
+  console.log(`District "${city}": ${files.length} place JSON files checked (${cityWithCoords} with verified coordinates).`);
 }
 
-// Validate curated regional food JSON files
+// Validate curated regional food JSON files (all present files)
+const foodDir = join(process.cwd(), 'content', 'food');
 let foodTotal = 0;
-for (const city of cities) {
-  const foodPath = join(process.cwd(), 'content', 'food', `${city}.json`);
-  if (!existsSync(foodPath)) {
-    console.error(`ERROR: Missing food JSON ${foodPath}`);
-    errors++;
-    continue;
-  }
-  try {
-    const data = JSON.parse(readFileSync(foodPath, 'utf-8'));
-    const food = CityFoodSchema.parse(data);
-    if (food.city !== city) {
-      throw new Error(`city mismatch: expected "${city}", got "${food.city}"`);
+if (existsSync(foodDir)) {
+  for (const file of readdirSync(foodDir).filter((f) => f.endsWith('.json')).sort()) {
+    const city = file.replace(/\.json$/, '');
+    try {
+      const data = JSON.parse(readFileSync(join(foodDir, file), 'utf-8'));
+      const food = CityFoodSchema.parse(data);
+      if (food.city !== city) {
+        throw new Error(`city mismatch: expected "${city}", got "${food.city}"`);
+      }
+      foodTotal += food.items.length;
+      console.log(`Food "${city}": ${food.items.length} curated items valid.`);
+    } catch (err) {
+      errors++;
+      console.error(`INVALID: food/${file}`);
+      console.error(`  ${err instanceof Error ? err.message : String(err)}`);
     }
-    foodTotal += food.items.length;
-    console.log(`Food "${city}": ${food.items.length} curated items valid.`);
-  } catch (err) {
-    errors++;
-    console.error(`INVALID: food/${city}.json`);
-    console.error(`  ${err instanceof Error ? err.message : String(err)}`);
   }
 }
 
@@ -167,7 +189,6 @@ const DistrictSchema = z.object({
   checked_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 
-const distDir = join(process.cwd(), 'content', 'districts');
 let distCount = 0;
 let distVerifiedSubpaths = 0;
 if (!existsSync(distDir)) {
@@ -195,9 +216,9 @@ if (!existsSync(distDir)) {
   }
 }
 
-// Validate festivals & arrival notes
+// Validate festivals & arrival notes (all present files)
 const FestivalSchema = z.object({
-  city: z.enum(['madurai', 'thanjavur']),
+  city: z.string().regex(/^[a-z0-9-]+$/),
   checked_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   items: z.array(z.object({
     name: z.string().min(3),
@@ -207,7 +228,7 @@ const FestivalSchema = z.object({
   })).min(1),
 });
 const ArrivalSchema = z.object({
-  city: z.enum(['madurai', 'thanjavur']),
+  city: z.string().regex(/^[a-z0-9-]+$/),
   checked_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   hubs: z.array(z.object({
     id: z.string().regex(/^[a-z0-9-]+$/),
@@ -220,13 +241,27 @@ const ArrivalSchema = z.object({
   checklist: z.array(z.string().min(5)).min(1),
 });
 
-for (const city of cities) {
-  try {
-    FestivalSchema.parse(JSON.parse(readFileSync(join(process.cwd(), 'content', 'festivals', `${city}.json`), 'utf-8')));
-    ArrivalSchema.parse(JSON.parse(readFileSync(join(process.cwd(), 'content', 'arrival', `${city}.json`), 'utf-8')));
-  } catch (err) {
-    errors++;
-    console.error(`INVALID: festivals/arrival for ${city}: ${err instanceof Error ? err.message : String(err)}`);
+const festivalsDir = join(process.cwd(), 'content', 'festivals');
+if (existsSync(festivalsDir)) {
+  for (const file of readdirSync(festivalsDir).filter((f) => f.endsWith('.json')).sort()) {
+    try {
+      FestivalSchema.parse(JSON.parse(readFileSync(join(festivalsDir, file), 'utf-8')));
+    } catch (err) {
+      errors++;
+      console.error(`INVALID: festivals/${file}: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+}
+
+const arrivalDir = join(process.cwd(), 'content', 'arrival');
+if (existsSync(arrivalDir)) {
+  for (const file of readdirSync(arrivalDir).filter((f) => f.endsWith('.json')).sort()) {
+    try {
+      ArrivalSchema.parse(JSON.parse(readFileSync(join(arrivalDir, file), 'utf-8')));
+    } catch (err) {
+      errors++;
+      console.error(`INVALID: arrival/${file}: ${err instanceof Error ? err.message : String(err)}`);
+    }
   }
 }
 
@@ -235,7 +270,7 @@ if (errors > 0) {
   process.exit(1);
 }
 
-console.log(`\nValidation PASSED: ${distCount} districts, ${total} places, ${foodTotal} food items, festivals & arrival notes valid.`);
+console.log(`\nValidation PASSED: ${distCount} districts, ${total} places across ${cities.length} district(s) (${withCoords} with verified coords), ${foodTotal} food items, festivals & arrival notes valid.`);
 console.log(`Places flagged "verify locally": ${verifyFlags.length}`);
 for (const item of verifyFlags) {
   console.log(`  - ${item}`);

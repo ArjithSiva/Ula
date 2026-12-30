@@ -1,106 +1,88 @@
 ---
-import QRCode from 'qrcode';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import QrSheetFilter from '@/components/QrSheetFilter';
-import { loadCityPlaces } from '@/lib/places';
-import { CITY_META, type CityId } from '@/lib/schema';
+import { getCitiesWithPlaces, hasVerifiedCoordinates, loadCityPlaces, MIN_PLANNER_COORDS } from '@/lib/places';
+import { findDistrict } from '@/lib/districts';
+import { getCityMeta } from '@/lib/schema';
 
 const rawSiteUrl = (import.meta.env.PUBLIC_SITE_URL as string | undefined)?.trim();
 const isFallbackOrigin = !rawSiteUrl;
 const siteOrigin = (rawSiteUrl || 'http://localhost:4321').replace(/\/+$/, '');
 
-const cities: CityId[] = ['madurai', 'thanjavur'];
+const districts = getCitiesWithPlaces().map((slug) => {
+  const places = loadCityPlaces(slug);
+  const district = findDistrict(slug);
+  const meta = getCityMeta(slug, district);
+  const coordCount = places.filter(hasVerifiedCoordinates).length;
+  return {
+    slug,
+    name: meta.name,
+    nameTa: meta.name_ta,
+    region: district?.region ?? 'Tamil Nadu',
+    hq: district?.hq ?? meta.name,
+    stopCount: places.length,
+    coordCount,
+    isPlannerEligible: coordCount >= MIN_PLANNER_COORDS,
+    href: `/qr/${slug}/`,
+  };
+});
 
-const cityGroups = await Promise.all(
-  cities.map(async (city) => {
-    const places = loadCityPlaces(city);
-    const entries = await Promise.all(
-      places.map(async (place) => {
-        const path = `/places/${place.city}/${place.slug}/`;
-        const fullUrl = `${siteOrigin}${path}`;
-        const svg = await QRCode.toString(fullUrl, {
-          type: 'svg',
-          margin: 1,
-          errorCorrectionLevel: 'M',
-          color: {
-            dark: '#000000',
-            light: '#FFFFFF',
-          },
-        });
-        return { place, path, fullUrl, svg };
-      }),
-    );
-    return { city, meta: CITY_META[city], entries };
-  }),
-);
+const totalStops = districts.reduce((sum, d) => sum + d.stopCount, 0);
 ---
 
 <BaseLayout
-  title="Printable QR Sheet — Ula"
-  description="Print high-contrast QR code cards for all 30 Madurai and Thanjavur heritage places."
+  title="Printable QR Directory — Ula"
+  description={`Choose a Tamil Nadu district to print high-contrast A4 QR code sheets (${totalStops} official stops across ${districts.length} districts).`}
 >
-  <section class="container qr-page">
+  <section class="container qr-dir-page">
     <header class="qr-header">
-      <p class="eyebrow no-print">Phase 3 · Printable QR Codes</p>
-      <h1>Printable QR Sheet</h1>
+      <p class="eyebrow no-print">Printable QR Directory</p>
+      <h1>District QR Code Sheets</h1>
       <p class="qr-lead no-print">
-        Each crisp SVG QR code opens its place guide page directly. Filter by city or saved places,
-        then print cleanly on A4 paper.
+        Pick a district to open its printable A4 QR sheet, or print individual stop cards from any
+        guide page. Currently covering <strong>{totalStops}</strong> verified stops across{' '}
+        <strong>{districts.length}</strong> district{districts.length === 1 ? '' : 's'}.
       </p>
     </header>
 
     {isFallbackOrigin && (
       <aside class="qr-warn" role="alert">
         <strong>Warning — Local preview URL in use:</strong>{' '}
-        <code>PUBLIC_SITE_URL</code> is not set, so these QR codes currently point to{' '}
+        <code>PUBLIC_SITE_URL</code> is not set, so generated QR codes currently point to{' '}
         <code>{siteOrigin}</code>. Set <code>PUBLIC_SITE_URL</code> to your live HTTPS domain
         before printing QR sheets for real-world use.
       </aside>
     )}
 
-    <QrSheetFilter client:load />
-
-    <p id="qr-saved-empty" class="qr-empty" hidden>
-      No places are saved for offline yet. Open any place page and tap <strong>Save for offline</strong>,
-      then return here to print your custom QR sheet.
-    </p>
-
-    {cityGroups.map(({ city, meta, entries }) => (
-      <section class="qr-section" data-qr-section={city}>
-        <h2 class="qr-city-heading">
-          {meta.name} <span class="tamil qr-city-ta" lang="ta">{meta.name_ta}</span>
-        </h2>
-        <div class="qr-grid">
-          {entries.map(({ place, path, fullUrl, svg }) => (
-            <article
-              class="qr-card"
-              data-qr-card
-              data-city={place.city}
-              data-key={`${place.city}/${place.slug}`}
-              data-qr-target={path}
-              data-qr-url={fullUrl}
-            >
-              <div class="qr-svg" set:html={svg} />
-              <div class="qr-meta">
-                <h3>{place.name_en}</h3>
-                <p class="tamil qr-ta" lang="ta">{place.name_ta}</p>
-                <p class="qr-path">{path}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-    ))}
+    <ul class="qr-district-grid" aria-label="Districts with printable QR sheets">
+      {districts.map((d) => (
+        <li class="qr-district-card" data-qr-district-card={d.slug}>
+          <a href={d.href} class="qr-district-link">
+            <div class="qr-district-top">
+              <span class={d.isPlannerEligible ? 'badge-ok' : 'badge-wrap'}>
+                {d.isPlannerEligible ? 'Full Planner' : 'Stop Guides'}
+              </span>
+              <span class="qr-district-count">{d.stopCount} stop{d.stopCount === 1 ? '' : 's'}</span>
+            </div>
+            <h2>{d.name}</h2>
+            <p class="tamil qr-district-ta" lang="ta">{d.nameTa}</p>
+            <p class="qr-district-meta">
+              {d.region} TN &middot; HQ: {d.hq}
+            </p>
+            <span class="qr-district-cta">Open printable QR sheet</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 </BaseLayout>
 
 <style>
-  .qr-page {
-    padding-block: clamp(1.5rem, 3.5vw, 2.5rem);
+  .qr-dir-page {
+    padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
   }
 
   .qr-header {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
   }
 
   .eyebrow {
@@ -119,172 +101,103 @@ const cityGroups = await Promise.all(
   .qr-lead {
     margin-top: 0.45rem;
     color: var(--ink-muted);
-    max-width: 58ch;
+    max-width: 62ch;
   }
 
   .qr-warn {
     background: var(--badge-verify-bg);
     color: var(--badge-verify-ink);
-    border: 1.5px solid var(--turmeric);
+    border: 1px solid var(--turmeric);
     border-radius: var(--radius-md);
     padding: 0.85rem 1rem;
     font-size: 0.9rem;
-    margin-bottom: 1.15rem;
+    margin-bottom: 1.25rem;
   }
 
-  :global(.qr-toolbar) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
+  .qr-district-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+    gap: 0.95rem;
   }
 
-  :global(.qr-filters) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  :global(.chip) {
-    padding: 0.4rem 0.75rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border-strong);
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  :global(.chip-active) {
-    background: var(--purple);
-    color: var(--on-purple);
-    border-color: var(--purple);
-  }
-
-  :global(.print-qr-btn) {
-    padding: 0.55rem 1rem;
-    border-radius: var(--radius-sm);
-    border: 0;
-    background: var(--turmeric);
-    color: var(--on-turmeric);
-    font-family: var(--font-body);
-    font-size: 0.9rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .qr-empty {
-    padding: 1.5rem;
+  .qr-district-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    color: var(--ink-muted);
+    transition: border-color var(--dur-fast) var(--ease-snappy),
+      box-shadow var(--dur-fast) var(--ease-snappy);
   }
 
-  .qr-section {
-    margin-bottom: 2rem;
+  .qr-district-card:hover {
+    border-color: var(--purple);
+    box-shadow: var(--shadow-sm);
   }
 
-  .qr-city-heading {
-    font-size: 1.4rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 3px solid var(--vermilion);
-    margin-bottom: 1rem;
+  .qr-district-link {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.5rem;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.05rem 1.1rem;
+    text-decoration: none;
+    color: var(--ink);
+    height: 100%;
   }
 
-  .qr-city-ta {
-    font-size: 0.7em;
+  .qr-district-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+  }
+
+  .badge-ok,
+  .badge-wrap {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.16rem 0.48rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .badge-ok {
+    background: var(--badge-ok-bg);
+    color: var(--badge-ok-ink);
+  }
+
+  .badge-wrap {
+    background: var(--purple-soft);
+    color: var(--purple);
+  }
+
+  .qr-district-count {
+    font-weight: 700;
     color: var(--ink-muted);
   }
 
-  .qr-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-    gap: 0.85rem;
+  .qr-district-link h2 {
+    margin-top: 0.2rem;
+    font-size: 1.25rem;
   }
 
-  .qr-card {
-    display: grid;
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    gap: 0.75rem;
-    align-items: center;
-    padding: 0.75rem;
-    background: #ffffff;
-    color: #1f1024;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-md);
-    break-inside: avoid;
-    page-break-inside: avoid;
+  .qr-district-ta {
+    font-size: 0.9rem;
+    color: var(--vermilion);
   }
 
-  .qr-svg {
-    width: 5.5rem;
-    height: 5.5rem;
-    background: #ffffff;
+  .qr-district-meta {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
   }
 
-  .qr-svg :global(svg) {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .qr-meta h3 {
-    font-family: var(--font-display);
-    font-size: 0.96rem;
-    color: #1f1024;
-    line-height: 1.2;
-  }
-
-  .qr-ta {
-    margin-top: 0.15rem;
-    font-size: 0.78rem;
-    color: #55405c;
-  }
-
-  .qr-path {
-    margin-top: 0.3rem;
-    font-size: 0.68rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    color: #4e1f5c;
-    word-break: break-all;
-  }
-
-  @media print {
-    .qr-page {
-      padding: 0;
-    }
-    .qr-warn {
-      display: none !important;
-    }
-    .qr-city-heading {
-      border-bottom: 2px solid #000000;
-      color: #000000;
-    }
-    .qr-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.5rem;
-    }
-    .qr-card {
-      border: 1px solid #000000;
-      border-radius: 4px;
-      padding: 0.5rem;
-      grid-template-columns: 4.5rem minmax(0, 1fr);
-    }
-    .qr-svg {
-      width: 4.5rem;
-      height: 4.5rem;
-    }
-    .qr-path {
-      color: #000000;
-    }
+  .qr-district-cta {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--purple);
   }
 </style>

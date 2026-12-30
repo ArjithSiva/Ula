@@ -6,19 +6,25 @@ import CopyLocationButton from './CopyLocationButton';
 import { saveItineraryOffline } from '@/lib/offline';
 import {
   CATEGORY_LABELS,
-  CITY_META,
+  getCityMeta,
   OFFICIAL_PORTALS,
   type CityArrival,
   type CityFestivals,
   type CityId,
-  type Place,
   type PlaceCategory,
+  type PlannerPlace,
 } from '@/lib/schema';
-
-const CITY_OPTIONS: SelectOption<CityId>[] = [
-  { value: 'madurai', label: 'Madurai (மதுரை)' },
-  { value: 'thanjavur', label: 'Thanjavur (தஞ்சாவூர்)' },
-];
+import {
+  applyCustomOrder,
+  buildItinerary,
+  decodePlanFromQuery,
+  encodePlanToQuery,
+  START_HUBS,
+  type BudgetTier,
+  type PlannedDay,
+  type TripInput,
+} from '@/lib/planner';
+import type { ComponentType } from 'preact';
 
 const DAY_OPTIONS: SelectOption[] = [
   { value: '1', label: '1 day' },
@@ -32,31 +38,40 @@ const BUDGET_OPTIONS: SelectOption<BudgetTier>[] = [
   { value: 'flexible', label: 'Flexible' },
 ];
 
+function getStopMapsUrl(place: PlannerPlace): string {
+  if (place.coordinates) {
+    return `https://www.google.com/maps/search/?api=1&query=${place.coordinates.lat},${place.coordinates.lng}`;
+  }
+  const cityName = getCityMeta(place.city).name;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name_en}, ${cityName}, Tamil Nadu`)}`;
+}
+
 function formatStopLocation(stop: PlannedDay['stops'][number]): string {
   const { place } = stop;
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${place.coordinates.lat},${place.coordinates.lng}`;
-  return `${place.name_en} (${place.name_ta})\nCoordinates: ${place.coordinates.lat.toFixed(4)}, ${place.coordinates.lng.toFixed(4)}\nMaps: ${mapsUrl}`;
+  const mapsUrl = getStopMapsUrl(place);
+  if (place.coordinates) {
+    return `${place.name_en} (${place.name_ta})\nCoordinates: ${place.coordinates.lat.toFixed(4)}, ${place.coordinates.lng.toFixed(4)}\nMaps: ${mapsUrl}`;
+  }
+  return `${place.name_en} (${place.name_ta})\nMap pin: verify locally\nMaps: ${mapsUrl}`;
 }
 
 function formatDayLocations(day: PlannedDay, cityName: string): string {
   const lines = day.stops.map((stop, i) => {
     const p = stop.place;
-    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${p.coordinates.lat},${p.coordinates.lng}`;
-    return `${i + 1}. ${p.name_en} — ${p.coordinates.lat.toFixed(4)}, ${p.coordinates.lng.toFixed(4)}\n   ${mapsUrl}`;
+    const mapsUrl = getStopMapsUrl(p);
+    const coordLabel = p.coordinates
+      ? `${p.coordinates.lat.toFixed(4)}, ${p.coordinates.lng.toFixed(4)}`
+      : 'Map pin: verify locally';
+    return `${i + 1}. ${p.name_en} — ${coordLabel}\n   ${mapsUrl}`;
   });
   return `Ula · ${cityName} · ${day.title}\n${lines.join('\n')}\nRoute: ${day.googleMapsDirectionsUrl}`;
 }
-import {
-  applyCustomOrder,
-  buildItinerary,
-  decodePlanFromQuery,
-  encodePlanToQuery,
-  START_HUBS,
-  type BudgetTier,
-  type PlannedDay,
-  type TripInput,
-} from '@/lib/planner';
-import type { ComponentType } from 'preact';
+
+interface EligibleCity {
+  slug: CityId;
+  name_en: string;
+  name_ta: string;
+}
 
 interface MapProps {
   stops: PlannedDay['stops'];
@@ -66,9 +81,10 @@ interface MapProps {
 }
 
 interface Props {
-  allPlaces: Place[];
-  arrivals: Record<CityId, CityArrival>;
-  festivals: Record<CityId, CityFestivals>;
+  allPlaces: PlannerPlace[];
+  eligibleCities: EligibleCity[];
+  arrivals: Record<string, CityArrival>;
+  festivals: Record<string, CityFestivals>;
   districtOptions: SearchableOption[];
 }
 
@@ -90,11 +106,28 @@ interface WeatherState {
 
 export default function ItineraryPlanner({
   allPlaces,
+  eligibleCities,
   arrivals,
   festivals,
   districtOptions,
 }: Props) {
-  const [input, setInput] = useState<TripInput>(DEFAULT_INPUT);
+  const eligibleSlugs = useMemo(
+    () => eligibleCities.map((c) => c.slug),
+    [eligibleCities],
+  );
+  const cityOptions = useMemo<SelectOption<CityId>[]>(
+    () =>
+      eligibleCities.map((c) => ({
+        value: c.slug,
+        label: `${c.name_en} (${c.name_ta})`,
+      })),
+    [eligibleCities],
+  );
+
+  const [input, setInput] = useState<TripInput>({
+    ...DEFAULT_INPUT,
+    city: eligibleSlugs[0] ?? 'madurai',
+  });
   const [customOrder, setCustomOrder] = useState<string[][] | null>(null);
   const [selectedDayIdx, setSelectedDayIdx] = useState(0);
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
@@ -108,11 +141,11 @@ export default function ItineraryPlanner({
 
   // Hydrate planner state strictly from shareable URL query params (no DB, no logging)
   useEffect(() => {
-    const decoded = decodePlanFromQuery(window.location.search);
+    const decoded = decodePlanFromQuery(window.location.search, eligibleSlugs);
     setInput(decoded.input);
     setCustomOrder(decoded.customOrder);
     setHydrated(true);
-  }, []);
+  }, [eligibleSlugs]);
 
   // Lazy-load MapLibre MapView chunk so other pages never download MapLibre
   useEffect(() => {
@@ -171,12 +204,23 @@ export default function ItineraryPlanner({
     setInput((prev) => ({ ...prev, ...patch }));
   }
 
+  const activeCityMeta = useMemo(() => {
+    const match = eligibleCities.find((c) => c.slug === input.city);
+    return getCityMeta(input.city, match);
+  }, [eligibleCities, input.city]);
+
   async function handleCheckWeather() {
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
       setWeather({ status: 'offline' });
       return;
     }
-    const center = START_HUBS[input.city][0];
+    const configuredHubs = START_HUBS[input.city];
+    const firstPlaceCoords = cityPlaces.find((p) => p.coordinates !== null)?.coordinates;
+    const center = configuredHubs?.[0] ?? firstPlaceCoords;
+    if (!center) {
+      setWeather({ status: 'error' });
+      return;
+    }
     setWeather({ status: 'loading' });
     try {
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${center.lat}&longitude=${center.lng}&daily=temperature_2m_max,precipitation_probability_max&forecast_days=1&timezone=auto`;
@@ -193,7 +237,8 @@ export default function ItineraryPlanner({
     }
   }
 
-  const startHubOptions: SelectOption[] = START_HUBS[input.city].map((h) => ({
+  const startHubs = START_HUBS[input.city] ?? [{ id: 'center', label: 'City Center', lat: 0, lng: 0 }];
+  const startHubOptions: SelectOption[] = startHubs.map((h) => ({
     value: h.id,
     label: h.label,
   }));
@@ -265,7 +310,7 @@ export default function ItineraryPlanner({
     );
     const cached = await saveItineraryOffline({
       id: `${input.city}:${qs}`,
-      title: `${CITY_META[input.city].name} — ${days.length}-day plan`,
+      title: `${activeCityMeta.name} — ${days.length}-day plan`,
       city: input.city,
       days: days.length,
       startHub: input.startHub,
@@ -284,7 +329,7 @@ export default function ItineraryPlanner({
 
   async function handleShare() {
     const url = window.location.href;
-    const title = `Ula — ${input.days}-day ${CITY_META[input.city].name} itinerary`;
+    const title = `Ula — ${input.days}-day ${activeCityMeta.name} itinerary`;
     try {
       if (navigator.share) {
         await navigator.share({ title, url });
@@ -314,7 +359,7 @@ export default function ItineraryPlanner({
               id="plan-city"
               label="City"
               value={input.city}
-              options={CITY_OPTIONS}
+              options={cityOptions}
               onChange={(city) => updateInput({ city, interests: [], startHub: 'center' })}
             />
           </div>
@@ -422,7 +467,7 @@ export default function ItineraryPlanner({
             value={input.city}
             options={districtOptions}
             onChange={(slug) => {
-              if (slug === 'madurai' || slug === 'thanjavur') {
+              if (eligibleSlugs.includes(slug)) {
                 updateInput({ city: slug, interests: [], startHub: 'center' });
               } else {
                 window.location.href = `/districts/${slug}/`;
@@ -433,7 +478,7 @@ export default function ItineraryPlanner({
 
         {weather.status === 'ready' && (
           <p class="weather-status" role="status">
-            <strong>Today ({weather.date}) — {CITY_META[input.city].name}:</strong>{' '}
+            <strong>Today ({weather.date}) — {activeCityMeta.name}:</strong>{' '}
             High {weather.maxTempC?.toFixed(0)}°C · Rain chance {weather.rainProbPct ?? '—'}%{' '}
             <span class="weather-src">(via Open-Meteo, online only, zero user data stored)</span>
           </p>
@@ -455,7 +500,7 @@ export default function ItineraryPlanner({
       {/* Budget & notes banner */}
       <section class="summary-banner" aria-label="Plan summary">
         <p class="summary-main">
-          <strong>{CITY_META[input.city].name}</strong> · {days.length} day{days.length === 1 ? '' : 's'} ·{' '}
+          <strong>{activeCityMeta.name}</strong> · {days.length} day{days.length === 1 ? '' : 's'} ·{' '}
           {days.reduce((sum, d) => sum + d.stops.length, 0)} stops planned
         </p>
         <p class="summary-sub">{basePlan.budgetSummary}</p>
@@ -539,7 +584,7 @@ export default function ItineraryPlanner({
                       </span>
                       <CopyLocationButton
                         label="Copy itinerary locations"
-                        text={formatDayLocations(day, CITY_META[input.city].name)}
+                        text={formatDayLocations(day, activeCityMeta.name)}
                         compact
                       />
                       <a
@@ -623,7 +668,7 @@ export default function ItineraryPlanner({
                                 </a>
                               )}
                               <a
-                                href={`https://www.google.com/maps/search/?api=1&query=${stop.place.coordinates.lat},${stop.place.coordinates.lng}`}
+                                href={getStopMapsUrl(stop.place)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="mini-btn mini-btn-link"
@@ -693,7 +738,7 @@ export default function ItineraryPlanner({
         <section class="extras-grid no-print" aria-label="Practical trip tips">
           {cityArrival && (
             <div class="extra-panel">
-              <h3>Arrival &amp; Local Transit ({CITY_META[input.city].name})</h3>
+              <h3>Arrival &amp; Local Transit ({activeCityMeta.name})</h3>
               <ul class="extra-list">
                 {cityArrival.hubs.map((h) => (
                   <li key={h.id}>
@@ -740,7 +785,7 @@ export default function ItineraryPlanner({
 
       {/* Collapsible Official Portals & Booking Links hub */}
       <details class="portals-hub no-print">
-        <summary>Official Portals &amp; Booking Links ({CITY_META[input.city].name})</summary>
+        <summary>Official Portals &amp; Booking Links ({activeCityMeta.name})</summary>
         <p class="portals-hub-note">
           Verified government and official portals. External sites open in a new tab with zero tracking.
           Note: ASI online tickets apply only to ticketed ASI monuments.

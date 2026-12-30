@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { isPlaceSaved, removePlaceOffline, savePlaceOffline } from '@/lib/offline';
 
 interface Props {
-  city: 'madurai' | 'thanjavur';
+  city: string;
   slug: string;
   nameEn: string;
   nameTa: string;

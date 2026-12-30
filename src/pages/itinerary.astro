@@ -1,24 +1,41 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ItineraryPlanner from '@/components/ItineraryPlanner';
-import { loadAllPlaces } from '@/lib/places';
+import { getPlannerEligibleCities, loadAllPlaces, toPlannerPlace } from '@/lib/places';
 import { loadAllDistricts } from '@/lib/districts';
 import { loadAllArrivals, loadAllFestivals } from '@/lib/trip-extras';
+import { getCityMeta } from '@/lib/schema';
 
-const allPlaces = loadAllPlaces();
+const allDistricts = loadAllDistricts();
+const districtBySlug = new Map(allDistricts.map((d) => [d.slug, d]));
+const eligibleSlugs = new Set(getPlannerEligibleCities());
+const allPlaces = loadAllPlaces()
+  .filter((p) => eligibleSlugs.has(p.city))
+  .map(toPlannerPlace);
+const eligibleCities = [...eligibleSlugs]
+  .sort()
+  .map((slug) => {
+    const d = districtBySlug.get(slug);
+    const meta = getCityMeta(slug, d);
+    return {
+      slug,
+      name_en: meta.name,
+      name_ta: meta.name_ta,
+    };
+  });
 const arrivals = loadAllArrivals();
 const festivals = loadAllFestivals();
-const districtOptions = loadAllDistricts().map((d) => ({
+const districtOptions = allDistricts.map((d) => ({
   value: d.slug,
   label: `${d.name_en} (${d.name_ta})`,
   sublabel: `${d.region} TN · HQ: ${d.hq}`,
   searchText: `${d.name_en} ${d.name_ta} ${d.hq} ${d.region} ${d.slug}`,
-  badge: d.mode === 'full-planner' ? 'Full Planner' : undefined,
+  badge: eligibleSlugs.has(d.slug) ? 'Full Planner' : undefined,
 }));
 ---
 
 <BaseLayout
-  title="Plan Itinerary — Ula (Madurai & Thanjavur)"
+  title="Plan Itinerary — Ula (Tamil Nadu)"
   description="Build a deterministic Tamil Nadu day-wise itinerary with stacked-tier routes and an interactive OpenFreeMap / MapLibre map. No accounts, no database."
 >
   <section class="page-head">
@@ -40,6 +57,7 @@ const districtOptions = loadAllDistricts().map((d) => ({
     <ItineraryPlanner
       client:load
       allPlaces={allPlaces}
+      eligibleCities={eligibleCities}
       arrivals={arrivals}
       festivals={festivals}
       districtOptions={districtOptions}

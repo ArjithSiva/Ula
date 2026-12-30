@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { useAutoAnimate } from '@formkit/auto-animate/preact';
 import CopyLocationButton from './CopyLocationButton';
-import { CATEGORY_LABELS, type CityId, type Place, type PlaceCategory } from '@/lib/schema';
+import { CATEGORY_LABELS, getCityMeta, type CityId, type Place, type PlaceCategory } from '@/lib/schema';
 
 interface Props {
   city: CityId;
@@ -9,11 +9,19 @@ interface Props {
 }
 
 function buildMapsUrl(place: Place): string {
-  return `https://www.google.com/maps/search/?api=1&query=${place.coordinates.lat},${place.coordinates.lng}`;
+  if (place.coordinates) {
+    return `https://www.google.com/maps/search/?api=1&query=${place.coordinates.lat},${place.coordinates.lng}`;
+  }
+  const cityName = getCityMeta(place.city).name;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name_en}, ${cityName}, Tamil Nadu`)}`;
 }
 
 function buildCopyText(place: Place): string {
-  return `${place.name_en} (${place.name_ta})\nCoordinates: ${place.coordinates.lat.toFixed(4)}, ${place.coordinates.lng.toFixed(4)}\nMaps: ${buildMapsUrl(place)}`;
+  const mapsUrl = buildMapsUrl(place);
+  if (place.coordinates) {
+    return `${place.name_en} (${place.name_ta})\nCoordinates: ${place.coordinates.lat.toFixed(4)}, ${place.coordinates.lng.toFixed(4)}\nMaps: ${mapsUrl}`;
+  }
+  return `${place.name_en} (${place.name_ta})\nMap pin: verify locally\nMaps: ${mapsUrl}`;
 }
 
 export default function CityDirectory({ city, places }: Props) {

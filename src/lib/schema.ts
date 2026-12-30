@@ -25,16 +25,20 @@ export const TypicalCrowdSchema = z.object({
   note: z.string().min(4),
 });
 
+export const CoordinatesSchema = z.object({
+  lat: z.number().min(8).max(14),
+  lng: z.number().min(76).max(81),
+});
+
+export type Coordinates = z.infer<typeof CoordinatesSchema>;
+
 export const PlaceSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
-  city: z.enum(['madurai', 'thanjavur']),
+  city: z.string().regex(/^[a-z0-9-]+$/),
   name_en: z.string().min(2),
   name_ta: z.string().min(1),
   category: PlaceCategorySchema,
-  coordinates: z.object({
-    lat: z.number().min(8).max(14),
-    lng: z.number().min(76).max(81),
-  }),
+  coordinates: CoordinatesSchema.nullable().default(null),
   visit_duration_minutes: z.number().int().min(15).max(360),
   hours: z.string().min(2),
   entry_fee: z.string().min(2),
@@ -55,9 +59,26 @@ export const PlaceSchema = z.object({
 
 export type Place = z.infer<typeof PlaceSchema>;
 export type PlaceCategory = z.infer<typeof PlaceCategorySchema>;
-export type CityId = Place['city'];
+export type CityId = string;
 export type BookingLink = z.infer<typeof BookingLinkSchema>;
 export type TypicalCrowd = z.infer<typeof TypicalCrowdSchema>;
+
+export const PlannerPlaceSchema = PlaceSchema.pick({
+  slug: true,
+  city: true,
+  name_en: true,
+  name_ta: true,
+  category: true,
+  coordinates: true,
+  visit_duration_minutes: true,
+  hours: true,
+  entry_fee: true,
+  official_url: true,
+  best_time: true,
+  typical_crowd: true,
+});
+
+export type PlannerPlace = z.infer<typeof PlannerPlaceSchema>;
 
 export const FoodItemSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
@@ -73,7 +94,7 @@ export const FoodItemSchema = z.object({
 });
 
 export const CityFoodSchema = z.object({
-  city: z.enum(['madurai', 'thanjavur']),
+  city: z.string().regex(/^[a-z0-9-]+$/),
   note: z.string().min(10),
   items: z.array(FoodItemSchema).min(1),
 });
@@ -101,7 +122,7 @@ export const DistrictSchema = z.object({
 export type District = z.infer<typeof DistrictSchema>;
 
 export const FestivalSchema = z.object({
-  city: z.enum(['madurai', 'thanjavur']),
+  city: z.string().regex(/^[a-z0-9-]+$/),
   checked_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   items: z.array(
     z.object({
@@ -124,7 +145,7 @@ export const ArrivalHubSchema = z.object({
 });
 
 export const ArrivalSchema = z.object({
-  city: z.enum(['madurai', 'thanjavur']),
+  city: z.string().regex(/^[a-z0-9-]+$/),
   checked_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   hubs: z.array(ArrivalHubSchema).min(1),
   transit_notes: z.array(z.string().min(5)),
@@ -143,7 +164,7 @@ export const OFFICIAL_HELPLINES = [
 export const OFFICIAL_PORTALS: {
   label: string;
   url: string;
-  scope: 'all' | 'madurai' | 'thanjavur';
+  scope: string;
   description: string;
 }[] = [
   {
@@ -198,7 +219,13 @@ export const CATEGORY_LABELS: Record<PlaceCategory, string> = {
   'heritage-hall': 'Heritage Hall',
 };
 
-export const CITY_META: Record<CityId, { name: string; name_ta: string; tagline: string }> = {
+export interface CityMeta {
+  name: string;
+  name_ta: string;
+  tagline: string;
+}
+
+export const CITY_META: Record<string, CityMeta> = {
   madurai: {
     name: 'Madurai',
     name_ta: 'மதுரை',
@@ -210,3 +237,23 @@ export const CITY_META: Record<CityId, { name: string; name_ta: string; tagline:
     tagline: 'Heart of the Chola & Maratha dynasties — granite temples, palm-leaf archives, and river towns.',
   },
 };
+
+export function getCityMeta(city: string, fallback?: { name_en: string; name_ta: string }): CityMeta {
+  if (CITY_META[city]) return CITY_META[city];
+  if (fallback) {
+    return {
+      name: fallback.name_en,
+      name_ta: fallback.name_ta,
+      tagline: `Official heritage guide and district portal for ${fallback.name_en}, Tamil Nadu.`,
+    };
+  }
+  const formatted = city
+    .split('-')
+    .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : part))
+    .join(' ');
+  return {
+    name: formatted,
+    name_ta: formatted,
+    tagline: `Official heritage guide and district portal for ${formatted}, Tamil Nadu.`,
+  };
+}

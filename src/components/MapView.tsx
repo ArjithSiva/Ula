@@ -72,7 +72,8 @@ export default function MapView({ stops, dayNumber, activeSlug, onSelectSlug }: 
         const initialDark = detectDarkTheme();
         appliedThemeRef.current = initialDark;
 
-        const first = stops[0]?.place.coordinates ?? { lat: 9.9195, lng: 78.119 };
+        const firstWithCoords = stops.find((s) => s.place.coordinates !== null)?.place.coordinates;
+        const first = firstWithCoords ?? { lat: 9.9195, lng: 78.119 };
         mapInstance = new maplibregl.Map({
           container: containerRef.current,
           style: initialDark ? STYLE_DARK : STYLE_LIGHT,
@@ -167,14 +168,15 @@ export default function MapView({ stops, dayNumber, activeSlug, onSelectSlug }: 
       markersRef.current.forEach((m) => m.remove());
       markersRef.current = [];
 
-      if (stops.length === 0) return;
+      const mappableStops = stops.filter((s) => s.place.coordinates !== null);
+      if (mappableStops.length === 0) return;
 
-      const coords: [number, number][] = stops.map((s) => [
-        s.place.coordinates.lng,
-        s.place.coordinates.lat,
+      const coords: [number, number][] = mappableStops.map((s) => [
+        s.place.coordinates!.lng,
+        s.place.coordinates!.lat,
       ]);
 
-      stops.forEach((stop, idx) => {
+      mappableStops.forEach((stop, idx) => {
         const el = document.createElement('button');
         el.type = 'button';
         el.className = `ula-marker ${activeSlug === stop.place.slug ? 'ula-marker-active' : ''}`;
@@ -197,7 +199,7 @@ export default function MapView({ stops, dayNumber, activeSlug, onSelectSlug }: 
 
         const popup = new maplibregl.Popup({ offset: 18, closeButton: true }).setHTML(popupHtml);
         const marker = new maplibregl.Marker({ element: el })
-          .setLngLat([stop.place.coordinates.lng, stop.place.coordinates.lat])
+          .setLngLat([stop.place.coordinates!.lng, stop.place.coordinates!.lat])
           .setPopup(popup)
           .addTo(map);
 
@@ -228,11 +230,12 @@ export default function MapView({ stops, dayNumber, activeSlug, onSelectSlug }: 
     try {
       if (map.getLayer('ula-route-line')) map.removeLayer('ula-route-line');
       if (map.getSource('ula-route')) map.removeSource('ula-route');
-      if (stops.length < 2) return;
+      const mappable = stops.filter((s) => s.place.coordinates !== null);
+      if (mappable.length < 2) return;
 
-      const coords: [number, number][] = stops.map((s) => [
-        s.place.coordinates.lng,
-        s.place.coordinates.lat,
+      const coords: [number, number][] = mappable.map((s) => [
+        s.place.coordinates!.lng,
+        s.place.coordinates!.lat,
       ]);
 
       map.addSource('ula-route', {
