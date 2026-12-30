@@ -3,8 +3,8 @@
 Browse all **38 official Tamil Nadu districts** in one fast, offline-friendly wrapper—now with **245 official heritage stop guides across all 38 districts** (plus **14 Planner-Ready districts** with ≥ 3 verified coordinates). **No accounts, no database, zero API keys.**
 
 > Historical reference: [`ULA_PLAN_v2.md`](./ULA_PLAN_v2.md) (kept untouched)  
-> Current status: **V1.6 Live** (`801883cb-92ae-46fa-ae78-dc632aa73204`) · **V1.7 built & verified locally (awaiting approval before commit/deploy)**  
-> Live URL: **https://ula-tamil-nadu-guide.sec24ci016.workers.dev** (`801883cb-92ae-46fa-ae78-dc632aa73204`)
+> Current status: **V1.7 — Live on Cloudflare Workers with Static Assets**  
+> Live URL: **https://ula-tamil-nadu-guide.sec24ci016.workers.dev** (`ee68da04-4731-44ce-95be-f4e6f02deef9`)
 
 ## Stack
 - **Framework:** Astro 5 (static output) + pure Preact + TypeScript
@@ -13,7 +13,7 @@ Browse all **38 official Tamil Nadu districts** in one fast, offline-friendly wr
 - **Planner (V1.3):** Morning / Midday Indoor / Evening temple-break grouping, Starting-Point Override (Railway/Bus/Airport/Center, no GPS), feasibility & coverability badges, festival notes, Know Before You Go checklist, and optional on-demand zero-key **Open-Meteo** weather hint
 - **Voice Narration:** Zero-key browser-native `window.speechSynthesis` Listen Guide (`AudioGuide.tsx`) with Play/Pause/Resume/Stop, speed control (`ThemedSelect`), synced EN/TA visible transcript, Android pause/resume fallback, official source link, and clear Tamil-voice setup instructions when missing
 - **QR Codes:** Build-time inline SVG QR codes via `qrcode` (`^1.5.4`) — `/qr/` is a district directory linking to per-district printable A4 sheets at `/qr/{district}/`, embedded directly on every `/places/{city}/{slug}/` stop page, and as single-stop printable cards at `/qr/{city}/{slug}/`
-- **Offline / PWA:** `public/manifest.webmanifest` (192×192, 512×512 & maskable PNG icons rendered from the existing `உ` logo), `InstallAppButton.tsx` (in `/saved/` and compact footer prompt keeping the 360px header clean), and `public/sw.js` (`ula-shell-v4` shell + `ula-runtime-v1` capped auto-cache for opened stops/districts/itinerary + `ula-saved-v1` for pinned stops & saved itineraries; never caches `maplibre-gl` or external map tiles)
+- **Offline / PWA:** `public/manifest.webmanifest` (192×192, 512×512 & maskable PNG icons rendered from the existing `உ` logo), `InstallAppButton.tsx` (in `/saved/` and compact footer prompt keeping the 360px header clean), and `public/sw.js` (`ula-shell-v5` shell + `ula-runtime-v1` capped auto-cache for opened stops/districts/itinerary + `ula-hero-v1` capped runtime cache for hero WebPs + `ula-saved-v1` for pinned stops & saved itineraries; never caches `maplibre-gl` or external map tiles)
 - **Saved Itineraries:** **Save plan offline** action on `/itinerary/` stores day plans (`ula-saved-itineraries-v1`) and caches their stop pages inside `ula-saved-v1` for offline viewing on `/saved/`
 - **UI Controls:** Pure-Preact `ThemedSelect.tsx` & `SearchableSelect.tsx` (`combobox` + `role="listbox"`) styled with Festival car tokens
 - **Theme (V1.6):** Crisp **Festival Car Violet & Heritage Segments** palette (`tokens.css`: porcelain-white / deep-violet `#130A1A`, Vermilion `#B8321F` / `#E84C35`, Turmeric `#F4B400`, Temple Violet `#4E1F5C` / `#CFA4E6`, plus distinct `North` teal / `Central` marigold / `West` indigo / `South` crimson region cards) with `Fraunces` (headings) and `Noto Sans Tamil` + `Noto Sans` (bilingual body)
