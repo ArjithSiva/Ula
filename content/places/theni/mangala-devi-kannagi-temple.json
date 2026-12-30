@@ -1,0 +1,26 @@
+{
+  "slug": "mangala-devi-kannagi-temple",
+  "city": "theni",
+  "name_en": "Mangala Devi Kannagi Temple",
+  "name_ta": "மங்கலதேவி கண்ணகி கோயில்",
+  "category": "hill-heritage",
+  "coordinates": null,
+  "visit_duration_minutes": 120,
+  "hours": "verify locally (restricted annual access)",
+  "entry_fee": "verify locally",
+  "history_en": "Located 7 km from Pazhiyankudi near the Kerala border (15 km from Thekkady), this ancient hilltop shrine—traditionally linked to Chera king Senguttuvan’s Kannagi Kottam—stands at Vannathiparai.",
+  "history_ta": "கேரள எல்லையையொட்டி பளியங்குடியிலிருந்து 7 கி.மீ. தொலைவில் அமைந்துள்ள மங்கலதேவி கண்ணகி கோயில், சேரன் செங்குட்டுவனால் அமைக்கப்பட்ட பழமையான கண்ணகி கோட்டமாகப் போற்றப்படுகிறது.",
+  "source": "https://theni.nic.in/tourist-place/mangaladevi/",
+  "best_time": "Typically accessible only during Chitra Pournami — check official notice.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Heavy pilgrimage only during permitted festival window."
+  },
+  "verify_notes": "Map coordinates and official forest access dates — verify locally before travelling.",
+  "official_url": "https://theni.nic.in/tourist-place/mangaladevi/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

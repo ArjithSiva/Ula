@@ -1,0 +1,29 @@
+{
+  "slug": "arthanareeswarar-temple-tiruchengode",
+  "city": "namakkal",
+  "name_en": "Arthanareeswarar Temple, Tiruchengode",
+  "name_ta": "திருச்செங்கோடு அர்த்தநாரீஸ்வரர் கோயில்",
+  "category": "hill-heritage",
+  "coordinates": {
+    "lat": 11.372673,
+    "lng": 77.898132
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located 35 km from Namakkal atop a hill, Tiruchengode is one of the seven historic Shiva sthalams of Kongunadu, revered for its unique half-male, half-female Arthanareeswarar deity depicting Shiva and Parvati.",
+  "history_ta": "நாமக்கல்லிலிருந்து 35 கி.மீ. தொலைவில் மலைமீது அமைந்துள்ள திருச்செங்கோடு, கொங்குநாட்டின் ஏழு சிவஸ்தலங்களில் ஒன்றாகும். சிவனும் பார்வதியும் இணைந்த அர்த்தநாரீஸ்வரர் திருக்கோலம் இங்கு மிகச் சிறப்புப் பெற்றது.",
+  "source": "https://namakkal.nic.in/tourist-place/arthanareeswarar-temple-tiruchengode/",
+  "best_time": "Early morning or late afternoon climb.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier on Mondays, Pradosham, and festivals."
+  },
+  "verify_notes": "Opening hours and hill road timings — verify locally.",
+  "official_url": "https://namakkal.nic.in/tourist-place/arthanareeswarar-temple-tiruchengode/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

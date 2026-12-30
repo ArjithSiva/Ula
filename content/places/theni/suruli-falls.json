@@ -1,0 +1,26 @@
+{
+  "slug": "suruli-falls",
+  "city": "theni",
+  "name_en": "Suruli Falls",
+  "name_ta": "சுருளி அருவி",
+  "category": "park",
+  "coordinates": null,
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located 56 km from Theni and 10 km from Cumbum, Suruli Falls is one of the district’s best-known forested waterfalls.",
+  "history_ta": "தேனியிலிருந்து 56 கி.மீ. மற்றும் கம்பத்திலிருந்து 10 கி.மீ. தொலைவில் அமைந்துள்ள சுருளி அருவி, மாவட்டத்தின் புகழ்பெற்ற வனப்பகுதி அருவியாகும்.",
+  "source": "https://theni.nic.in/tourist-place/surulifalls/",
+  "best_time": "Morning; water flow peaks after monsoon rains.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier on weekends and festival days."
+  },
+  "verify_notes": "Map coordinates, bathing safety rules, and entry fee — verify locally.",
+  "official_url": "https://theni.nic.in/tourist-place/surulifalls/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

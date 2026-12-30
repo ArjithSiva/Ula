@@ -1,0 +1,29 @@
+{
+  "slug": "sims-park-coonoor",
+  "city": "nilgiris",
+  "name_en": "Sim's Park, Coonoor",
+  "name_ta": "சிம்ஸ் பூங்கா, குன்னூர்",
+  "category": "park",
+  "coordinates": {
+    "lat": 11.3556439,
+    "lng": 76.7305507
+  },
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Developed over a century ago along the natural contours of Coonoor’s slopes, Sim’s Park is a botanical garden-cum-park showcasing native trees, shrubs, and introduced flora from around the world.",
+  "history_ta": "நூறு ஆண்டுகளுக்கும் முன்பு குன்னூர் மலைச்சரிவுகளின் இயற்கை அமைப்புக்கு ஏற்ப உருவாக்கப்பட்ட சிம்ஸ் பூங்கா, உள்நாட்டு மற்றும் உலகின் பல்வேறு பகுதிகளில் இருந்து கொண்டுவரப்பட்ட அரிய மரங்கள் மற்றும் தாவரங்களைக் கொண்ட தாவரவியல் பூங்காவாகும்.",
+  "source": "https://nilgiris.nic.in/tourist-place/sims-park-coonoor/",
+  "best_time": "Morning or early afternoon.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Peak crowds during May fruit show and summer holidays."
+  },
+  "verify_notes": "Opening hours and entry/camera fees not listed on the district page — verify locally.",
+  "official_url": "https://nilgiris.nic.in/tourist-place/sims-park-coonoor/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

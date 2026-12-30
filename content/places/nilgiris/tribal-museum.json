@@ -1,0 +1,29 @@
+{
+  "slug": "tribal-museum",
+  "city": "nilgiris",
+  "name_en": "Tribal Museum, Ooty",
+  "name_ta": "பழங்குடியினர் அருங்காட்சியகம், உதகமண்டலம்",
+  "category": "museum",
+  "coordinates": {
+    "lat": 11.36792,
+    "lng": 76.663864
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located within the Tribal Research Centre campus in Udhagamandalam, the Tribal Museum preserves the cultural heritage, artefacts, and traditional life of the indigenous communities of the Nilgiris. Its foundation stone was laid on 12 September 1989.",
+  "history_ta": "உதகமண்டலம் பழங்குடியினர் ஆராய்ச்சி மைய வளாகத்தில் அமைந்துள்ள பழங்குடியினர் அருங்காட்சியகம், நீலகிரிப் பழங்குடி மக்களின் பண்பாடு, பாரம்பரியக் கருவிகள் மற்றும் வாழ்க்கை முறையைப் பாதுகாக்கிறது. இதற்கான அடிக்கல் 12 செப்டம்பர் 1989 அன்று நாட்டப்பட்டது.",
+  "source": "https://nilgiris.nic.in/tourist-place/tribal-museum/",
+  "best_time": "Midday indoor visit.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Quiet educational museum."
+  },
+  "verify_notes": "Opening hours, weekly closing day, and entry fee not listed on the district page — verify locally.",
+  "official_url": "https://nilgiris.nic.in/tourist-place/tribal-museum/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

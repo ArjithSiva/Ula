@@ -1,0 +1,29 @@
+{
+  "slug": "glenmorgan-ooty",
+  "city": "nilgiris",
+  "name_en": "Glenmorgan",
+  "name_ta": "கிளென்மார்கன்",
+  "category": "park",
+  "coordinates": {
+    "lat": 11.5001639,
+    "lng": 76.6070759
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Situated 35 km northwest of Ooty, Glenmorgan is famed for its historic tea estate and scenic lake serving as the forebay for the Pykara powerhouse down the hill at Singara.",
+  "history_ta": "உதகமண்டலத்திற்கு வடமேற்கே 35 கி.மீ. தொலைவில் அமைந்துள்ள கிளென்மார்கன், பழமையான தேயிலைத் தோட்டங்கள் மற்றும் சிங்காரா பைக்காரா மின்நிலையத்திற்கான நீர்த்தேக்க ஏரிக்குப் புகழ்பெற்றதாகும்.",
+  "source": "https://nilgiris.nic.in/tourist-place/glenmorgan-ooty/",
+  "best_time": "Morning for clearer plateau views.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Peaceful viewpoint outside main town."
+  },
+  "verify_notes": "Access rules and timings not stated on the district page — verify locally.",
+  "official_url": "https://nilgiris.nic.in/tourist-place/glenmorgan-ooty/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "namakkal-anjaneyar-temple",
+  "city": "namakkal",
+  "name_en": "Namakkal Anjaneyar Temple",
+  "name_ta": "நாமக்கல் ஆஞ்சநேயர் கோயில்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 11.222622,
+    "lng": 78.16242
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Built in Dravidian style in Namakkal town and dedicated to Lord Hanuman (Anjaneyar), closely associated with the adjoining Narasimha Swamy shrine.",
+  "history_ta": "நாமக்கல் நகரில் திராவிடக் கட்டிடக்கலைப் பாணியில் அமைந்துள்ள ஆஞ்சநேயர் கோயில், அருகிலுள்ள நரசிம்மசுவாமி கோயிலுடன் நெருங்கிய புராணத் தொடர்பு கொண்டது.",
+  "source": "https://namakkal.nic.in/tourist-place/namakkalanjaneyartemple/",
+  "best_time": "Early morning or evening.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Very busy on Saturdays and Hanuman Jayanthi."
+  },
+  "verify_notes": "Opening hours and special darshan fees — verify locally.",
+  "official_url": "https://namakkal.nic.in/tourist-place/namakkalanjaneyartemple/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

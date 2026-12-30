@@ -1,0 +1,29 @@
+{
+  "slug": "kovai-kutralam",
+  "city": "coimbatore",
+  "name_en": "Kovai Kutralam Falls",
+  "name_ta": "கோவைக் குற்றாலம் அருவி",
+  "category": "park",
+  "coordinates": {
+    "lat": 10.939127,
+    "lng": 76.689379
+  },
+  "visit_duration_minutes": 120,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A natural waterfall tucked inside the Western Ghats forest range near Coimbatore, valued for its cool cascades and forested setting.",
+  "history_ta": "கோயம்புத்தூருக்கு அருகில் மேற்குத் தொடர்ச்சி மலை வனப்பகுதிக்குள் அமைந்துள்ள கோவைக் குற்றாலம், குளிர்ந்த நீர்வீழ்ச்சி மற்றும் பசுமைச் சூழலுக்காகப் புகழ்பெற்றதாகும்.",
+  "source": "https://coimbatore.nic.in/tourist-place/kovai-coutralam/",
+  "best_time": "Morning; check seasonal forest closure status.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier on weekends after monsoon."
+  },
+  "verify_notes": "Forest department timings, weekly closure, and entry fee — verify locally.",
+  "official_url": "https://coimbatore.nic.in/tourist-place/kovai-coutralam/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

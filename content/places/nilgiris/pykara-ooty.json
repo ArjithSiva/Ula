@@ -1,0 +1,29 @@
+{
+  "slug": "pykara-ooty",
+  "city": "nilgiris",
+  "name_en": "Pykara Lake & Falls",
+  "name_ta": "பைக்காரா ஏரி மற்றும் அருவி",
+  "category": "park",
+  "coordinates": {
+    "lat": 11.467378,
+    "lng": 76.603108
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Rising at Mukurthi peak, the Pykara is the largest river in the Nilgiris and is held deeply sacred by the Toda community. It descends across scenic plateau valleys and waterfalls.",
+  "history_ta": "முக்கூர்த்தி சிகரத்தில் உற்பத்தியாகும் பைக்காரா நதி நீலகிரியின் மிகப் பெரிய ஆறாகும்; தோடர் பழங்குடி மக்களால் புனிதமாகப் போற்றப்படும் இந்நதி அழகிய பள்ளத்தாக்குகள் மற்றும் அருவிகளைக் கடந்து பாய்கிறது.",
+  "source": "https://nilgiris.nic.in/tourist-place/pykara-ooty/",
+  "best_time": "Morning to early afternoon for clearer views.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular boat-house and falls stop."
+  },
+  "verify_notes": "Boating timings and ticket prices vary — verify locally.",
+  "official_url": "https://nilgiris.nic.in/tourist-place/pykara-ooty/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "maruthamalai-murugan-temple",
+  "city": "coimbatore",
+  "name_en": "Arulmigu Subramaniaswamy Temple, Maruthamalai",
+  "name_ta": "மருதமலை சுப்பிரமணியசுவாமி கோயில்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 11.046621,
+    "lng": 76.852063
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A renowned hill temple dedicated to Lord Murugan on a 600-foot granite hill on the western side of Coimbatore, revered as a major spiritual destination in the Kongu region.",
+  "history_ta": "கோயம்புத்தூரின் மேற்குப் பகுதியில் சுமார் 600 அடி உயரக் கருங்கல் மலையில் அமைந்துள்ள மருதமலை சுப்பிரமணியசுவாமி கோயில், கொங்கு மண்டலத்தின் புகழ்பெற்ற முருகன் தலமாகும்.",
+  "source": "https://coimbatore.nic.in/tourist-place/arulmigu-subramaniaswamy-temple-maruthamalai/",
+  "best_time": "Early morning or evening darshan.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Very busy on Tuesdays, Krithigai, and festival days."
+  },
+  "verify_notes": "Temple timings, hill shuttle/ghat road fees, and darshan tickets — verify locally.",
+  "official_url": "https://coimbatore.nic.in/tourist-place/arulmigu-subramaniaswamy-temple-maruthamalai/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

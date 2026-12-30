@@ -1,0 +1,26 @@
+{
+  "slug": "kurangani-top-station",
+  "city": "theni",
+  "name_en": "Kurangani & Top Station",
+  "name_ta": "குரங்கணி டாப் ஸ்டேஷன்",
+  "category": "hill-heritage",
+  "coordinates": null,
+  "visit_duration_minutes": 180,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A high-altitude biodiversity and spice-tourism region reaching 6,500 ft in Theni district, lying below the Kolukkumalai tea slopes.",
+  "history_ta": "தேனி மாவட்டத்தில் 6,500 அடி உயரம் வரை பரவியுள்ள குரங்கணி பகுதி, வளமான பல்லுயிர்ப் பெருக்கம் மற்றும் கொலுக்குமலைத் தேயிலைச் சரிவுகளுக்கான நுழைவாயிலாக விளங்குகிறது.",
+  "source": "https://theni.nic.in/tourist-place/kuranganitopstation/",
+  "best_time": "Morning hill trip; trekking requires official permits.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular with trekkers and nature travellers."
+  },
+  "verify_notes": "Map coordinates, Trek Tamil Nadu permits, and safety rules — verify locally.",
+  "official_url": "https://theni.nic.in/tourist-place/kuranganitopstation/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

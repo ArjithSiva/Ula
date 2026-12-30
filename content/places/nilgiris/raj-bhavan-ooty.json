@@ -1,0 +1,29 @@
+{
+  "slug": "raj-bhavan-ooty",
+  "city": "nilgiris",
+  "name_en": "Raj Bhavan (Government House), Ooty",
+  "name_ta": "ஆளுநர் மாளிகை (ராஜ் பவன்), உதகமண்டலம்",
+  "category": "palace",
+  "coordinates": {
+    "lat": 11.421927,
+    "lng": 76.711043
+  },
+  "visit_duration_minutes": 45,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Perched on a ridge on the western slopes of Doddabetta in Udhagamandalam, Raj Bhavan served as the historic Government House during the state’s summer residence periods.",
+  "history_ta": "உதகமண்டலம் தொட்டபெட்டா மேற்குச் சரிவில் அமைந்துள்ள ஆளுநர் மாளிகை (ராஜ் பவன்), மாநிலத்தின் கோடைக்கால அரசு இல்லமாக விளங்கிய வரலாற்றுச் சிறப்புமிக்க வளாகமாகும்.",
+  "source": "https://nilgiris.nic.in/tourist-place/raj-bhavan-ooty/",
+  "best_time": "Check public access rules before visiting.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Restricted official residence; verify visitor permission."
+  },
+  "verify_notes": "Public entry is subject to official permission/schedule — verify locally.",
+  "official_url": "https://nilgiris.nic.in/tourist-place/raj-bhavan-ooty/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

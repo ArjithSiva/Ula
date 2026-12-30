@@ -1,0 +1,26 @@
+{
+  "slug": "sirumalai",
+  "city": "dindigul",
+  "name_en": "Sirumalai Hills",
+  "name_ta": "சிறுமலை",
+  "category": "hill-heritage",
+  "coordinates": null,
+  "visit_duration_minutes": 180,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A forested hill region spanning roughly 60,000 acres in Dindigul district, prized for its cool microclimate and tranquil Eastern Ghats spurs.",
+  "history_ta": "திண்டுக்கல் மாவட்டத்தில் சுமார் 60,000 ஏக்கர் பரப்பளவில் அமைந்துள்ள சிறுமலை, குளிர்ந்த காலநிலை மற்றும் அமைதியான இயற்கைச் சூழலுக்காக அறியப்படும் மலைப்பகுதியாகும்.",
+  "source": "https://dindigul.nic.in/tourist-place/sirumalai/",
+  "best_time": "Daylight hill excursion.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Less crowded than Kodaikanal."
+  },
+  "verify_notes": "Map coordinates, forest access rules, and timings — verify locally.",
+  "official_url": "https://dindigul.nic.in/tourist-place/sirumalai/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

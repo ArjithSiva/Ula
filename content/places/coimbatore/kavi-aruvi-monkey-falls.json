@@ -1,0 +1,29 @@
+{
+  "slug": "kavi-aruvi-monkey-falls",
+  "city": "coimbatore",
+  "name_en": "Kavi Aruvi (Monkey Falls)",
+  "name_ta": "கவி அருவி (மங்கி ஃபால்ஸ்)",
+  "category": "park",
+  "coordinates": {
+    "lat": 10.457825,
+    "lng": 76.969174
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A scenic natural waterfall along the Pollachi–Valparai ghat route in the Anamalai foothills of Coimbatore district.",
+  "history_ta": "கோயம்புத்தூர் மாவட்டத்தின் ஆனைமலை அடிவாரத்தில் பொள்ளாச்சி–வால்பாறை மலைப்பாதையில் அமைந்துள்ள இயற்கை எழில் கொஞ்சும் அருவியாகும்.",
+  "source": "https://coimbatore.nic.in/tourist-place/kavi-aruvi-monkey-falls/",
+  "best_time": "Morning; water flow is best after monsoon rains.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular stop along the Valparai drive."
+  },
+  "verify_notes": "Entry fee and forest safety/bathing restrictions — verify locally.",
+  "official_url": "https://coimbatore.nic.in/tourist-place/kavi-aruvi-monkey-falls/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

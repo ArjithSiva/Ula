@@ -1,0 +1,26 @@
+{
+  "slug": "vaigai-dam",
+  "city": "theni",
+  "name_en": "Vaigai Dam",
+  "name_ta": "வைகை அணை",
+  "category": "park",
+  "coordinates": null,
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Built across the River Vaigai in Theni district, Vaigai Dam is an important irrigation reservoir and scenic park attraction.",
+  "history_ta": "தேனி மாவட்டத்தில் வைகை ஆற்றின் குறுக்கே கட்டப்பட்டுள்ள வைகை அணை, முக்கியப் பாசன நீர்த்தேக்கமாகவும் அழகிய பூங்காச் சுற்றுலாத் தலமாகவும் விளங்குகிறது.",
+  "source": "https://theni.nic.in/tourist-place/vaigaidam/",
+  "best_time": "Late afternoon for cooler breeze.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular weekend family picnic spot."
+  },
+  "verify_notes": "Map coordinates, park timings, and entry fee — verify locally.",
+  "official_url": "https://theni.nic.in/tourist-place/vaigaidam/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

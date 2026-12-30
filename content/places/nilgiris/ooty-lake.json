@@ -1,0 +1,29 @@
+{
+  "slug": "ooty-lake",
+  "city": "nilgiris",
+  "name_en": "Ooty Lake & Boat House",
+  "name_ta": "உதகமண்டலம் ஏரி மற்றும் படகு இல்லம்",
+  "category": "park",
+  "coordinates": {
+    "lat": 11.4064117,
+    "lng": 76.6886954
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Spanning 65 acres in central Ooty, this artificial lake was formed in 1824 by John Sullivan, then Collector of Coimbatore, and remains a central attraction of the Nilgiris.",
+  "history_ta": "1824 ஆம் ஆண்டு கோயம்புத்தூர் ஆட்சியராக இருந்த ஜான் சல்லிவன் அவர்களால் உருவாக்கப்பட்ட 65 ஏக்கர் பரப்பளவு கொண்ட உதகமண்டலம் ஏரி, நீலகிரியின் முதன்மைச் சுற்றுலா ஈர்ப்பாகத் திகழ்கிறது.",
+  "source": "https://nilgiris.nic.in/tourist-place/ooty-lake/",
+  "best_time": "Morning or late afternoon.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Peak crowds during April–May summer season."
+  },
+  "verify_notes": "Boating hours and TTDC ticket rates — verify locally.",
+  "official_url": "https://nilgiris.nic.in/tourist-place/ooty-lake/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

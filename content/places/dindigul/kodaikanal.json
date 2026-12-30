@@ -1,0 +1,29 @@
+{
+  "slug": "kodaikanal",
+  "city": "dindigul",
+  "name_en": "Kodaikanal Hill Station",
+  "name_ta": "கொடைக்கானல் மலைவாசஸ்தலம்",
+  "category": "hill-heritage",
+  "coordinates": {
+    "lat": 10.2381,
+    "lng": 77.4892
+  },
+  "visit_duration_minutes": 240,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "One of Tamil Nadu’s most celebrated hill stations in the Palani Hills of Dindigul district, known for its star-shaped lake, pine forests, misty cliffs, and cool climate.",
+  "history_ta": "திண்டுக்கல் மாவட்டத்தின் பழனி மலைத் தொடரில் அமைந்துள்ள கொடைக்கானல், நட்சத்திர வடிவ ஏரி, பைன் காடுகள், மூடுபனிச் சரிவுகள் மற்றும் குளிர்ந்த காலநிலைக்குப் புகழ்பெற்ற மலைவாசஸ்தலமாகும்.",
+  "source": "https://dindigul.nic.in/tourist-place/kodaikanal/",
+  "best_time": "Plan as a full-day or multi-day hill trip.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Very busy during summer holidays and long weekends."
+  },
+  "verify_notes": "Check current e-pass/parking rules and individual viewpoint timings locally.",
+  "official_url": "https://dindigul.nic.in/tourist-place/kodaikanal/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

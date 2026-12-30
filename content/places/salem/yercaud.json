@@ -1,0 +1,29 @@
+{
+  "slug": "yercaud",
+  "city": "salem",
+  "name_en": "Yercaud Hill Station",
+  "name_ta": "ஏற்காடு மலைவாசஸ்தலம்",
+  "category": "hill-heritage",
+  "coordinates": {
+    "lat": 11.7753,
+    "lng": 78.2093
+  },
+  "visit_duration_minutes": 240,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Nestled in the Servarayan (Shevaroys) range of the Eastern Ghats near Salem at an altitude of 1,515 metres (4,969 ft), Yercaud is a tranquil hill station noted for its lake and coffee groves.",
+  "history_ta": "சேலத்திற்கு அருகில் கிழக்குத் தொடர்ச்சி மலையின் சேர்வராயன் மலைத்தொடரில் 1,515 மீட்டர் உயரத்தில் அமைந்துள்ள ஏற்காடு, ஏரி மற்றும் காபித் தோட்டங்களுக்காகப் புகழ்பெற்ற மலைவாசஸ்தலமாகும்.",
+  "source": "https://salem.nic.in/tourist-place/images-of-yercaudlake/",
+  "best_time": "Full-day hill trip or overnight stay.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier on summer weekends."
+  },
+  "verify_notes": "Confirm boating and viewpoint timings locally.",
+  "official_url": "https://salem.nic.in/tourist-place/images-of-yercaudlake/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

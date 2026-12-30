@@ -12,7 +12,20 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
-## All-38-District Expansion — Wave 1 (Local — Awaiting Approval)
+## All-38-District Expansion — Wave 2 (Local — Awaiting Approval)
+- **Status:** Complete locally and verified (`validate:places`, `test:planner`, `check`, `build` with `PUBLIC_SITE_URL`, `verify:qr`). **Not committed, pushed, or deployed.**
+- **Total after Wave 2:** **111 verified official stops across 14 districts** (`82` with verified official coordinates; `29` with `coordinates: null`).
+- **New Wave 2 districts (50 stops total, all HTTP 200 `.nic.in` sources, `checked_date: 2026-12-30`):**
+  - **`nilgiris` (13 stops across 2 pages, 13 coords → Planner Eligible!):** `tribal-museum`, `mudumalai-tiger-reserve`, `sims-park-coonoor`, `pykara-ooty`, `avalanche-ooty`, `glenmorgan-ooty`, `lambs-rock-coonoor`, `dolphins-nose-coonoor`, `raj-bhavan-ooty`, `doddabetta-ooty`, `ooty-lake`, `rose-garden-ooty`, `botanical-garden-ooty`.
+  - **`coimbatore` (11 stops across 2 pages, 11 coords → Planner Eligible!):** `nilgiri-biosphere-nature-park`, `maruthamalai-murugan-temple`, `bethesda-prayer-centre`, `geedee-car-museum`, `kavi-aruvi-monkey-falls`, `semmozhi-poonga`, `tamil-nadu-police-museum`, `baralikadu-eco-tourism`, `valparai-hill-station`, `aliyar-dam`, `kovai-kutralam`.
+  - **`dindigul` (4 stops, 3 coords → Planner Eligible!):** `soundararaja-perumal-temple-thadikombu`, `palani-murugan-temple`, `kodaikanal` (verified coords); `sirumalai` (`null`).
+  - **`theni` (11 stops across 2 pages, 1 coord → Stop Guides):** `kumbakarai-falls` (`10.18, 77.5306` verified from official DMS text `10°10′48″N 77°31′50″E`); other 10 stops `null`.
+  - **`salem` (5 stops, 2 coords → Stop Guides):** `yercaud`, `mettur-dam` (verified coords); `muttal-lake-anaivari-falls`, `sangagiri-fort` (`null`); `kurumbapatti-zoo` (`null` — official NIC page map link points far south at `10.6614, 77.8692`, flagged in `verify_notes`).
+  - **`namakkal` (6 stops, 6 coords → Planner Eligible!):** `namagiri-amman-temple`, `namakkal-anjaneyar-temple`, `arthanareeswarar-temple-tiruchengode`, `kolli-hills`, `jedarpalayam-dam`, `namakkal-fort`.
+- **Itinerary Planner Eligible (≥ 3 verified coords — 9 districts):** `madurai` (15), `nilgiris` (13), `thanjavur` (15), `coimbatore` (11), `kanniyakumari` (6), `namakkal` (6), `ramanathapuram` (6), `chennai` (3), `dindigul` (3).
+- **Verification:** `validate:places` passed (38 districts, 111 places, 82 with verified coords); `test:planner` passed; `astro check` 0 errors / 0 warnings; `pnpm build` built **280 pages** in 3.22s; `verify:qr` passed (14 district sheets, 111 embedded stop SVGs, 111 single-stop cards).
+
+## All-38-District Expansion — Wave 1 (Committed `f84c8ea`)
 - **Status:** Complete locally and verified (`validate:places`, `test:planner`, `check`, `build` with `PUBLIC_SITE_URL`, `verify:qr`). **Not committed, pushed, or deployed.**
 - **Total after Wave 1:** **61 verified official stops across 8 districts** (`46` with verified official coordinates; `15` with `coordinates: null`).
 - **New Wave 1 districts (31 stops total, all HTTP 200 `.nic.in` sources, `checked_date: 2026-12-30`):**

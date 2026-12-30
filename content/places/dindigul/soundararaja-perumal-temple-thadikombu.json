@@ -1,0 +1,29 @@
+{
+  "slug": "soundararaja-perumal-temple-thadikombu",
+  "city": "dindigul",
+  "name_en": "Soundararaja Perumal Temple, Thadikombu",
+  "name_ta": "தாடிக்கொம்பு சௌந்தரராஜப் பெருமாள் கோயில்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 10.407293,
+    "lng": 77.9075525
+  },
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A celebrated Vaishnava heritage temple at Thadikombu near Dindigul, listed among the district’s principal pilgrimage and architectural landmarks.",
+  "history_ta": "திண்டுக்கல்லுக்கு அருகில் தாடிக்கொம்பில் அமைந்துள்ள சௌந்தரராஜப் பெருமாள் கோயில், மாவட்டத்தின் புகழ்பெற்ற வைணவத் திருத்தலம் மற்றும் கட்டிடக்கலைச் சின்னமாகும்.",
+  "source": "https://dindigul.nic.in/tourist-place/soundararaja-perumal-temple-thadikombu/",
+  "best_time": "Morning before midday break or evening after 4:30 PM.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier on Saturdays and festivals."
+  },
+  "verify_notes": "Opening hours and special darshan fees — verify locally.",
+  "official_url": "https://dindigul.nic.in/tourist-place/soundararaja-perumal-temple-thadikombu/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

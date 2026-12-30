@@ -1,0 +1,29 @@
+{
+  "slug": "kolli-hills",
+  "city": "namakkal",
+  "name_en": "Kolli Hills (Kollimalai)",
+  "name_ta": "கொல்லிமலை",
+  "category": "hill-heritage",
+  "coordinates": {
+    "lat": 11.32691,
+    "lng": 78.33433
+  },
+  "visit_duration_minutes": 240,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Rising to about 1,200 metres in the Eastern Ghats 45 km from Namakkal town, Kolli Hills (Kollimalai) is famous for abundant medicinal herbs, forested slopes, and cool hill air.",
+  "history_ta": "நாமக்கல்லிலிருந்து 45 கி.மீ. தொலைவில் கிழக்குத் தொடர்ச்சி மலையில் சுமார் 1,200 மீட்டர் உயரத்தில் அமைந்துள்ள கொல்லிமலை, மருத்துவ மூலிகைகளும் அடர்ந்த வனங்களும் நிறைந்த புகழ்பெற்ற மலைப்பகுதியாகும்.",
+  "source": "https://namakkal.nic.in/tourist-place/kolli-hills/",
+  "best_time": "Full-day hill excursion; allow extra time for hairpin bends.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular weekend road trip."
+  },
+  "verify_notes": "Confirm Arapaleeswarar/Agaya Gangai timings and entry fees locally.",
+  "official_url": "https://namakkal.nic.in/tourist-place/kolli-hills/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

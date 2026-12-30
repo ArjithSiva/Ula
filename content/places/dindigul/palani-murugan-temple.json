@@ -1,0 +1,29 @@
+{
+  "slug": "palani-murugan-temple",
+  "city": "dindigul",
+  "name_en": "Arulmigu Dhandayuthapani Swamy Temple, Palani",
+  "name_ta": "பழனி தண்டாயுதபாணி சுவாமி கோயில்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 10.4388251,
+    "lng": 77.5180265
+  },
+  "visit_duration_minutes": 150,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "One of the revered Six Abodes (Arupadaiveedu) of Lord Murugan, perched atop the Palani hill in Dindigul district and attracting millions of pilgrims year-round.",
+  "history_ta": "முருகப்பெருமானின் அறுபடை வீடுகளில் ஒன்றான பழனி தண்டாயுதபாணி சுவாமி கோயில், திண்டுக்கல் மாவட்டத்தில் மலைமீது அமைந்துள்ள மிக முக்கியப் புனிதத் தலமாகும்.",
+  "source": "https://dindigul.nic.in/tourist-place/arulmigu-dhandayuthapani-swamy-temple-palani/",
+  "best_time": "Early morning for smoother hill queue and darshan.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Heavy crowds on weekends, Thai Poosam, and Panguni Uthiram."
+  },
+  "verify_notes": "Winch/rope-car timings, darshan hours, and ticket fees — verify locally.",
+  "official_url": "https://dindigul.nic.in/tourist-place/arulmigu-dhandayuthapani-swamy-temple-palani/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

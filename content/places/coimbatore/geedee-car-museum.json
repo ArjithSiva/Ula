@@ -1,0 +1,29 @@
+{
+  "slug": "geedee-car-museum",
+  "city": "coimbatore",
+  "name_en": "Geedee Car Museum",
+  "name_ta": "ஜிடி கார் அருங்காட்சியகம்",
+  "category": "museum",
+  "coordinates": {
+    "lat": 11.006668,
+    "lng": 76.978023
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Described by the official district portal as South India’s dedicated classic car museum, showcasing over 100 vintage and technologically significant automobiles from founder G. D. Naidu’s collection.",
+  "history_ta": "கோயம்புத்தூரில் அமைந்துள்ள ஜிடி கார் அருங்காட்சியகம், ஜி.டி. நாயுடுவின் சேகரிப்பில் இருந்து 100-க்கும் மேற்பட்ட பழமையான மற்றும் தொழில்நுட்பச் சிறப்புமிக்க வாகனங்களைக் காட்சிப்படுத்தும் தென்னிந்தியாவின் தனித்துவ அருங்காட்சியகமாகும்.",
+  "source": "https://coimbatore.nic.in/tourist-place/geedee-car-museum/",
+  "best_time": "Midday indoor visit.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular with families on weekends."
+  },
+  "verify_notes": "Opening hours, weekly holiday, and ticket fee — verify locally.",
+  "official_url": "https://coimbatore.nic.in/tourist-place/geedee-car-museum/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

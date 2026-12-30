@@ -1,0 +1,29 @@
+{
+  "slug": "tamil-nadu-police-museum",
+  "city": "coimbatore",
+  "name_en": "Tamil Nadu Police Museum",
+  "name_ta": "தமிழ்நாடு காவல் துறை அருங்காட்சியகம்",
+  "category": "museum",
+  "coordinates": {
+    "lat": 10.9968984,
+    "lng": 76.9683111
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Official heritage museum in Coimbatore chronicling the history and evolution of the Tamil Nadu Police force.",
+  "history_ta": "கோயம்புத்தூரில் அமைந்துள்ள தமிழ்நாடு காவல் துறை அருங்காட்சியகம், மாநிலக் காவல் துறையின் வரலாறு மற்றும் வளர்ச்சியை ஆவணப்படுத்துகிறது.",
+  "source": "https://coimbatore.nic.in/tourist-place/police-museum/",
+  "best_time": "Midday indoor visit.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Calm educational heritage site."
+  },
+  "verify_notes": "Opening hours, weekly closing day, and entry fee — verify locally.",
+  "official_url": "https://coimbatore.nic.in/tourist-place/police-museum/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "jedarpalayam-dam",
+  "city": "namakkal",
+  "name_en": "Jedarpalayam Dam",
+  "name_ta": "ஜேடர்பாளையம் அணை",
+  "category": "park",
+  "coordinates": {
+    "lat": 11.15939,
+    "lng": 77.881699
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Situated in Kabilarmalai Panchayat Union about 36 km from Namakkal across the River Kaveri, Jedarpalayam Dam is a popular riverside picnic destination.",
+  "history_ta": "நாமக்கல்லிலிருந்து சுமார் 36 கி.மீ. தொலைவில் கபிலர்மலை ஒன்றியத்தில் காவிரி ஆற்றின் குறுக்கே அமைந்துள்ள ஜேடர்பாளையம் அணை, வார இறுதி மற்றும் திருவிழாக் காலங்களில் சுற்றுலாப் பயணிகள் கூடும் இடமாகும்.",
+  "source": "https://namakkal.nic.in/tourist-place/jedarpalayam-dam/",
+  "best_time": "Late afternoon for cooler riverside breeze.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier on weekends and festivals."
+  },
+  "verify_notes": "Park timings and safety guidelines — verify locally.",
+  "official_url": "https://namakkal.nic.in/tourist-place/jedarpalayam-dam/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

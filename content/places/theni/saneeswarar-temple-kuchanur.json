@@ -1,0 +1,26 @@
+{
+  "slug": "saneeswarar-temple-kuchanur",
+  "city": "theni",
+  "name_en": "Kuchanur Saneeswarar Temple",
+  "name_ta": "குச்சனூர் சனீஸ்வரர் கோயில்",
+  "category": "temple",
+  "coordinates": null,
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located at Kuchanur in Theni district, this temple is revered for its swayambhu (self-manifested) form of Lord Saneeswarar.",
+  "history_ta": "தேனி மாவட்டம் குச்சனூரில் அமைந்துள்ள இக்கோயில், சுயம்பு வடிவில் அருள்பாலிக்கும் சனீஸ்வர பகவானுக்காகப் புகழ்பெற்றதாகும்.",
+  "source": "https://theni.nic.in/tourist-place/sannesswarer/",
+  "best_time": "Morning or evening.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier on Saturdays and Aadi festival."
+  },
+  "verify_notes": "Map coordinates, opening hours, and fees — verify locally.",
+  "official_url": "https://theni.nic.in/tourist-place/sannesswarer/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

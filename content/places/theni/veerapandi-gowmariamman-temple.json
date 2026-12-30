@@ -1,0 +1,26 @@
+{
+  "slug": "veerapandi-gowmariamman-temple",
+  "city": "theni",
+  "name_en": "Veerapandi Gowmariamman Temple",
+  "name_ta": "வீரபாண்டி கௌமாரியம்மன் கோயில்",
+  "category": "temple",
+  "coordinates": null,
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A prominent religious landmark in Theni district dedicated to Goddess Gowmariamman, attracting large crowds especially during its annual Chithirai festival.",
+  "history_ta": "தேனி மாவட்டத்தில் அமைந்துள்ள வீரபாண்டி கௌமாரியம்மன் கோயில், குறிப்பாகச் சித்திரைத் திருவிழாவின்போது பெருமளவிலான பக்தர்களை ஈர்க்கும் முக்கியத் திருத்தலமாகும்.",
+  "source": "https://theni.nic.in/tourist-place/veerapandi/",
+  "best_time": "Morning or evening darshan.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Very busy during the annual festival."
+  },
+  "verify_notes": "Map coordinates, opening hours, and fees — verify locally.",
+  "official_url": "https://theni.nic.in/tourist-place/veerapandi/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

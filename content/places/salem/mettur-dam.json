@@ -1,0 +1,29 @@
+{
+  "slug": "mettur-dam",
+  "city": "salem",
+  "name_en": "Mettur Dam (Stanley Reservoir)",
+  "name_ta": "மேட்டூர் அணை",
+  "category": "park",
+  "coordinates": {
+    "lat": 11.8038,
+    "lng": 77.8074
+  },
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Constructed across the River Kaveri at Mettur in Salem district between 1925 and 1934 to the design of Colonel W. M. Ellis at a cost of Rs. 4.5 crore, Mettur Dam was among the largest dams in the world when completed.",
+  "history_ta": "காவிரி ஆற்றின் குறுக்கே சேலம் மாவட்டம் மேட்டூரில் 1925 இல் தொடங்கி 1934 இல் கர்னல் W. M. எல்லீஸ் வடிவமைப்பின்படி ரூ. 4.5 கோடி மதிப்பீட்டில் கட்டிமுடிக்கப்பட்ட மேட்டூர் அணை, கட்டப்பட்ட காலத்தில் உலகின் மிகப் பெரிய அணைகளில் ஒன்றாகத் திகழ்ந்தது.",
+  "source": "https://salem.nic.in/tourist-place/mettur-dam/",
+  "best_time": "Late afternoon for cooler breeze along the park.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier when reservoir surplus water is released."
+  },
+  "verify_notes": "Park timings and entry fee — verify locally.",
+  "official_url": "https://salem.nic.in/tourist-place/mettur-dam/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

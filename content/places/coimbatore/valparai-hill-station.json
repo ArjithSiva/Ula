@@ -1,0 +1,29 @@
+{
+  "slug": "valparai-hill-station",
+  "city": "coimbatore",
+  "name_en": "Valparai Hill Station",
+  "name_ta": "வால்பாறை மலைவாசஸ்தலம்",
+  "category": "hill-heritage",
+  "coordinates": {
+    "lat": 10.3235908,
+    "lng": 76.951003
+  },
+  "visit_duration_minutes": 240,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A scenic hill station in the Anamalai range of Coimbatore district, renowned for tea plantations, misty valleys, and Western Ghats biodiversity.",
+  "history_ta": "கோயம்புத்தூர் மாவட்டத்தின் ஆனைமலைத் தொடரில் அமைந்துள்ள வால்பாறை, தேயிலைத் தோட்டங்கள், மூடுபனிப் பள்ளத்தாக்குகள் மற்றும் மேற்குத் தொடர்ச்சி மலைப் பல்லுயிர்ப் பெருக்கத்திற்குப் பெயர் பெற்ற மலைவாசஸ்தலமாகும்.",
+  "source": "https://coimbatore.nic.in/tourist-place/valparai-hill-station/",
+  "best_time": "Plan as a full-day hill excursion or overnight stay.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Quieter than Ooty; busier on long weekends."
+  },
+  "verify_notes": "Check ghat-road driving rules and forest e-pass requirements locally.",
+  "official_url": "https://coimbatore.nic.in/tourist-place/valparai-hill-station/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "botanical-garden-ooty",
+  "city": "nilgiris",
+  "name_en": "Government Botanical Garden, Ooty",
+  "name_ta": "அரசு தாவரவியல் பூங்கா, உதகமண்டலம்",
+  "category": "park",
+  "coordinates": {
+    "lat": 11.4188751,
+    "lng": 76.7113878
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Laid out in 1897 by the Marquis of Tweeddale across 55 acres in Ooty, the Government Botanical Garden features terraced lawns and rare tree species including cork tree, paper bark, and monkey puzzle trees.",
+  "history_ta": "1897 ஆம் ஆண்டு 55 ஏக்கர் பரப்பளவில் அமைக்கப்பட்ட உதகமண்டலம் அரசு தாவரவியல் பூங்கா, பசுமைப் புல்வெளிகள் மற்றும் அரிய வகை மரங்களுடன் நீலகிரியின் மிக முக்கியப் பூங்காவாக விளங்குகிறது.",
+  "source": "https://nilgiris.nic.in/tourist-place/botanical-garden/",
+  "best_time": "Morning walk before midday crowds.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Heavy footfall during May Flower Show and weekends."
+  },
+  "verify_notes": "Opening hours and entry/camera fee — verify locally.",
+  "official_url": "https://nilgiris.nic.in/tourist-place/botanical-garden/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

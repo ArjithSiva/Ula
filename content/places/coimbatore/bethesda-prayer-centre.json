@@ -1,0 +1,29 @@
+{
+  "slug": "bethesda-prayer-centre",
+  "city": "coimbatore",
+  "name_en": "Bethesda Prayer Centre",
+  "name_ta": "பெதஸ்தா ஜெப மையம்",
+  "category": "church",
+  "coordinates": {
+    "lat": 10.9371361,
+    "lng": 76.744949
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Set about 25 km from Coimbatore on Siruvani Dam Road at the foothills of the Western Ghats, this peaceful 10.5-acre spiritual campus is listed among the district’s religious landmarks.",
+  "history_ta": "கோயம்புத்தூரிலிருந்து சுமார் 25 கி.மீ. தொலைவில் சிறுவாணி அணை சாலையில் மேற்குத் தொடர்ச்சி மலை அடிவாரத்தில் சுமார் 10.5 ஏக்கரில் அமைந்துள்ள அமைதியான ஆன்மீக மையமாகும்.",
+  "source": "https://coimbatore.nic.in/tourist-place/bethesda-prayer-centre/",
+  "best_time": "Morning or late afternoon.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Quiet outside scheduled prayer gatherings."
+  },
+  "verify_notes": "Visiting hours and guidelines — verify locally.",
+  "official_url": "https://coimbatore.nic.in/tourist-place/bethesda-prayer-centre/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

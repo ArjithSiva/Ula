@@ -1,0 +1,29 @@
+{
+  "slug": "kumbakarai-falls",
+  "city": "theni",
+  "name_en": "Kumbakkarai Falls",
+  "name_ta": "கும்பக்கரை அருவி",
+  "category": "park",
+  "coordinates": {
+    "lat": 10.18,
+    "lng": 77.5306
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located 9 km from Periyakulam in the foothills of the Kodaikanal Hills, Kumbakkarai Falls cascades along natural rock pools. The official Theni district page explicitly lists its coordinates as 10°10′48″N 77°31′50″E.",
+  "history_ta": "பெரியகுளத்திலிருந்து 9 கி.மீ. தொலைவில் கொடைக்கானல் மலை அடிவாரத்தில் அமைந்துள்ள கும்பக்கரை அருவி, இயற்கைப் பாறைக் குளங்களுடன் கூடிய அழகிய நீர்வீழ்ச்சியாகும்.",
+  "source": "https://theni.nic.in/tourist-place/kumbakaraifalls/",
+  "best_time": "Morning; check seasonal water level.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular local picnic waterfall."
+  },
+  "verify_notes": "Coordinates verified from official DMS text (10°10′48″N 77°31′50″E). Hours & entry fee — verify locally.",
+  "official_url": "https://theni.nic.in/tourist-place/kumbakaraifalls/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}
