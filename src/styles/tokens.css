@@ -1,37 +1,58 @@
 /* ==========================================================================
-   Ula — "Festival car" Design Tokens & Base Styles
-   Vermilion #B8321F · Turmeric #F4B400 · Purple #4E1F5C · White #FFFFFF
+   Ula — "Festival car · Crisp Violet & Heritage Segments" Design Tokens
+   Temple Violet #4E1F5C · Turmeric #F4B400 · Vermilion #B8321F · Peacock Teal #0F6B6E
    All text/background pairings verified for WCAG AA (≥ 4.5:1) contrast.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Core palette (Light Mode) */
+  /* Core palette (Light Mode — Crisp Porcelain & Violet Heritage) */
   --bg: #ffffff;
-  --surface: #fff9f2;
-  --surface-elevated: #fff2e2;
-  --ink: #1f1024;
-  --ink-muted: #55405c;
-  --border: #e4d6e8;
-  --border-strong: #c8b2cf;
+  --surface: #faf7fc;
+  --surface-elevated: #f2eaf6;
+  --ink: #1a0e20;
+  --ink-muted: #523f5c;
+  --border: #e0d3e8;
+  --border-strong: #c2afce;
 
-  /* Festival car accents */
+  /* Festival car primary accents */
   --vermilion: #b8321f;
   --vermilion-hover: #962717;
   --on-vermilion: #ffffff;
 
   --turmeric: #f4b400;
-  --turmeric-soft: #fff1bf;
-  --on-turmeric: #1f1024;
+  --turmeric-soft: #fff2c2;
+  --on-turmeric: #1a0e20;
 
   --purple: #4e1f5c;
-  --purple-soft: #f2e8f5;
+  --purple-soft: #efe5f5;
   --on-purple: #ffffff;
+
+  --hero-accent: #b8321f;
+
+  /* Distinct Festival Car segment hues (Light) */
+  --seg-north-bg: #eef7f7;
+  --seg-north-border: #b8dcdd;
+  --seg-north-ink: #0f6b6e;
+
+  --seg-central-bg: #fff9e6;
+  --seg-central-border: #eed48a;
+  --seg-central-ink: #8a5e00;
+
+  --seg-west-bg: #eff2fa;
+  --seg-west-border: #c2cee8;
+  --seg-west-ink: #2a4485;
+
+  --seg-south-bg: #fdf1ef;
+  --seg-south-border: #ebc5be;
+  --seg-south-ink: #9e2a1a;
+
+  --seg-portals-bg: #f1f7f7;
 
   /* Semantic */
   --focus-ring: #b8321f;
-  --badge-verify-bg: #fff1bf;
+  --badge-verify-bg: #fff2c2;
   --badge-verify-ink: #3d2c00;
   --badge-ok-bg: #e7f4ec;
   --badge-ok-ink: #144d2b;
@@ -53,8 +74,8 @@
   --radius-pill: 999px;
 
   /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(31, 16, 36, 0.06);
-  --shadow-md: 0 8px 24px rgba(78, 31, 92, 0.1);
+  --shadow-sm: 0 1px 2px rgba(26, 14, 32, 0.06);
+  --shadow-md: 0 10px 26px rgba(78, 31, 92, 0.12);
 
   /* Motion */
   --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
@@ -65,73 +86,115 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #17091c;
-    --surface: #24102b;
-    --surface-elevated: #31173a;
-    --ink: #fbf5ee;
-    --ink-muted: #d3c4da;
-    --border: #43244e;
-    --border-strong: #613970;
+    --bg: #130a1a;
+    --surface: #1d1127;
+    --surface-elevated: #281736;
+    --ink: #ffffff;
+    --ink-muted: #d9cbe3;
+    --border: #3e2850;
+    --border-strong: #5e3f78;
 
-    --vermilion: #e05642;
-    --vermilion-hover: #eb6e5b;
-    --on-vermilion: #17091c;
+    --vermilion: #e84c35;
+    --vermilion-hover: #f3624c;
+    --on-vermilion: #130a1a;
 
     --turmeric: #f4b400;
-    --turmeric-soft: #3a2a05;
-    --on-turmeric: #17091c;
+    --turmeric-soft: #3a2b04;
+    --on-turmeric: #130a1a;
 
-    --purple: #c597d4;
-    --purple-soft: #2e1538;
-    --on-purple: #17091c;
+    --purple: #cfa4e6;
+    --purple-soft: #2c183c;
+    --on-purple: #130a1a;
+
+    --hero-accent: #ffd24d;
+
+    /* Distinct Festival Car segment hues (Dark — crisp jewel tints) */
+    --seg-north-bg: #0f2426;
+    --seg-north-border: #20565a;
+    --seg-north-ink: #5ad3d6;
+
+    --seg-central-bg: #261e08;
+    --seg-central-border: #634d12;
+    --seg-central-ink: #ffd24d;
+
+    --seg-west-bg: #131b30;
+    --seg-west-border: #2f4573;
+    --seg-west-ink: #92b4ff;
+
+    --seg-south-bg: #2b1318;
+    --seg-south-border: #692931;
+    --seg-south-ink: #ff8e7e;
+
+    --seg-portals-bg: #0f1f24;
 
     --focus-ring: #f4b400;
-    --badge-verify-bg: #3f2f04;
+    --badge-verify-bg: #3d2d04;
     --badge-verify-ink: #ffe082;
-    --badge-ok-bg: #123320;
-    --badge-ok-ink: #9ae2b6;
-    --badge-warn-bg: #461914;
-    --badge-warn-ink: #ffb3a8;
+    --badge-ok-bg: #103322;
+    --badge-ok-ink: #8ce5b4;
+    --badge-warn-bg: #451817;
+    --badge-warn-ink: #ffada4;
     --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F4B400' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #17091c;
-  --surface: #24102b;
-  --surface-elevated: #31173a;
-  --ink: #fbf5ee;
-  --ink-muted: #d3c4da;
-  --border: #43244e;
-  --border-strong: #613970;
+  --bg: #130a1a;
+  --surface: #1d1127;
+  --surface-elevated: #281736;
+  --ink: #ffffff;
+  --ink-muted: #d9cbe3;
+  --border: #3e2850;
+  --border-strong: #5e3f78;
 
-  --vermilion: #e05642;
-  --vermilion-hover: #eb6e5b;
-  --on-vermilion: #17091c;
+  --vermilion: #e84c35;
+  --vermilion-hover: #f3624c;
+  --on-vermilion: #130a1a;
 
   --turmeric: #f4b400;
-  --turmeric-soft: #3a2a05;
-  --on-turmeric: #17091c;
+  --turmeric-soft: #3a2b04;
+  --on-turmeric: #130a1a;
 
-  --purple: #c597d4;
-  --purple-soft: #2e1538;
-  --on-purple: #17091c;
+  --purple: #cfa4e6;
+  --purple-soft: #2c183c;
+  --on-purple: #130a1a;
+
+  --hero-accent: #ffd24d;
+
+  /* Distinct Festival Car segment hues (Dark — crisp jewel tints) */
+  --seg-north-bg: #0f2426;
+  --seg-north-border: #20565a;
+  --seg-north-ink: #5ad3d6;
+
+  --seg-central-bg: #261e08;
+  --seg-central-border: #634d12;
+  --seg-central-ink: #ffd24d;
+
+  --seg-west-bg: #131b30;
+  --seg-west-border: #2f4573;
+  --seg-west-ink: #92b4ff;
+
+  --seg-south-bg: #2b1318;
+  --seg-south-border: #692931;
+  --seg-south-ink: #ff8e7e;
+
+  --seg-portals-bg: #0f1f24;
 
   --focus-ring: #f4b400;
-  --badge-verify-bg: #3f2f04;
+  --badge-verify-bg: #3d2d04;
   --badge-verify-ink: #ffe082;
-  --badge-ok-bg: #123320;
-  --badge-ok-ink: #9ae2b6;
-  --badge-warn-bg: #461914;
-  --badge-warn-ink: #ffb3a8;
+  --badge-ok-bg: #103322;
+  --badge-ok-ink: #8ce5b4;
+  --badge-warn-bg: #451817;
+  --badge-warn-ink: #ffada4;
   --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F4B400' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 
 /* Reset */
@@ -416,10 +479,11 @@ a:hover {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  padding: 0.16rem 0.45rem;
+  padding: 0.24rem 0.5rem 0.2rem;
+  line-height: 1;
   border-radius: var(--radius-pill);
   background: var(--turmeric-soft);
-  color: var(--on-turmeric);
+  color: var(--badge-verify-ink);
 }
 
 .sselect-empty {
@@ -432,6 +496,20 @@ a:hover {
 .tamil {
   font-family: var(--font-tamil);
   font-weight: 500;
+}
+
+/* Comfortable Tamil UI typography when Tamil mode is active */
+html[data-lang='ta'] body {
+  font-family: var(--font-tamil);
+  line-height: 1.66;
+}
+
+html[data-lang='ta'] h1,
+html[data-lang='ta'] h2,
+html[data-lang='ta'] h3 {
+  font-family: var(--font-tamil);
+  letter-spacing: 0;
+  line-height: 1.28;
 }
 
 .container {
@@ -485,6 +563,54 @@ a:hover {
   );
 }
 
+/* ==========================================================================
+   Route View Transitions (<ClientRouter />) & Staggered Section Reveals
+   GPU-only (opacity + transform). Strictly respects prefers-reduced-motion.
+   ========================================================================== */
+@keyframes ula-page-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ula-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(page-content) {
+  animation: ula-page-out 160ms var(--ease-snappy) both;
+}
+
+::view-transition-new(page-content) {
+  animation: ula-page-in 240ms var(--ease-snappy) both;
+}
+
+html.ula-anim-ready .ula-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 280ms var(--ease-snappy) var(--reveal-delay, 0ms),
+    transform 280ms var(--ease-snappy) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.ula-anim-ready .ula-reveal.ula-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
 /* Subtle CSS reveal animation (respects reduced motion) */
 @keyframes tier-rise {
   from {
@@ -504,6 +630,15 @@ a:hover {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  html.ula-anim-ready .ula-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  ::view-transition-old(page-content),
+  ::view-transition-new(page-content) {
+    animation: none !important;
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -551,7 +686,9 @@ a:hover {
     padding: 0;
   }
 
-  article, section, .tier-card {
+  article, section, .tier-card, .ula-reveal {
+    opacity: 1 !important;
+    transform: none !important;
     break-inside: avoid;
     page-break-inside: avoid;
     box-shadow: none !important;

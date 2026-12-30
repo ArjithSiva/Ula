@@ -265,6 +265,41 @@ if (existsSync(arrivalDir)) {
   }
 }
 
+const heroSlidesPath = join(process.cwd(), 'content', 'hero-slides.json');
+if (existsSync(heroSlidesPath)) {
+  const HeroSlideSchema = z.object({
+    district: z.string().regex(/^[a-z0-9-]+$/),
+    district_label: z.string().min(2),
+    region: z.enum(['North', 'Central', 'West', 'South']),
+    place_en: z.string().min(2),
+    place_ta: z.string().min(1),
+    caption: z.string().min(8),
+    src: z.string().regex(/^\/images\/hero\/[a-z0-9-]+\.webp$/),
+    alt: z.string().min(10),
+    credit: z.string().min(2),
+    license: z.string().min(2),
+    source_url: z.string().url(),
+    planner_ready: z.boolean().default(false),
+  });
+  try {
+    const rawSlides = JSON.parse(readFileSync(heroSlidesPath, 'utf-8'));
+    const slides = z.array(HeroSlideSchema).min(1).parse(rawSlides);
+    for (const slide of slides) {
+      const assetPath = join(process.cwd(), 'public', slide.src.replace(/^\//, ''));
+      if (!existsSync(assetPath)) {
+        throw new Error(`Missing hero image asset: ${slide.src}`);
+      }
+      if (validDistrictSlugs.size > 0 && !validDistrictSlugs.has(slide.district)) {
+        throw new Error(`Unknown district in hero-slides.json: ${slide.district}`);
+      }
+    }
+    console.log(`Hero slides: ${slides.length} verified entries and local WebP assets valid.`);
+  } catch (err) {
+    errors++;
+    console.error(`INVALID: content/hero-slides.json: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
 if (errors > 0) {
   console.error(`\nValidation FAILED with ${errors} error(s).`);
   process.exit(1);

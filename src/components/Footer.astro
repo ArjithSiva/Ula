@@ -5,14 +5,18 @@ import InstallAppButton from '@/components/InstallAppButton';
 <footer class="site-footer no-print">
   <div class="container footer-inner">
     <div class="footer-top">
-      <p class="footer-lead">
+      <p class="footer-lead" data-i18n="footer.lead">
         <strong>Ula</strong> · Short Tamil Nadu heritage guide. No accounts, no database, no tracking.
       </p>
       <InstallAppButton client:load compact />
     </div>
     <p class="footer-note">
-      Hours and fees can change for temple festivals or maintenance—fields marked
-      <span class="verify-inline">verify locally</span> should be confirmed on-site before visiting.
+      <span data-i18n="footer.note_prefix">Hours and fees can change for temple festivals or maintenance—fields marked</span>
+      <span class="verify-inline">verify locally</span>
+      <span data-i18n="footer.note_suffix">should be confirmed on-site before visiting.</span>
+    </p>
+    <p class="footer-translate-hint" data-i18n="footer.translate_hint">
+      For other languages, use your browser's built-in Translate.
     </p>
   </div>
 </footer>
@@ -75,5 +79,11 @@ import InstallAppButton from '@/components/InstallAppButton';
     color: var(--badge-verify-ink);
     font-weight: 600;
     font-size: 0.8rem;
+  }
+
+  .footer-translate-hint {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    opacity: 0.9;
   }
 </style>

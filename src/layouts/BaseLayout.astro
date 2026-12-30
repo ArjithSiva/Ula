@@ -41,6 +41,9 @@ const {
           if (saved === 'light' || saved === 'dark') {
             document.documentElement.setAttribute('data-theme', saved);
           }
+          const savedLang = localStorage.getItem('ula-lang') === 'ta' ? 'ta' : 'en';
+          document.documentElement.setAttribute('data-lang', savedLang);
+          document.documentElement.lang = savedLang;
         } catch {
           // Ignore storage access errors
         }
@@ -53,6 +56,9 @@ const {
           } else {
             document.documentElement.removeAttribute('data-theme');
           }
+          const savedLang = localStorage.getItem('ula-lang') === 'ta' ? 'ta' : 'en';
+          document.documentElement.setAttribute('data-lang', savedLang);
+          document.documentElement.lang = savedLang;
         } catch {
           // Ignore
         }
@@ -67,11 +73,103 @@ const {
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="chariot-band no-print" aria-hidden="true"></div>
-    <Header />
-    <main id="main-content">
+    <div class="chariot-band no-print" aria-hidden="true" transition:name="chariot-band"></div>
+    <div transition:name="site-header" style="position: sticky; top: 0; z-index: 120;">
+      <Header />
+    </div>
+    <main id="main-content" transition:name="page-content">
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      (() => {
+        let revealObserver = null;
+        const reduced = () =>
+          typeof window !== 'undefined' &&
+          window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function setupReveals() {
+          if (revealObserver) {
+            revealObserver.disconnect();
+            revealObserver = null;
+          }
+          const main = document.getElementById('main-content');
+          if (!main) return;
+
+          const targets = main.querySelectorAll(
+            '.regions-section, .portals-strip, .region-box, .booking-card, .helpline-card, .district-card, .place-card, .tier-card, .saved-card, .story-card, .info-grid, .food-grid, .district-grid'
+          );
+
+          if (reduced() || !('IntersectionObserver' in window)) {
+            targets.forEach((el) => el.classList.add('ula-revealed'));
+            return;
+          }
+
+          document.documentElement.classList.add('ula-anim-ready');
+          const revealBatch = new Map();
+
+          revealObserver = new IntersectionObserver(
+            (entries, obs) => {
+              let batchIdx = 0;
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const delay = Math.min(batchIdx * 40, 200);
+                batchIdx++;
+                el.style.setProperty('--reveal-delay', `${delay}ms`);
+                el.classList.add('ula-revealed');
+                obs.unobserve(el);
+              });
+            },
+            { threshold: 0.06, rootMargin: '0px 0px -16px 0px' }
+          );
+
+          targets.forEach((el) => {
+            if (el.closest('.hero')) return;
+            el.classList.add('ula-reveal');
+            el.classList.remove('ula-revealed');
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.96) {
+              const parent = el.parentElement;
+              const idx = (revealBatch.get(parent) || 0);
+              revealBatch.set(parent, idx + 1);
+              el.style.setProperty('--reveal-delay', `${Math.min(idx * 40, 200)}ms`);
+              requestAnimationFrame(() => el.classList.add('ula-revealed'));
+            } else {
+              revealObserver.observe(el);
+            }
+          });
+        }
+
+        document.addEventListener('astro:before-swap', () => {
+          if (revealObserver) {
+            revealObserver.disconnect();
+            revealObserver = null;
+          }
+        });
+        document.addEventListener('astro:page-load', setupReveals);
+      })();
+    </script>
+    <script>
+      import { I18N, LANG_CHANGE_EVENT, getUiLang, type I18nKey, type UiLang } from '@/lib/i18n';
+
+      function applyI18n(lang: UiLang = getUiLang()) {
+        const dict = I18N[lang];
+        document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n as I18nKey | undefined;
+          if (!key || !(key in dict)) return;
+          el.textContent = dict[key];
+        });
+      }
+
+      document.addEventListener('astro:after-swap', () => applyI18n(getUiLang()));
+      document.addEventListener('astro:page-load', () => applyI18n(getUiLang()));
+      window.addEventListener(LANG_CHANGE_EVENT, (ev) => {
+        const next = (ev as CustomEvent<UiLang>).detail;
+        applyI18n(next === 'ta' ? 'ta' : 'en');
+      });
+      applyI18n(getUiLang());
+    </script>
   </body>
 </html>

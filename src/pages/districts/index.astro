@@ -21,7 +21,7 @@ const districtOptions = allDistricts.map((d) => ({
 >
   <section class="container districts-page">
     <header class="districts-head">
-      <p class="eyebrow">V1.3 · Official District Directory</p>
+      <p class="eyebrow">Official District Directory</p>
       <h1>All 38 Tamil Nadu Districts</h1>
       <p class="lead">
         Madurai and Thanjavur include full curated itineraries (15 stops each). All other 36
@@ -148,8 +148,12 @@ const districtOptions = allDistricts.map((d) => ({
 
   .badge-ok,
   .badge-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
     font-weight: 700;
-    padding: 0.16rem 0.45rem;
+    padding: 0.32rem 0.52rem 0.28rem;
     border-radius: var(--radius-pill);
   }
 

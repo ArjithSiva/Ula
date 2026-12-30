@@ -1,11 +1,18 @@
 ---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { z } from 'zod';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HomeDistrictJump from '@/components/HomeDistrictJump';
+import HeroPlaceSlider from '@/components/HeroPlaceSlider';
 import { DISTRICT_REGIONS, groupDistrictsByRegion, loadAllDistricts } from '@/lib/districts';
-import { OFFICIAL_HELPLINES } from '@/lib/schema';
+import { HeroSlideSchema, OFFICIAL_HELPLINES } from '@/lib/schema';
 
 const allDistricts = loadAllDistricts();
 const byRegion = groupDistrictsByRegion();
+
+const heroSlidesRaw = JSON.parse(readFileSync(join(process.cwd(), 'content', 'hero-slides.json'), 'utf-8'));
+const heroSlides = z.array(HeroSlideSchema).parse(heroSlidesRaw);
 
 const districtOptions = allDistricts.map((d) => ({
   value: d.slug,
@@ -18,23 +25,20 @@ const districtOptions = allDistricts.map((d) => ({
 
 <BaseLayout
   title="Ula — Tamil Nadu Trip Wrapper & Heritage Planner"
-  description="Browse all 38 official Tamil Nadu districts, jump to government portals, and plan detailed heritage itineraries for Madurai and Thanjavur. No accounts, no database, zero API keys."
+  description="Browse all 38 official Tamil Nadu districts, 245 verified government-sourced heritage stop guides, and 14 Planner-Ready districts. No accounts, no database, zero API keys."
 >
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-copy tier-reveal">
-        <p class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          V1.3 · All 38 Tamil Nadu Districts
-        </p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">All 38 Tamil Nadu Districts · 245 Official Stops</p>
         <h1 class="hero-title">
-          Plan a Tamil Nadu trip from official sources.
+          <span data-i18n="hero.title">Plan a Tamil Nadu trip from official sources.</span>
           <span class="hero-accent tamil" lang="ta">தமிழ்நாடு முழுவதும் உலா</span>
         </h1>
-        <p class="hero-lead">
-          One clean offline-friendly wrapper linking all 38 official district portals, booking links,
-          and helplines—plus deep day-wise heritage planners for Madurai and Thanjavur. No accounts,
-          no database, zero API keys.
+        <p class="hero-lead" data-i18n="hero.lead">
+          One clean offline-friendly wrapper with 245 verified heritage stop guides across all 38
+          official district portals—plus day-wise route planners for 14 districts with verified map
+          coordinates. No accounts, no database, zero API keys.
         </p>
 
         <div class="hero-picker no-print">
@@ -42,53 +46,29 @@ const districtOptions = allDistricts.map((d) => ({
         </div>
 
         <div class="hero-actions no-print">
-          <a href="/itinerary/" class="btn btn-primary">Open Itinerary Planner</a>
-          <a href="/districts/" class="btn btn-outline-hero">Browse All 38 Districts</a>
+          <a href="/itinerary/" class="btn btn-primary" data-i18n="hero.cta_planner">Open Itinerary Planner</a>
+          <a href="/districts/" class="btn btn-outline-hero" data-i18n="hero.cta_districts">Browse All 38 Districts</a>
         </div>
       </div>
 
-      <aside class="hero-tiers tier-reveal" aria-label="Deep-planned cities">
-        <div class="featured-card">
-          <div class="featured-top">
-            <span class="mode-badge mode-full">Full Planner Ready</span>
-            <span class="featured-count">15 stops</span>
-          </div>
-          <h2>Madurai <span class="tamil" lang="ta">மதுரை</span></h2>
-          <p>Pandya &amp; Nayaka temples, museums, food traditions, and clustered outskirts day trips.</p>
-          <div class="featured-actions">
-            <a href="/districts/madurai/" class="mini-cta">District Guide</a>
-            <a href="/itinerary/?city=madurai&days=1" class="mini-cta mini-cta-fill">Plan Trip</a>
-          </div>
-        </div>
-
-        <div class="featured-card">
-          <div class="featured-top">
-            <span class="mode-badge mode-full">Full Planner Ready</span>
-            <span class="featured-count">15 stops</span>
-          </div>
-          <h2>Thanjavur <span class="tamil" lang="ta">தஞ்சாவூர்</span></h2>
-          <p>Chola &amp; Maratha heritage, Big Temple, Saraswathi Mahal Library, and Kumbakonam day trips.</p>
-          <div class="featured-actions">
-            <a href="/districts/thanjavur/" class="mini-cta">District Guide</a>
-            <a href="/itinerary/?city=thanjavur&days=1" class="mini-cta mini-cta-fill">Plan Trip</a>
-          </div>
-        </div>
-      </aside>
+      <div class="hero-slider-wrap tier-reveal">
+        <HeroPlaceSlider client:load slides={heroSlides} />
+      </div>
     </div>
   </section>
 
   <section class="regions-section" aria-label="Browse all 38 districts by region">
     <div class="container">
       <div class="section-head">
-        <h2>Browse All 38 Districts by Region</h2>
-        <p>Every district links straight to its verified official <code>*.nic.in</code> portal, stay search, and transport booking.</p>
+        <h2 data-i18n="regions.title">Browse All 38 Districts by Region</h2>
+        <p data-i18n="regions.sub">Every district links straight to its verified official *.nic.in portal, stop guides, stay search, and transport booking.</p>
       </div>
 
       <div class="regions-grid">
         {DISTRICT_REGIONS.map((region) => (
-          <div class="region-box">
+          <div class:list={['region-box', `region-${region.toLowerCase()}`]}>
             <h3 class="region-title">
-              {region} Tamil Nadu <span>({byRegion[region].length})</span>
+              <span data-i18n={`region.${region.toLowerCase()}`}>{region} Tamil Nadu</span> <span>({byRegion[region].length})</span>
             </h3>
             <ul class="district-pills">
               {byRegion[region].map((d) => (
@@ -112,8 +92,8 @@ const districtOptions = allDistricts.map((d) => ({
   <section class="portals-strip" aria-label="Official booking, stays and helplines">
     <div class="container">
       <div class="section-head">
-        <h2>Official Booking, Stays &amp; Helplines</h2>
-        <p>Direct government and PSU links only—no affiliate tracking, no invented prices.</p>
+        <h2 data-i18n="portals.title">Official Booking, Stays &amp; Helplines</h2>
+        <p data-i18n="portals.sub">Direct government and PSU links only—no affiliate tracking, no invented prices.</p>
       </div>
 
       <div class="booking-grid">
@@ -158,69 +138,65 @@ const districtOptions = allDistricts.map((d) => ({
 
 <style>
   .hero {
-    padding-block: clamp(2rem, 5vw, 3.75rem);
+    position: relative;
+    z-index: 10;
+    padding-block: clamp(1.75rem, 4vw, 3rem);
     background: linear-gradient(180deg, var(--purple-soft) 0%, var(--bg) 100%);
     border-bottom: 1px solid var(--border);
+    overflow: visible;
   }
 
   .hero-inner {
-    display: grid;
-    gap: 2rem;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow: visible;
   }
 
-  @media (min-width: 860px) {
-    .hero-inner {
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 2.75rem;
-    }
+  .hero-copy {
+    position: relative;
+    z-index: 40;
+    max-width: 48rem;
   }
 
   .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--purple);
-    margin-bottom: 0.75rem;
-  }
-
-  .eyebrow-dot {
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 999px;
-    background: var(--vermilion);
+    margin-bottom: 0.65rem;
   }
 
   .hero-title {
-    font-size: clamp(1.95rem, 4.8vw, 3.1rem);
+    font-size: clamp(1.9rem, 4.6vw, 3.05rem);
     color: var(--ink);
   }
 
   .hero-accent {
     display: block;
-    margin-top: 0.4rem;
-    font-size: clamp(1.05rem, 2.3vw, 1.45rem);
-    color: var(--vermilion);
+    margin-top: 0.35rem;
+    font-size: clamp(1.08rem, 2.3vw, 1.48rem);
+    font-weight: 600;
+    color: var(--hero-accent);
   }
 
   .hero-lead {
-    margin-top: 0.9rem;
-    max-width: 58ch;
+    margin-top: 0.85rem;
+    max-width: 60ch;
     color: var(--ink-muted);
     font-size: 0.98rem;
   }
 
   .hero-picker {
-    margin-top: 1.25rem;
+    position: relative;
+    z-index: 45;
+    margin-top: 1.15rem;
     max-width: 34rem;
   }
 
   .hero-actions {
-    margin-top: 1rem;
+    margin-top: 0.95rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.65rem;
@@ -235,6 +211,13 @@ const districtOptions = allDistricts.map((d) => ({
     font-weight: 700;
     font-size: 0.92rem;
     text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-snappy),
+      border-color var(--dur-fast) var(--ease-snappy),
+      transform var(--dur-fast) var(--ease-snappy);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
   }
 
   .btn-primary {
@@ -248,110 +231,21 @@ const districtOptions = allDistricts.map((d) => ({
   }
 
   .btn-outline-hero {
-    border: 1.5px solid var(--purple);
+    border: 1px solid var(--purple);
     color: var(--purple);
-    background: var(--bg);
+    background: var(--surface);
   }
 
   .btn-outline-hero:hover {
     background: var(--purple-soft);
-    color: var(--purple);
-  }
-
-  .hero-tiers {
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-  }
-
-  .featured-card {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 1rem 1.1rem;
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-
-  .featured-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-
-  .mode-badge {
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 0.18rem 0.5rem;
-    border-radius: var(--radius-pill);
-  }
-
-  .mode-full {
-    background: var(--badge-ok-bg);
-    color: var(--badge-ok-ink);
-  }
-
-  .featured-count {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--ink-muted);
-  }
-
-  .featured-card h2 {
-    font-size: 1.3rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.45rem;
-  }
-
-  .featured-card h2 .tamil {
-    font-size: 0.72em;
-    color: var(--ink-muted);
-  }
-
-  .featured-card p {
-    font-size: 0.88rem;
-    color: var(--ink-muted);
-  }
-
-  .featured-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 0.25rem;
-  }
-
-  .mini-cta {
-    padding: 0.4rem 0.8rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 0.82rem;
-    font-weight: 700;
-  }
-
-  .mini-cta:hover {
     border-color: var(--purple);
     color: var(--purple);
   }
 
-  .mini-cta-fill {
-    background: var(--turmeric);
-    color: var(--on-turmeric);
-    border-color: transparent;
-  }
-
-  .mini-cta-fill:hover {
-    filter: brightness(0.95);
-    color: var(--on-turmeric);
+  .hero-slider-wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
   }
 
   .regions-section,
@@ -360,8 +254,8 @@ const districtOptions = allDistricts.map((d) => ({
   }
 
   .portals-strip {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
+    background: var(--seg-portals-bg);
+    border-top: 1px solid var(--seg-north-border);
   }
 
   .section-head {
@@ -395,12 +289,44 @@ const districtOptions = allDistricts.map((d) => ({
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    padding: 1rem 1.05rem;
+    padding: 1.05rem 1.1rem;
+  }
+
+  .region-north {
+    background: var(--seg-north-bg);
+    border-color: var(--seg-north-border);
+  }
+  .region-north .region-title {
+    color: var(--seg-north-ink);
+  }
+
+  .region-central {
+    background: var(--seg-central-bg);
+    border-color: var(--seg-central-border);
+  }
+  .region-central .region-title {
+    color: var(--seg-central-ink);
+  }
+
+  .region-west {
+    background: var(--seg-west-bg);
+    border-color: var(--seg-west-border);
+  }
+  .region-west .region-title {
+    color: var(--seg-west-ink);
+  }
+
+  .region-south {
+    background: var(--seg-south-bg);
+    border-color: var(--seg-south-border);
+  }
+  .region-south .region-title {
+    color: var(--seg-south-ink);
   }
 
   .region-title {
     font-size: 1.08rem;
-    margin-bottom: 0.7rem;
+    margin-bottom: 0.72rem;
     color: var(--ink);
   }
 
@@ -431,17 +357,21 @@ const districtOptions = allDistricts.map((d) => ({
     text-decoration: none;
     font-size: 0.82rem;
     font-weight: 600;
+    transition: border-color var(--dur-fast) var(--ease-snappy),
+      background-color var(--dur-fast) var(--ease-snappy),
+      color var(--dur-fast) var(--ease-snappy);
   }
 
   .district-pill:hover {
-    border-color: var(--purple);
-    background: var(--purple-soft);
-    color: var(--purple);
+    border-color: var(--vermilion);
+    background: var(--surface-elevated);
+    color: var(--vermilion);
   }
 
   .district-pill-full {
-    border-color: var(--vermilion);
-    color: var(--vermilion);
+    border-color: var(--turmeric);
+    background: var(--turmeric-soft);
+    color: var(--badge-verify-ink);
   }
 
   .pill-star {
@@ -460,7 +390,7 @@ const districtOptions = allDistricts.map((d) => ({
     flex-direction: column;
     gap: 0.2rem;
     padding: 0.9rem 1rem;
-    background: var(--bg);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     text-decoration: none;
@@ -470,7 +400,7 @@ const districtOptions = allDistricts.map((d) => ({
   }
 
   .booking-card:hover {
-    border-color: var(--purple);
+    border-color: var(--vermilion);
     box-shadow: var(--shadow-sm);
   }
 
@@ -495,7 +425,7 @@ const districtOptions = allDistricts.map((d) => ({
     flex-direction: column;
     gap: 0.15rem;
     padding: 0.85rem 1rem;
-    background: var(--bg);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
   }
@@ -512,7 +442,7 @@ const districtOptions = allDistricts.map((d) => ({
     font-family: var(--font-display);
     font-size: 1.25rem;
     font-weight: 700;
-    color: var(--purple);
+    color: var(--vermilion);
     text-decoration: none;
   }
 

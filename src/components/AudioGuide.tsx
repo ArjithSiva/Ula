@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import ThemedSelect, { type SelectOption } from './ThemedSelect';
+import { getUiLang, subscribeUiLang, t } from '@/lib/i18n';
 
 interface Props {
   placeName: string;
@@ -37,6 +38,14 @@ export default function AudioGuide({
   const [notice, setNotice] = useState<string | null>(null);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const pauseTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const initial = getUiLang();
+    setLang(initial);
+    return subscribeUiLang((next) => {
+      setLang(next);
+    });
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
@@ -96,9 +105,7 @@ export default function AudioGuide({
 
     if (targetLang === 'ta' && !voice) {
       setStatus('idle');
-      setNotice(
-        'No Tamil voice is installed on this device. On Android: Settings -> System -> Languages -> Text-to-speech -> Google Speech Services -> Install voice data -> Tamil. You can still read the full Tamil transcript below offline or switch to English.',
-      );
+      setNotice(t('audio.no_ta_voice', targetLang));
       return;
     }
     setNotice(null);
@@ -129,9 +136,7 @@ export default function AudioGuide({
     stop();
     setLang(next);
     if (next === 'ta' && voicesLoaded && !findVoice('ta')) {
-      setNotice(
-        'No Tamil voice is installed on this device. On Android: Settings -> System -> Languages -> Text-to-speech -> Google Speech Services -> Install voice data -> Tamil. The Tamil transcript below stays readable offline.',
-      );
+      setNotice(t('audio.no_ta_voice', next));
     } else {
       setNotice(null);
     }
@@ -227,9 +232,7 @@ export default function AudioGuide({
         <>
           {lang === 'ta' && voicesLoaded && !hasTamilVoice && !notice && (
             <p class="audio-notice" role="status">
-              No Tamil voice detected on this device. On Android: Settings -&gt; System -&gt; Languages -&gt;
-              Text-to-speech -&gt; Google Speech Services -&gt; Install voice data -&gt; Tamil.
-              You can read the Tamil transcript below or switch to English.
+              {t('audio.no_ta_voice', lang)}
             </p>
           )}
           {notice && (

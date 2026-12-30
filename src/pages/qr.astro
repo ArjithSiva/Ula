@@ -156,10 +156,14 @@ const totalStops = districts.reduce((sum, d) => sum + d.stopCount, 0);
 
   .badge-ok,
   .badge-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    padding: 0.16rem 0.48rem;
+    padding: 0.34rem 0.56rem 0.3rem;
     border-radius: var(--radius-pill);
   }
 

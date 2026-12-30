@@ -2,7 +2,7 @@
 // Policy: NEVER prefetch or scrape tile.openstreetmap.org or auto-cache OpenFreeMap tiles.
 // Never precache or runtime-cache the lazy-loaded ~1 MB maplibre-gl chunk.
 
-const SHELL_CACHE = 'ula-shell-v3';
+const SHELL_CACHE = 'ula-shell-v4';
 const SAVED_CACHE = 'ula-saved-v1';
 const RUNTIME_CACHE = 'ula-runtime-v1';
 const MAX_RUNTIME_ENTRIES = 40;
@@ -134,6 +134,22 @@ self.addEventListener('fetch', (event) => {
             )
           );
         }),
+    );
+    return;
+  }
+
+  // Static hero WebP images: runtime cache ONLY (never precached in SHELL_URLS)
+  if (url.pathname.startsWith('/images/hero/')) {
+    event.respondWith(
+      caches.open(RUNTIME_CACHE).then(async (cache) => {
+        const hit = await cache.match(req);
+        if (hit) return hit;
+        const res = await fetch(req);
+        if (res.ok) {
+          cache.put(req, res.clone()).then(() => trimCache(cache, MAX_RUNTIME_ENTRIES)).catch(() => {});
+        }
+        return res;
+      }),
     );
     return;
   }

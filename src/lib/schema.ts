@@ -1,5 +1,22 @@
 import { z } from 'zod';
 
+export const HeroSlideSchema = z.object({
+  district: z.string().regex(/^[a-z0-9-]+$/),
+  district_label: z.string().min(2),
+  region: z.enum(['North', 'Central', 'West', 'South']),
+  place_en: z.string().min(2),
+  place_ta: z.string().min(1),
+  caption: z.string().min(8),
+  src: z.string().regex(/^\/images\/hero\/[a-z0-9-]+\.webp$/),
+  alt: z.string().min(10),
+  credit: z.string().min(2),
+  license: z.string().min(2),
+  source_url: z.string().url(),
+  planner_ready: z.boolean().default(false),
+});
+
+export type HeroSlide = z.infer<typeof HeroSlideSchema>;
+
 export const PlaceCategorySchema = z.enum([
   'temple',
   'palace',
