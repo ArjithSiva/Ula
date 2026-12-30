@@ -475,15 +475,19 @@ a:hover {
 
 .sselect-opt-badge {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  padding: 0.24rem 0.5rem 0.2rem;
+  padding: 0.28rem 0.54rem;
   line-height: 1;
   border-radius: var(--radius-pill);
   background: var(--turmeric-soft);
   color: var(--badge-verify-ink);
+  text-box: trim-both cap alphabetic;
 }
 
 .sselect-empty {

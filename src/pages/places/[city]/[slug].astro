@@ -58,7 +58,7 @@ const stopQrSvg = await QRCode.toString(stopFullUrl, {
 >
   <article class="container place-page tier-reveal">
     <nav class="breadcrumb no-print" aria-label="Breadcrumb">
-      <a href="/">Home</a>
+      <a href="/" data-i18n="common.home">Home</a>
       <span aria-hidden="true">/</span>
       <a href={`/districts/${place.city}/`}>{cityMeta.name}</a>
       <span aria-hidden="true">/</span>
@@ -68,8 +68,8 @@ const stopQrSvg = await QRCode.toString(stopFullUrl, {
     <header class="place-header">
       <div class="header-tags">
         <span class="pill pill-purple">{cityMeta.name}</span>
-        <span class="pill pill-vermilion">{CATEGORY_LABELS[place.category]}</span>
-        {verifyFlag && <span class="pill pill-verify">Verify locally</span>}
+        <span class="pill pill-vermilion" data-i18n={`cat.${place.category}`}>{CATEGORY_LABELS[place.category]}</span>
+        {verifyFlag && <span class="pill pill-verify" data-i18n="common.verify_locally">Verify locally</span>}
       </div>
       <h1>{place.name_en}</h1>
       <p class="place-ta tamil" lang="ta">{place.name_ta}</p>
@@ -93,43 +93,44 @@ const stopQrSvg = await QRCode.toString(stopFullUrl, {
           target="_blank"
           rel="noopener noreferrer"
           class="qr-link-btn"
+          data-i18n="place.open_maps"
         >
           Open in Google Maps
         </a>
-        <a href={singleQrPath} class="qr-link-btn">Printable QR card</a>
+        <a href={singleQrPath} class="qr-link-btn" data-i18n="place.printable_qr">Printable QR card</a>
       </div>
     </header>
 
     <section class="facts-grid" aria-label="Visit information">
       <div class="fact-card">
-        <span class="fact-label">Typical Visit</span>
-        <strong class="fact-value">{place.visit_duration_minutes} minutes</strong>
+        <span class="fact-label" data-i18n="place.typical_visit">Typical Visit</span>
+        <strong class="fact-value">{place.visit_duration_minutes} <span data-i18n="common.minutes">minutes</span></strong>
       </div>
       <div class="fact-card">
-        <span class="fact-label">Hours</span>
+        <span class="fact-label" data-i18n="place.hours">Hours</span>
         <strong class="fact-value">{place.hours}</strong>
       </div>
       <div class="fact-card">
-        <span class="fact-label">Entry Fee</span>
+        <span class="fact-label" data-i18n="place.entry_fee">Entry Fee</span>
         <strong class="fact-value">{place.entry_fee}</strong>
       </div>
       <div class="fact-card">
-        <span class="fact-label">Coordinates</span>
+        <span class="fact-label" data-i18n="place.coordinates">Coordinates</span>
         <strong class="fact-value">
           {place.coordinates
             ? `${place.coordinates.lat.toFixed(4)}° N, ${place.coordinates.lng.toFixed(4)}° E`
-            : 'Map pin: verify locally'}
+            : <span data-i18n="place.map_pin_verify">Map pin: verify locally</span>}
         </strong>
       </div>
       {place.best_time && (
         <div class="fact-card">
-          <span class="fact-label">Best Time to Visit</span>
+          <span class="fact-label" data-i18n="place.best_time">Best Time to Visit</span>
           <strong class="fact-value">{place.best_time}</strong>
         </div>
       )}
       {place.typical_crowd && (
         <div class="fact-card">
-          <span class="fact-label">Crowd · Typical (not live)</span>
+          <span class="fact-label" data-i18n="place.crowd_label">Crowd · Typical (not live)</span>
           <strong class="fact-value">
             {place.typical_crowd.level} — <span class="crowd-note-inline">{place.typical_crowd.note}</span>
           </strong>
@@ -139,7 +140,7 @@ const stopQrSvg = await QRCode.toString(stopFullUrl, {
 
     <section class="story-grid">
       <div class="story-card">
-        <h2>About &amp; History</h2>
+        <h2 data-i18n="place.about_history">About &amp; History</h2>
         <p>{place.history_en}</p>
       </div>
       <div class="story-card story-ta">
@@ -150,7 +151,7 @@ const stopQrSvg = await QRCode.toString(stopFullUrl, {
 
     {place.verify_notes && (
       <aside class="notice-box" aria-label="Local verification note">
-        <strong>Visitor note:</strong> {place.verify_notes}
+        <strong data-i18n="place.visitor_note">Visitor note:</strong> {place.verify_notes}
       </aside>
     )}
 
@@ -169,25 +170,25 @@ const stopQrSvg = await QRCode.toString(stopFullUrl, {
     <section class="stop-qr-box" aria-label="QR code for this stop" data-stop-qr-target={stopPath} data-stop-qr-url={stopFullUrl}>
       <div class="stop-qr-svg" set:html={stopQrSvg} />
       <div class="stop-qr-copy">
-        <h2>Stop QR Code</h2>
-        <p>Scan on another phone to open this guide page directly (works offline once opened or saved).</p>
+        <h2 data-i18n="place.qr_title">Stop QR Code</h2>
+        <p data-i18n="place.qr_desc">Scan on another phone to open this guide page directly (works offline once opened or saved).</p>
         {isFallbackOrigin && (
           <p class="stop-qr-warn">
             Local preview URL (<code>PUBLIC_SITE_URL</code> unset). Set live HTTPS origin before printing.
           </p>
         )}
         <div class="stop-qr-actions no-print">
-          <a href={singleQrPath} class="portal-pill">Open printable QR card</a>
-          <a href={districtQrPath} class="portal-pill">{cityMeta.name} QR sheet ({cityPlaces.length})</a>
-          <a href="/qr/" class="portal-pill">All QR sheets</a>
+          <a href={singleQrPath} class="portal-pill" data-i18n="place.open_single_qr">Open printable QR card</a>
+          <a href={districtQrPath} class="portal-pill">{cityMeta.name} <span data-i18n="qr.district_sheet">QR sheet</span> ({cityPlaces.length})</a>
+          <a href="/qr/" class="portal-pill" data-i18n="place.all_qr_sheets">All QR sheets</a>
         </div>
       </div>
     </section>
 
     {place.booking_links && place.booking_links.length > 0 && (
       <section class="portals-box no-print" aria-label="Official portals and booking links">
-        <h2>Official Portals &amp; Directions</h2>
-        <p class="portals-sub">
+        <h2 data-i18n="place.portals_title">Official Portals &amp; Directions</h2>
+        <p class="portals-sub" data-i18n="place.portals_sub">
           External links open official government portals or Google Maps directly (no tracking).
         </p>
         <div class="portal-links">
@@ -206,22 +207,22 @@ const stopQrSvg = await QRCode.toString(stopFullUrl, {
     )}
 
     <section class="source-box">
-      <h2>Source &amp; Verification</h2>
+      <h2 data-i18n="place.source_title">Source &amp; Verification</h2>
       <p>
-        <strong>Reference:</strong>{' '}
+        <strong data-i18n="place.reference">Reference:</strong>{' '}
         <a href={place.source} target="_blank" rel="noopener noreferrer">{place.source}</a>
       </p>
       {place.official_url && (
         <p>
-          <strong>Official portal:</strong>{' '}
+          <strong data-i18n="place.official_portal">Official portal:</strong>{' '}
           <a href={place.official_url} target="_blank" rel="noopener noreferrer">{place.official_url}</a>
         </p>
       )}
       <p>
-        <strong>Checked date:</strong> {place.checked_date}
+        <strong data-i18n="place.checked_date">Checked date:</strong> {place.checked_date}
       </p>
       <div class="print-row no-print">
-        <button type="button" class="print-btn" onclick="window.print()">
+        <button type="button" class="print-btn" onclick="window.print()" data-i18n="place.print_card">
           Print this place card
         </button>
       </div>
@@ -230,7 +231,7 @@ const stopQrSvg = await QRCode.toString(stopFullUrl, {
     <nav class="pager no-print" aria-label={`More places in ${cityMeta.name}`}>
       {prev ? (
         <a href={`/places/${prev.city}/${prev.slug}`} class="pager-link">
-          <span class="pager-label">← Previous</span>
+          <span class="pager-label" data-i18n="place.prev">← Previous</span>
           <strong>{prev.name_en}</strong>
         </a>
       ) : (
@@ -238,7 +239,7 @@ const stopQrSvg = await QRCode.toString(stopFullUrl, {
       )}
       {next ? (
         <a href={`/places/${next.city}/${next.slug}`} class="pager-link pager-next">
-          <span class="pager-label">Next →</span>
+          <span class="pager-label" data-i18n="place.next">Next →</span>
           <strong>{next.name_en}</strong>
         </a>
       ) : (
@@ -289,8 +290,10 @@ const stopQrSvg = await QRCode.toString(stopFullUrl, {
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    padding: 0.36rem 0.65rem 0.32rem;
+    padding: 0.36rem 0.68rem;
     border-radius: var(--radius-pill);
+    text-box: trim-both cap alphabetic;
+    vertical-align: middle;
   }
 
   .pill-purple {

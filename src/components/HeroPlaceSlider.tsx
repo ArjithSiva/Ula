@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { HeroSlide } from '@/lib/schema';
-import { getUiLang, subscribeUiLang, t, type UiLang } from '@/lib/i18n';
+import { getUiLang, subscribeUiLang, t, tRegionShort, type UiLang } from '@/lib/i18n';
 
 interface Props {
   slides: HeroSlide[];
@@ -134,7 +134,9 @@ export default function HeroPlaceSlider({ slides }: Props) {
                 <figcaption class="hslider-caption">
                   <div class="hslider-caption-main">
                     <div class="hslider-meta-row">
-                      <span class="hslider-region">{slide.district_label} · {slide.region} TN</span>
+                      <span class="hslider-region">
+                        {slide.district_label} · {tRegionShort(slide.region, uiLang)} {t('common.tn_short', uiLang)}
+                      </span>
                       {slide.planner_ready && (
                         <span class="hslider-planner-tag">{t('slider.planner_ready', uiLang)}</span>
                       )}
@@ -168,7 +170,7 @@ export default function HeroPlaceSlider({ slides }: Props) {
                   </div>
 
                   <p class="hslider-credit">
-                    Photo:{' '}
+                    {t('slider.photo', uiLang)}:{' '}
                     <a href={slide.source_url} target="_blank" rel="noopener noreferrer">
                       {slide.credit} · {slide.license}
                     </a>
@@ -402,15 +404,20 @@ export default function HeroPlaceSlider({ slides }: Props) {
         }
 
         .hslider-planner-tag {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          line-height: 1;
           font-size: 0.68rem;
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.04em;
-          padding: 0.14rem 0.5rem;
+          padding: 0.28rem 0.56rem;
           border-radius: var(--radius-pill);
           background: var(--badge-verify-bg);
           color: var(--badge-verify-ink);
           border: 1px solid color-mix(in srgb, var(--turmeric) 50%, transparent);
+          text-box: trim-both cap alphabetic;
         }
 
         .hslider-place {
@@ -556,10 +563,15 @@ export default function HeroPlaceSlider({ slides }: Props) {
 
         .hslider-counter {
           pointer-events: auto;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          line-height: 1;
           font-size: 0.78rem;
           font-weight: 700;
           font-variant-numeric: tabular-nums;
-          padding: 0.3rem 0.62rem;
+          height: 2rem;
+          padding-inline: 0.68rem;
           border-radius: var(--radius-pill);
           background: rgba(20, 18, 16, 0.7);
           color: #fbf8f3;
@@ -630,7 +642,11 @@ export default function HeroPlaceSlider({ slides }: Props) {
         }
 
         .hslider-chip {
-          padding: 0.36rem 0.78rem;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          line-height: 1;
+          padding: 0.44rem 0.82rem;
           border-radius: var(--radius-pill);
           border: 1px solid var(--border-strong);
           background: var(--surface);
@@ -640,6 +656,7 @@ export default function HeroPlaceSlider({ slides }: Props) {
           font-weight: 600;
           cursor: pointer;
           white-space: nowrap;
+          text-box: trim-both cap alphabetic;
           transition: background-color var(--dur-fast) var(--ease-snappy),
             border-color var(--dur-fast) var(--ease-snappy),
             color var(--dur-fast) var(--ease-snappy),

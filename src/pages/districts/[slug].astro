@@ -39,9 +39,9 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
 >
   <article class="container district-page tier-reveal">
     <nav class="breadcrumb no-print" aria-label="Breadcrumb">
-      <a href="/">Home</a>
+      <a href="/" data-i18n="common.home">Home</a>
       <span aria-hidden="true">/</span>
-      <a href="/districts/">Districts</a>
+      <a href="/districts/" data-i18n="nav.districts">Districts</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">{district.name_en}</span>
     </nav>
@@ -49,14 +49,17 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
     <header class="district-header">
       <div class="header-tags">
         <span class={isPlannerEligible ? 'pill pill-ok' : 'pill pill-wrap'}>
-          {isPlannerEligible
-            ? `Full Planner Ready (${places.length} curated stops)`
-            : hasStops
-              ? `Stop Guides Ready (${places.length} official stops)`
-              : 'Portal Wrapper'}
+          <span data-i18n={isPlannerEligible ? 'common.full_planner_ready' : hasStops ? 'common.stop_guides' : 'common.portal_wrapper'}>
+            {isPlannerEligible
+              ? 'Full Planner Ready'
+              : hasStops
+                ? 'Stop Guides'
+                : 'Portal Wrapper'}
+          </span>
+          {hasStops && <span>&nbsp;({places.length})</span>}
         </span>
-        <span class="pill pill-neutral">{district.region} Tamil Nadu</span>
-        <span class="pill pill-neutral">HQ: {district.hq}</span>
+        <span class="pill pill-neutral" data-i18n={`region.${district.region.toLowerCase()}`}>{district.region} Tamil Nadu</span>
+        <span class="pill pill-neutral"><span data-i18n="common.hq">HQ</span>: {district.hq}</span>
       </div>
       <h1>{district.name_en}</h1>
       <p class="district-ta tamil" lang="ta">{district.name_ta}</p>
@@ -71,11 +74,11 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
         <div class="header-cta no-print">
           {isPlannerEligible && (
             <a href={`/itinerary/?city=${district.slug}&days=1`} class="btn-primary">
-              Plan {district.name_en} Itinerary
+              <span data-i18n="district.plan_cta">Plan Itinerary</span>
             </a>
           )}
           <a href={`/qr/${district.slug}/`} class="btn-secondary">
-            Printable QR Sheet ({places.length})
+            <span data-i18n="district.qr_cta">Printable QR Sheet</span>&nbsp;({places.length})
           </a>
         </div>
       )}
@@ -83,57 +86,57 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
 
     <section class="wrapper-grid" aria-label="Official portals and stays">
       <div class="info-panel">
-        <h2>Official Government Sources</h2>
+        <h2 data-i18n="district.official_sources">Official Government Sources</h2>
         <ul class="link-list">
           <li>
             <a href={district.nic_tourism_url} target="_blank" rel="noopener noreferrer">
-              {district.name_en} Official District {district.nic_tourism_verified ? 'Tourism Page' : 'Portal'}
+              {district.name_en} — <span data-i18n={district.nic_tourism_verified ? 'district.tourism_page' : 'district.district_portal'}>{district.nic_tourism_verified ? 'Official District Tourism Page' : 'Official District Portal'}</span>
             </a>
-            <span class="link-sub">Verified: {district.checked_date}</span>
+            <span class="link-sub"><span data-i18n="district.verified_prefix">Verified:</span> {district.checked_date}</span>
           </li>
           <li>
-            <a href="https://www.tamilnadutourism.tn.gov.in/" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.tamilnadutourism.tn.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n="district.tn_tourism">
               Tamil Nadu Tourism (Official Dept.)
             </a>
           </li>
           <li>
-            <a href="https://hrce.tn.gov.in/" target="_blank" rel="noopener noreferrer">
+            <a href="https://hrce.tn.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n="district.hrce">
               TN HR&amp;CE Temple Services
             </a>
           </li>
           <li>
-            <a href="https://asi.nic.in/" target="_blank" rel="noopener noreferrer">
+            <a href="https://asi.nic.in/" target="_blank" rel="noopener noreferrer" data-i18n="district.asi">
               Archaeological Survey of India (ASI)
             </a>
           </li>
           {district.forest_or_trek && (
             <li>
-              <a href="https://www.trektamilnadu.com/" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.trektamilnadu.com/" target="_blank" rel="noopener noreferrer" data-i18n="district.trek_tn">
                 Trek Tamil Nadu (TN Forest Dept.)
               </a>
-              <span class="link-sub">Official trekking permit portal for hill &amp; forest trails</span>
+              <span class="link-sub" data-i18n="district.trek_sub">Official trekking permit portal for hill &amp; forest trails</span>
             </li>
           )}
         </ul>
       </div>
 
       <div class="info-panel">
-        <h2>Places to Stay &amp; Booking Links</h2>
-        <p class="panel-note">External links only—no invented hotel names, ratings, or prices.</p>
+        <h2 data-i18n="district.stays_title">Places to Stay &amp; Booking Links</h2>
+        <p class="panel-note" data-i18n="district.stays_note">External links only—no invented hotel names, ratings, or prices.</p>
         <ul class="link-list">
           <li>
-            <a href="https://ttdconline.com" target="_blank" rel="noopener noreferrer">
+            <a href="https://ttdconline.com" target="_blank" rel="noopener noreferrer" data-i18n="district.ttdc">
               TTDC Official Hotels &amp; Tours
             </a>
-            <span class="link-sub">Hotel Tamil Nadu stays &amp; tour packages</span>
+            <span class="link-sub" data-i18n="district.ttdc_sub">Hotel Tamil Nadu stays &amp; tour packages</span>
           </li>
           <li>
-            <a href="https://www.irctc.co.in/" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.irctc.co.in/" target="_blank" rel="noopener noreferrer" data-i18n="district.irctc">
               IRCTC Trains &amp; Retiring Rooms
             </a>
           </li>
           <li>
-            <a href="https://www.tnstc.in/OTRSOnline/" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.tnstc.in/OTRSOnline/" target="_blank" rel="noopener noreferrer" data-i18n="district.tnstc">
               TNSTC / SETC Bus Booking
             </a>
           </li>
@@ -141,15 +144,15 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
             <a href={mapsHotelsUrl} target="_blank" rel="noopener noreferrer">
               Search hotels in {district.hq} (Google Maps)
             </a>
-            <span class="link-sub">External third-party search</span>
+            <span class="link-sub" data-i18n="district.hotels_maps_sub">External third-party search</span>
           </li>
         </ul>
       </div>
     </section>
 
     <section class="discover-box no-print" aria-label="Discover places externally">
-      <h2>Discover Places (External Third-Party Links)</h2>
-      <p class="panel-note">These links leave Ula and open third-party discovery pages—always confirm timings locally.</p>
+      <h2 data-i18n="district.discover_title">Discover Places (External Third-Party Links)</h2>
+      <p class="panel-note" data-i18n="district.discover_note">These links leave Ula and open third-party discovery pages—always confirm timings locally.</p>
       <div class="discover-links">
         <a href={mapsDiscoverUrl} target="_blank" rel="noopener noreferrer" class="disc-btn">
           Google Maps: Attractions in {district.name_en}
@@ -166,8 +169,8 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
     {hasStops && (
       <>
         <section class="curated-section">
-          <h2>Curated Heritage Stops ({places.length})</h2>
-          <p class="panel-note">
+          <h2><span data-i18n="district.stops_title">Curated Heritage Stops</span> ({places.length})</h2>
+          <p class="panel-note" data-i18n="district.stops_note">
             Concise wrapper cards—click any place for bilingual history, voice reader, offline save, and official links.
           </p>
           <CityDirectory client:load city={district.slug} places={places} />
@@ -175,7 +178,7 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
 
         {food && (
           <section class="curated-section">
-            <h2>Local Food Traditions · {district.name_en}</h2>
+            <h2><span data-i18n="district.food_title">Local Food Traditions</span> · {district.name_en}</h2>
             <p class="panel-note">{food.note}</p>
             <ul class="food-grid">
               {food.items.map((item) => (
@@ -187,10 +190,10 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
                   <h3>{item.name_en}</h3>
                   <p class="tamil card-ta" lang="ta">{item.name_ta}</p>
                   <p class="food-desc">{item.description_en}</p>
-                  <p class="food-meta"><strong>Look around:</strong> {item.where_to_look}</p>
+                  <p class="food-meta"><strong data-i18n="district.look_around">Look around:</strong> {item.where_to_look}</p>
                   <p class="food-meta">{item.hours_note}</p>
                   <a href={item.source} target="_blank" rel="noopener noreferrer" class="food-src">
-                    Source ({item.checked_date})
+                    <span data-i18n="common.source">Source</span> ({item.checked_date})
                   </a>
                 </li>
               ))}
@@ -201,7 +204,7 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
         {arrival && (
           <section class="wrapper-grid">
             <div class="info-panel">
-              <h2>Arrival &amp; Local Transit</h2>
+              <h2 data-i18n="district.arrival_title">Arrival &amp; Local Transit</h2>
               <ul class="plain-list">
                 {arrival.hubs.map((h) => (
                   <li>
@@ -215,7 +218,7 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
             </div>
 
             <div class="info-panel">
-              <h2>Know Before You Go</h2>
+              <h2 data-i18n="district.checklist_title">Know Before You Go</h2>
               <ul class="plain-list">
                 {arrival.checklist.map((item) => (
                   <li>{item}</li>
@@ -227,13 +230,13 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
 
         {festivals && (
           <section class="info-panel festivals-panel">
-            <h2>Major Festival &amp; Peak-Day Notes</h2>
-            <p class="panel-note">Static annual cycles (not live dates)—confirm exact festival dates locally.</p>
+            <h2 data-i18n="district.festivals_title">Major Festival &amp; Peak-Day Notes</h2>
+            <p class="panel-note" data-i18n="district.festivals_note">Static annual cycles (not live dates)—confirm exact festival dates locally.</p>
             <ul class="plain-list">
               {festivals.items.map((f) => (
                 <li>
                   <strong>{f.name}</strong> ({f.window}) — {f.impact}{' '}
-                  <a href={f.source} target="_blank" rel="noopener noreferrer">Source</a>
+                  <a href={f.source} target="_blank" rel="noopener noreferrer" data-i18n="common.source">Source</a>
                 </li>
               ))}
             </ul>
@@ -284,8 +287,10 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    padding: 0.34rem 0.62rem 0.3rem;
+    padding: 0.36rem 0.66rem;
     border-radius: var(--radius-pill);
+    text-box: trim-both cap alphabetic;
+    vertical-align: middle;
   }
 
   .pill-ok {
@@ -504,7 +509,11 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
   }
 
   :global(.chip) {
-    padding: 0.38rem 0.72rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0.42rem 0.76rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-strong);
     background: var(--bg);
@@ -513,6 +522,7 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
     font-size: 0.84rem;
     font-weight: 600;
     cursor: pointer;
+    text-box: trim-both cap alphabetic;
   }
 
   :global(.chip-active) {
@@ -592,10 +602,15 @@ const wikivoyageUrl = `https://en.wikivoyage.org/wiki/Special:Search?search=${en
 
   :global(.badge-verify),
   :global(.badge-ok) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
     font-size: 0.72rem;
     font-weight: 700;
-    padding: 0.18rem 0.48rem;
+    padding: 0.28rem 0.52rem;
     border-radius: var(--radius-sm);
+    text-box: trim-both cap alphabetic;
   }
 
   :global(.badge-verify) {

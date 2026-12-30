@@ -1,7 +1,8 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { useAutoAnimate } from '@formkit/auto-animate/preact';
 import CopyLocationButton from './CopyLocationButton';
-import { CATEGORY_LABELS, getCityMeta, type CityId, type Place, type PlaceCategory } from '@/lib/schema';
+import { getCityMeta, type CityId, type Place, type PlaceCategory } from '@/lib/schema';
+import { getUiLang, subscribeUiLang, t, tCat, type UiLang } from '@/lib/i18n';
 
 interface Props {
   city: CityId;
@@ -26,7 +27,13 @@ function buildCopyText(place: Place): string {
 
 export default function CityDirectory({ city, places }: Props) {
   const [selectedCategory, setSelectedCategory] = useState<'all' | PlaceCategory>('all');
+  const [uiLang, setUiLang] = useState<UiLang>('en');
   const [listRef] = useAutoAnimate<HTMLUListElement>();
+
+  useEffect(() => {
+    setUiLang(getUiLang());
+    return subscribeUiLang(setUiLang);
+  }, []);
 
   const categories = Array.from(new Set(places.map((p) => p.category))).sort();
   const visible =
@@ -43,7 +50,7 @@ export default function CityDirectory({ city, places }: Props) {
           aria-pressed={selectedCategory === 'all'}
           onClick={() => setSelectedCategory('all')}
         >
-          All ({places.length})
+          {t('common.all', uiLang)} ({places.length})
         </button>
         {categories.map((cat) => {
           const count = places.filter((p) => p.category === cat).length;
@@ -55,7 +62,7 @@ export default function CityDirectory({ city, places }: Props) {
               aria-pressed={selectedCategory === cat}
               onClick={() => setSelectedCategory(cat)}
             >
-              {CATEGORY_LABELS[cat]} ({count})
+              {tCat(cat, uiLang)} ({count})
             </button>
           );
         })}
@@ -71,18 +78,20 @@ export default function CityDirectory({ city, places }: Props) {
             <li key={place.slug} class="tier-card">
               <a href={`/places/${place.city}/${place.slug}`} class="card-link">
                 <div class="card-top">
-                  <span class="cat-tag">{CATEGORY_LABELS[place.category]}</span>
-                  <span class="duration">{place.visit_duration_minutes} min</span>
+                  <span class="cat-tag">{tCat(place.category, uiLang)}</span>
+                  <span class="duration">{place.visit_duration_minutes} {t('common.min', uiLang)}</span>
                 </div>
-                <h3 class="card-title">{place.name_en}</h3>
-                <p class="card-ta tamil" lang="ta">{place.name_ta}</p>
+                <h3 class="card-title">{uiLang === 'ta' ? place.name_ta : place.name_en}</h3>
+                <p class={`card-ta ${uiLang === 'ta' ? '' : 'tamil'}`} lang={uiLang === 'ta' ? 'en' : 'ta'}>
+                  {uiLang === 'ta' ? place.name_en : place.name_ta}
+                </p>
                 <div class="card-meta">
                   <span class={verifyFlag ? 'badge-verify' : 'badge-ok'}>
-                    {verifyFlag ? 'Verify locally' : 'Hours listed'}
+                    {verifyFlag ? t('common.verify_locally', uiLang) : t('common.hours_listed', uiLang)}
                   </span>
                   {place.typical_crowd && (
                     <span class="crowd-chip" title="Typical crowd pattern (not live data)">
-                      {place.typical_crowd.level} crowd · typical
+                      {place.typical_crowd.level} {t('planner.crowd_typical', uiLang)}
                     </span>
                   )}
                 </div>
@@ -95,7 +104,7 @@ export default function CityDirectory({ city, places }: Props) {
                     rel="noopener noreferrer"
                     class="card-mini-link"
                   >
-                    Official
+                    {t('common.official', uiLang)}
                   </a>
                 )}
                 <a
@@ -104,10 +113,9 @@ export default function CityDirectory({ city, places }: Props) {
                   rel="noopener noreferrer"
                   class="card-mini-link"
                 >
-                  Maps
+                  {t('common.maps', uiLang)}
                 </a>
                 <CopyLocationButton
-                  label="Copy location"
                   text={buildCopyText(place)}
                   compact
                 />

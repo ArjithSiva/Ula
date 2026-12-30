@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { getSavedPlaces } from '@/lib/offline';
+import { getUiLang, subscribeUiLang, t, type UiLang } from '@/lib/i18n';
 
 type FilterMode = 'all' | 'saved';
 
@@ -11,6 +12,12 @@ interface Props {
 export default function QrSheetFilter({ totalCount, districtName }: Props) {
   const [mode, setMode] = useState<FilterMode>('all');
   const [savedKeys, setSavedKeys] = useState<Set<string>>(new Set());
+  const [uiLang, setUiLang] = useState<UiLang>('en');
+
+  useEffect(() => {
+    setUiLang(getUiLang());
+    return subscribeUiLang(setUiLang);
+  }, []);
 
   function refreshSaved() {
     setSavedKeys(new Set(getSavedPlaces().map((i) => i.key)));
@@ -52,8 +59,13 @@ export default function QrSheetFilter({ totalCount, districtName }: Props) {
   })();
 
   const buttons: { id: FilterMode; label: string }[] = [
-    { id: 'all', label: districtName ? `All ${districtName} (${totalCount})` : `All (${totalCount})` },
-    { id: 'saved', label: `Saved only (${savedInSheet})` },
+    {
+      id: 'all',
+      label: districtName
+        ? `${t('common.all', uiLang)} ${districtName} (${totalCount})`
+        : `${t('common.all', uiLang)} (${totalCount})`,
+    },
+    { id: 'saved', label: `${t('qr.saved_only', uiLang)} (${savedInSheet})` },
   ];
 
   return (
@@ -72,7 +84,7 @@ export default function QrSheetFilter({ totalCount, districtName }: Props) {
         ))}
       </div>
       <button type="button" class="print-qr-btn" onClick={() => window.print()}>
-        Print QR Sheet
+        {t('qr.print_sheet', uiLang)}
       </button>
     </div>
   );

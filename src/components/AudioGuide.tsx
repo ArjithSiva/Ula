@@ -186,7 +186,12 @@ export default function AudioGuide({
   const hasTamilVoice = voices.some((v) => v.lang.toLowerCase().startsWith('ta'));
   const activeTranscript = lang === 'ta' ? textTa : textEn;
   const activeHeading = lang === 'ta' ? placeNameTa : placeName;
-  const statusLabel = status === 'speaking' ? 'Speaking' : status === 'paused' ? 'Paused' : 'Ready';
+  const statusLabel =
+    status === 'speaking'
+      ? t('audio.status_speaking', lang)
+      : status === 'paused'
+        ? t('audio.status_paused', lang)
+        : t('audio.status_ready', lang);
 
   let sourceHost = sourceUrl;
   try {
@@ -196,12 +201,12 @@ export default function AudioGuide({
   }
 
   return (
-    <div class="audio-guide" aria-label={`Listen guide for ${placeName}`}>
+    <div class="audio-guide" aria-label={`${t('audio.title', lang)}: ${placeName}`}>
       <div class="audio-head">
         <div>
-          <h2>Listen Guide</h2>
+          <h2>{t('audio.title', lang)}</h2>
           <p class="audio-status-text" role="status" aria-live="polite">
-            Status: <strong>{supported ? statusLabel : 'Read-only'}</strong> &middot; Device voice (offline, no API key)
+            {t('audio.status_prefix', lang)} <strong>{supported ? statusLabel : t('audio.status_readonly', lang)}</strong> &middot; {t('audio.device_note', lang)}
           </p>
         </div>
         <div class="lang-toggle" role="group" aria-label="Guide language">
@@ -226,7 +231,7 @@ export default function AudioGuide({
 
       {!supported ? (
         <p class="audio-notice" role="status">
-          Your browser does not support built-in text-to-speech narration. Read the full transcript below offline.
+          {t('audio.unsupported', lang)}
         </p>
       ) : (
         <>
@@ -243,7 +248,11 @@ export default function AudioGuide({
 
           <div class="audio-player">
             <button type="button" class="play-btn" onClick={handlePlayPause}>
-              {status === 'speaking' ? 'Pause' : status === 'paused' ? 'Resume' : 'Listen'}
+              {status === 'speaking'
+                ? t('audio.pause', lang)
+                : status === 'paused'
+                  ? t('audio.resume', lang)
+                  : t('audio.listen', lang)}
             </button>
             <button
               type="button"
@@ -251,12 +260,12 @@ export default function AudioGuide({
               disabled={status === 'idle'}
               onClick={stop}
             >
-              Stop
+              {t('audio.stop', lang)}
             </button>
             <div class="speed-control">
               <ThemedSelect
                 id="voice-speed"
-                label="Playback speed"
+                label={t('audio.speed_label', lang)}
                 value={speed}
                 options={SPEED_OPTIONS}
                 compact
@@ -273,10 +282,10 @@ export default function AudioGuide({
       <div class="transcript-panel" aria-label="Visible transcript">
         <div class="transcript-head">
           <span class="transcript-label">
-            Transcript ({lang === 'ta' ? 'Tamil' : 'English'})
+            {t('audio.transcript', lang)} ({lang === 'ta' ? t('audio.lang_ta', lang) : t('audio.lang_en', lang)})
           </span>
           <a href={sourceUrl} target="_blank" rel="noopener noreferrer" class="transcript-source">
-            Source: {sourceHost}
+            {t('audio.source_prefix', lang)} {sourceHost}
           </a>
         </div>
         <p class={`transcript-title ${lang === 'ta' ? 'tamil' : ''}`} lang={lang === 'ta' ? 'ta' : 'en'}>
@@ -287,7 +296,7 @@ export default function AudioGuide({
         </p>
         {verifyNote && (
           <p class="transcript-verify">
-            <strong>Verify locally:</strong> {verifyNote}
+            <strong>{t('audio.verify_prefix', lang)}</strong> {verifyNote}
           </p>
         )}
       </div>

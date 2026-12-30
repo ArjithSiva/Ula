@@ -49,9 +49,9 @@ try {
 >
   <section class="container qr-single-page">
     <nav class="breadcrumb no-print" aria-label="Breadcrumb">
-      <a href="/">Home</a>
+      <a href="/" data-i18n="common.home">Home</a>
       <span aria-hidden="true">/</span>
-      <a href="/qr/">QR Directory</a>
+      <a href="/qr/" data-i18n="qr.directory">QR Directory</a>
       <span aria-hidden="true">/</span>
       <a href={districtQrPath}>{cityMeta.name}</a>
       <span aria-hidden="true">/</span>
@@ -69,7 +69,7 @@ try {
 
     <article class="qr-single-card" data-single-qr-target={stopPath} data-single-qr-url={fullUrl}>
       <header class="qr-single-head">
-        <span class="qr-badge">{cityMeta.name} &middot; {CATEGORY_LABELS[place.category]}</span>
+        <span class="qr-badge">{cityMeta.name} &middot; <span data-i18n={`cat.${place.category}`}>{CATEGORY_LABELS[place.category]}</span></span>
         <h1>{place.name_en}</h1>
         <p class="tamil qr-single-ta" lang="ta">{place.name_ta}</p>
       </header>
@@ -77,22 +77,22 @@ try {
       <div class="qr-single-svg" set:html={svg} />
 
       <div class="qr-single-meta">
-        <p class="qr-scan-hint">Scan to open the bilingual guide, voice reader, and offline save button.</p>
+        <p class="qr-scan-hint" data-i18n="qr.scan_hint">Scan to open the bilingual guide, voice reader, and offline save button.</p>
         <p class="qr-single-url">{fullUrl}</p>
         <p class="qr-single-src">
-          Official source: <a href={place.source} target="_blank" rel="noopener noreferrer">{sourceHost}</a>
-          &middot; Checked {place.checked_date}
+          <span data-i18n="qr.official_source">Official source:</span> <a href={place.source} target="_blank" rel="noopener noreferrer">{sourceHost}</a>
+          &middot; <span data-i18n="qr.checked">Checked</span> {place.checked_date}
         </p>
       </div>
     </article>
 
     <div class="qr-single-actions no-print">
-      <button type="button" class="print-btn" onclick="window.print()">
+      <button type="button" class="print-btn" onclick="window.print()" data-i18n="qr.print_card">
         Print QR card
       </button>
-      <a href={stopPath} class="link-btn">Back to stop guide</a>
-      <a href={districtQrPath} class="link-btn">{cityMeta.name} QR sheet</a>
-      <a href="/qr/" class="link-btn">QR Directory</a>
+      <a href={stopPath} class="link-btn" data-i18n="qr.back_stop">Back to stop guide</a>
+      <a href={districtQrPath} class="link-btn">{cityMeta.name} <span data-i18n="qr.district_sheet">QR sheet</span></a>
+      <a href="/qr/" class="link-btn" data-i18n="qr.directory">QR Directory</a>
     </div>
   </section>
 </BaseLayout>
@@ -136,8 +136,12 @@ try {
   }
 
   .qr-badge {
-    display: inline-block;
-    padding: 0.2rem 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    line-height: 1;
+    padding: 0.38rem 0.72rem;
     border-radius: var(--radius-pill);
     border: 1px solid #4e1f5c;
     color: #4e1f5c;
@@ -146,6 +150,7 @@ try {
     letter-spacing: 0.04em;
     text-transform: uppercase;
     margin-bottom: 0.65rem;
+    text-box: trim-both cap alphabetic;
   }
 
   .qr-single-head h1 {

@@ -3,7 +3,7 @@
 Browse all **38 official Tamil Nadu districts** in one fast, offline-friendly wrapper—now with **245 official heritage stop guides across all 38 districts** (plus **14 Planner-Ready districts** with ≥ 3 verified coordinates). **No accounts, no database, zero API keys.**
 
 > Historical reference: [`ULA_PLAN_v2.md`](./ULA_PLAN_v2.md) (kept untouched)  
-> Current status: **V1.6 — Live on Cloudflare Workers with Static Assets**  
+> Current status: **V1.6 Live** (`801883cb-92ae-46fa-ae78-dc632aa73204`) · **V1.7 built & verified locally (awaiting approval before commit/deploy)**  
 > Live URL: **https://ula-tamil-nadu-guide.sec24ci016.workers.dev** (`801883cb-92ae-46fa-ae78-dc632aa73204`)
 
 ## Stack

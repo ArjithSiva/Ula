@@ -40,12 +40,11 @@ const districtOptions = allDistricts.map((d) => ({
 >
   <section class="page-head">
     <div class="container">
-      <p class="eyebrow">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
+      <p class="eyebrow" data-i18n="itinerary.eyebrow">
         Smart Feasibility Planner &amp; Map
       </p>
-      <h1>Build Your Itinerary</h1>
-      <p class="lead">
+      <h1 data-i18n="itinerary.title">Build Your Itinerary</h1>
+      <p class="lead" data-i18n="itinerary.lead">
         Pick a city, days, interests, and pace. Routes are clustered in code—keeping core city
         stops together and separating outskirts day trips. Your plan lives strictly in the URL
         (zero accounts, zero server storage).
@@ -399,13 +398,18 @@ const districtOptions = allDistricts.map((d) => ({
   }
 
   :global(.zone-badge) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    padding: 0.22rem 0.55rem;
+    padding: 0.32rem 0.6rem;
     border-radius: var(--radius-pill);
     white-space: nowrap;
+    text-box: trim-both cap alphabetic;
   }
 
   :global(.zone-core) {
@@ -540,10 +544,15 @@ const districtOptions = allDistricts.map((d) => ({
 
   :global(.badge-verify),
   :global(.badge-ok) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
     font-size: 0.72rem;
     font-weight: 700;
-    padding: 0.18rem 0.48rem;
+    padding: 0.28rem 0.52rem;
     border-radius: var(--radius-sm);
+    text-box: trim-both cap alphabetic;
   }
 
   :global(.badge-verify) {
@@ -604,10 +613,15 @@ const districtOptions = allDistricts.map((d) => ({
   }
 
   :global(.cover-badge) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
     font-size: 0.74rem;
     font-weight: 700;
-    padding: 0.22rem 0.55rem;
+    padding: 0.32rem 0.6rem;
     border-radius: var(--radius-pill);
+    text-box: trim-both cap alphabetic;
   }
 
   :global(.cover-comfortable) {
@@ -658,12 +672,17 @@ const districtOptions = allDistricts.map((d) => ({
   }
 
   :global(.badge-crowd) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
     font-size: 0.72rem;
     font-weight: 600;
-    padding: 0.18rem 0.48rem;
+    padding: 0.28rem 0.52rem;
     border-radius: var(--radius-sm);
     background: var(--purple-soft);
     color: var(--purple);
+    text-box: trim-both cap alphabetic;
   }
 
   :global(.stop-best-time) {
@@ -696,10 +715,15 @@ const districtOptions = allDistricts.map((d) => ({
   }
 
   :global(.slot-tag) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
     font-size: 0.7rem;
     font-weight: 700;
-    padding: 0.16rem 0.48rem;
+    padding: 0.28rem 0.56rem;
     border-radius: var(--radius-pill);
+    text-box: trim-both cap alphabetic;
   }
 
   :global(.slot-morning) {

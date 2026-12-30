@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { getUiLang, subscribeUiLang, t, type UiLang } from '@/lib/i18n';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -15,6 +16,12 @@ export default function InstallAppButton({ showFallbackHint = false, compact = f
   const [installed, setInstalled] = useState(false);
   const [isIos, setIsIos] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
+  const [uiLang, setUiLang] = useState<UiLang>('en');
+
+  useEffect(() => {
+    setUiLang(getUiLang());
+    return subscribeUiLang(setUiLang);
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -67,8 +74,8 @@ export default function InstallAppButton({ showFallbackHint = false, compact = f
     return (
       <div class="install-card">
         <div>
-          <p class="install-title">App Installed</p>
-          <p class="install-desc">Ula is running as an installed app on this device. Opened stops and saved plans stay available offline.</p>
+          <p class="install-title">{t('install.installed_title', uiLang)}</p>
+          <p class="install-desc">{t('install.installed_desc', uiLang)}</p>
         </div>
       </div>
     );
@@ -78,19 +85,19 @@ export default function InstallAppButton({ showFallbackHint = false, compact = f
     if (compact) {
       return (
         <button type="button" class="install-btn install-btn-compact" onClick={handleInstall}>
-          Install app
+          {t('install.btn', uiLang)}
         </button>
       );
     }
     return (
       <div class="install-card">
         <div>
-          <p class="install-title">Install Ula on your device</p>
-          <p class="install-desc">Add Ula to your home screen for fast access and offline reading at heritage sites.</p>
+          <p class="install-title">{t('install.cta_title', uiLang)}</p>
+          <p class="install-desc">{t('install.cta_desc', uiLang)}</p>
           {status && <p class="install-status" role="status">{status}</p>}
         </div>
         <button type="button" class="install-btn" onClick={handleInstall}>
-          Install app
+          {t('install.btn', uiLang)}
         </button>
       </div>
     );
@@ -101,11 +108,9 @@ export default function InstallAppButton({ showFallbackHint = false, compact = f
   return (
     <div class="install-card">
       <div>
-        <p class="install-title">Install Ula on your phone</p>
+        <p class="install-title">{t('install.phone_title', uiLang)}</p>
         <p class="install-desc">
-          {isIos
-            ? 'In Safari, tap Share and choose "Add to Home Screen" to keep Ula handy offline.'
-            : 'In Chrome on Android, open the browser menu (three dots) and tap "Install app" or "Add to Home screen".'}
+          {isIos ? t('install.ios_hint', uiLang) : t('install.android_hint', uiLang)}
         </p>
         {status && <p class="install-status" role="status">{status}</p>}
       </div>

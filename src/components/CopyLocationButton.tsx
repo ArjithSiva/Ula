@@ -1,4 +1,5 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
+import { getUiLang, subscribeUiLang, t, type UiLang } from '@/lib/i18n';
 
 interface Props {
   label?: string;
@@ -32,11 +33,17 @@ export async function copyTextSafely(text: string): Promise<boolean> {
 }
 
 export default function CopyLocationButton({
-  label = 'Copy location',
+  label,
   text,
   compact = false,
 }: Props) {
   const [copied, setCopied] = useState(false);
+  const [uiLang, setUiLang] = useState<UiLang>('en');
+
+  useEffect(() => {
+    setUiLang(getUiLang());
+    return subscribeUiLang(setUiLang);
+  }, []);
 
   async function handleCopy(e: MouseEvent) {
     e.preventDefault();
@@ -55,7 +62,7 @@ export default function CopyLocationButton({
       onClick={handleCopy}
       aria-live="polite"
     >
-      {copied ? 'Copied' : label}
+      {copied ? t('common.copied', uiLang) : label ?? t('common.copy_location', uiLang)}
     </button>
   );
 }

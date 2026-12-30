@@ -35,12 +35,11 @@ const totalStops = districts.reduce((sum, d) => sum + d.stopCount, 0);
 >
   <section class="container qr-dir-page">
     <header class="qr-header">
-      <p class="eyebrow no-print">Printable QR Directory</p>
-      <h1>District QR Code Sheets</h1>
+      <p class="eyebrow no-print" data-i18n="qr.dir_eyebrow">Printable QR Directory</p>
+      <h1 data-i18n="qr.dir_title">District QR Code Sheets</h1>
       <p class="qr-lead no-print">
-        Pick a district to open its printable A4 QR sheet, or print individual stop cards from any
-        guide page. Currently covering <strong>{totalStops}</strong> verified stops across{' '}
-        <strong>{districts.length}</strong> district{districts.length === 1 ? '' : 's'}.
+        <span data-i18n="qr.dir_lead">Pick a district to open its printable A4 QR sheet, or print individual stop cards from any guide page.</span>{' '}
+        <strong>{totalStops}</strong> · <strong>{districts.length}</strong>
       </p>
     </header>
 
@@ -58,7 +57,7 @@ const totalStops = districts.reduce((sum, d) => sum + d.stopCount, 0);
         <li class="qr-district-card" data-qr-district-card={d.slug}>
           <a href={d.href} class="qr-district-link">
             <div class="qr-district-top">
-              <span class={d.isPlannerEligible ? 'badge-ok' : 'badge-wrap'}>
+              <span class={d.isPlannerEligible ? 'badge-ok' : 'badge-wrap'} data-i18n={d.isPlannerEligible ? 'common.full_planner' : 'common.stop_guides'}>
                 {d.isPlannerEligible ? 'Full Planner' : 'Stop Guides'}
               </span>
               <span class="qr-district-count">{d.stopCount} stop{d.stopCount === 1 ? '' : 's'}</span>
@@ -66,9 +65,9 @@ const totalStops = districts.reduce((sum, d) => sum + d.stopCount, 0);
             <h2>{d.name}</h2>
             <p class="tamil qr-district-ta" lang="ta">{d.nameTa}</p>
             <p class="qr-district-meta">
-              {d.region} TN &middot; HQ: {d.hq}
+              <span data-i18n={`region_short.${d.region.toLowerCase()}`}>{d.region}</span> TN &middot; <span data-i18n="common.hq">HQ</span>: {d.hq}
             </p>
-            <span class="qr-district-cta">Open printable QR sheet</span>
+            <span class="qr-district-cta" data-i18n="qr.open_sheet">Open printable QR sheet</span>
           </a>
         </li>
       ))}
@@ -163,8 +162,10 @@ const totalStops = districts.reduce((sum, d) => sum + d.stopCount, 0);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    padding: 0.34rem 0.56rem 0.3rem;
+    padding: 0.34rem 0.6rem;
     border-radius: var(--radius-pill);
+    text-box: trim-both cap alphabetic;
+    vertical-align: middle;
   }
 
   .badge-ok {

@@ -4,8 +4,8 @@ import ThemedSelect, { type SelectOption } from './ThemedSelect';
 import SearchableSelect, { type SearchableOption } from './SearchableSelect';
 import CopyLocationButton from './CopyLocationButton';
 import { saveItineraryOffline } from '@/lib/offline';
+import { getUiLang, subscribeUiLang, t, tCat, type UiLang } from '@/lib/i18n';
 import {
-  CATEGORY_LABELS,
   getCityMeta,
   OFFICIAL_PORTALS,
   type CityArrival,
@@ -25,18 +25,6 @@ import {
   type TripInput,
 } from '@/lib/planner';
 import type { ComponentType } from 'preact';
-
-const DAY_OPTIONS: SelectOption[] = [
-  { value: '1', label: '1 day' },
-  { value: '2', label: '2 days' },
-  { value: '3', label: '3 days' },
-];
-
-const BUDGET_OPTIONS: SelectOption<BudgetTier>[] = [
-  { value: 'budget', label: 'Budget (free stops first)' },
-  { value: 'moderate', label: 'Moderate' },
-  { value: 'flexible', label: 'Flexible' },
-];
 
 function getStopMapsUrl(place: PlannerPlace): string {
   if (place.coordinates) {
@@ -136,8 +124,32 @@ export default function ItineraryPlanner({
   const [savingPlan, setSavingPlan] = useState(false);
   const [weather, setWeather] = useState<WeatherState>({ status: 'idle' });
   const [hydrated, setHydrated] = useState(false);
+  const [uiLang, setUiLang] = useState<UiLang>('en');
   const [MapComponent, setMapComponent] = useState<ComponentType<MapProps> | null>(null);
   const [listRef] = useAutoAnimate<HTMLOListElement>();
+
+  useEffect(() => {
+    setUiLang(getUiLang());
+    return subscribeUiLang(setUiLang);
+  }, []);
+
+  const dayOptions = useMemo<SelectOption[]>(
+    () => [
+      { value: '1', label: t('planner.day_1', uiLang) },
+      { value: '2', label: t('planner.day_2', uiLang) },
+      { value: '3', label: t('planner.day_3', uiLang) },
+    ],
+    [uiLang],
+  );
+
+  const budgetOptions = useMemo<SelectOption<BudgetTier>[]>(
+    () => [
+      { value: 'budget', label: t('planner.budget_budget', uiLang) },
+      { value: 'moderate', label: t('planner.budget_moderate', uiLang) },
+      { value: 'flexible', label: t('planner.budget_flexible', uiLang) },
+    ],
+    [uiLang],
+  );
 
   // Hydrate planner state strictly from shareable URL query params (no DB, no logging)
   useEffect(() => {
@@ -333,11 +345,11 @@ export default function ItineraryPlanner({
     try {
       if (navigator.share) {
         await navigator.share({ title, url });
-        setShareStatus('Shared!');
+        setShareStatus(t('planner.share_done', uiLang));
         return;
       }
       await navigator.clipboard.writeText(url);
-      setShareStatus('Share link copied to clipboard.');
+      setShareStatus(t('planner.share_copied', uiLang));
     } catch {
       // Fallback prompt if clipboard denied
       setShareStatus(`Copy this link: ${url}`);
@@ -354,10 +366,10 @@ export default function ItineraryPlanner({
       >
         <div class="control-grid">
           <div class="control-group">
-            <label for="plan-city" class="control-label">City</label>
+            <label for="plan-city" class="control-label">{t('planner.city', uiLang)}</label>
             <ThemedSelect
               id="plan-city"
-              label="City"
+              label={t('planner.city', uiLang)}
               value={input.city}
               options={cityOptions}
               onChange={(city) => updateInput({ city, interests: [], startHub: 'center' })}
@@ -365,10 +377,10 @@ export default function ItineraryPlanner({
           </div>
 
           <div class="control-group">
-            <label for="plan-start" class="control-label">Starting near (no GPS)</label>
+            <label for="plan-start" class="control-label">{t('planner.start_near', uiLang)}</label>
             <ThemedSelect
               id="plan-start"
-              label="Starting near"
+              label={t('planner.start_near', uiLang)}
               value={input.startHub}
               options={startHubOptions}
               onChange={(startHub) => updateInput({ startHub })}
@@ -376,30 +388,30 @@ export default function ItineraryPlanner({
           </div>
 
           <div class="control-group">
-            <label for="plan-days" class="control-label">Days</label>
+            <label for="plan-days" class="control-label">{t('planner.days', uiLang)}</label>
             <ThemedSelect
               id="plan-days"
-              label="Days"
+              label={t('planner.days', uiLang)}
               value={String(input.days)}
-              options={DAY_OPTIONS}
+              options={dayOptions}
               onChange={(val) => updateInput({ days: Number(val) })}
             />
           </div>
 
           <div class="control-group">
-            <label for="plan-budget" class="control-label">Budget pace</label>
+            <label for="plan-budget" class="control-label">{t('planner.budget_pace', uiLang)}</label>
             <ThemedSelect
               id="plan-budget"
-              label="Budget pace"
+              label={t('planner.budget_pace', uiLang)}
               value={input.budget}
-              options={BUDGET_OPTIONS}
+              options={budgetOptions}
               onChange={(budget) => updateInput({ budget })}
             />
           </div>
         </div>
 
         <fieldset class="interests-fieldset">
-          <legend class="control-label">Interests (leave empty for all)</legend>
+          <legend class="control-label">{t('planner.interests', uiLang)}</legend>
           <div class="chip-row">
             {availableCategories.map((cat) => {
               const active = input.interests.includes(cat);
@@ -411,7 +423,7 @@ export default function ItineraryPlanner({
                   aria-pressed={active}
                   onClick={() => toggleInterest(cat)}
                 >
-                  {CATEGORY_LABELS[cat]}
+                  {tCat(cat, uiLang)}
                 </button>
               );
             })}
@@ -429,17 +441,17 @@ export default function ItineraryPlanner({
                 })
               }
             />
-            <span>Include outskirts day trip (clustered by direction)</span>
+            <span>{t('planner.include_day_trips', uiLang)}</span>
           </label>
 
           <div class="action-buttons">
             {customOrder && (
               <button type="button" class="btn-outline" onClick={resetOrder}>
-                Reset order
+                {t('planner.reset_order', uiLang)}
               </button>
             )}
             <button type="button" class="btn-outline" onClick={handleCheckWeather}>
-              {weather.status === 'loading' ? 'Checking…' : 'Check weather'}
+              {weather.status === 'loading' ? t('planner.checking_weather', uiLang) : t('planner.check_weather', uiLang)}
             </button>
             <button
               type="button"
@@ -447,23 +459,23 @@ export default function ItineraryPlanner({
               disabled={savingPlan || days.length === 0}
               onClick={handleSavePlanOffline}
             >
-              {savingPlan ? 'Saving…' : 'Save plan offline'}
+              {savingPlan ? t('planner.saving_plan', uiLang) : t('planner.save_plan', uiLang)}
             </button>
             <button type="button" class="btn-outline" onClick={handleShare}>
-              Share link
+              {t('planner.share_link', uiLang)}
             </button>
             <button type="button" class="btn-turmeric" onClick={() => window.print()}>
-              Print
+              {t('planner.print', uiLang)}
             </button>
           </div>
         </div>
 
         <div class="district-jump-row">
-          <span class="control-label">Other TN district?</span>
+          <span class="control-label">{t('planner.other_district', uiLang)}</span>
           <SearchableSelect
             id="planner-district-jump"
-            label="Jump to any Tamil Nadu district wrapper"
-            placeholder="Jump to any of the 38 districts…"
+            label={t('planner.other_district', uiLang)}
+            placeholder={t('planner.jump_placeholder', uiLang)}
             value={input.city}
             options={districtOptions}
             onChange={(slug) => {
@@ -478,16 +490,16 @@ export default function ItineraryPlanner({
 
         {weather.status === 'ready' && (
           <p class="weather-status" role="status">
-            <strong>Today ({weather.date}) — {activeCityMeta.name}:</strong>{' '}
-            High {weather.maxTempC?.toFixed(0)}°C · Rain chance {weather.rainProbPct ?? '—'}%{' '}
-            <span class="weather-src">(via Open-Meteo, online only, zero user data stored)</span>
+            <strong>{weather.date} — {activeCityMeta.name}:</strong>{' '}
+            {weather.maxTempC?.toFixed(0)}°C · Rain {weather.rainProbPct ?? '—'}%{' '}
+            <span class="weather-src">{t('planner.weather_src', uiLang)}</span>
           </p>
         )}
         {weather.status === 'offline' && (
-          <p class="weather-status" role="status">Offline — weather check requires an internet connection.</p>
+          <p class="weather-status" role="status">{t('planner.weather_offline', uiLang)}</p>
         )}
         {weather.status === 'error' && (
-          <p class="weather-status" role="status">Could not reach Open-Meteo right now. Try again online.</p>
+          <p class="weather-status" role="status">{t('planner.weather_error', uiLang)}</p>
         )}
 
         {shareStatus && (
@@ -500,8 +512,8 @@ export default function ItineraryPlanner({
       {/* Budget & notes banner */}
       <section class="summary-banner" aria-label="Plan summary">
         <p class="summary-main">
-          <strong>{activeCityMeta.name}</strong> · {days.length} day{days.length === 1 ? '' : 's'} ·{' '}
-          {days.reduce((sum, d) => sum + d.stops.length, 0)} stops planned
+          <strong>{activeCityMeta.name}</strong> · {days.length} {days.length === 1 ? t('planner.day', uiLang) : t('planner.days', uiLang)} ·{' '}
+          {days.reduce((sum, d) => sum + d.stops.length, 0)} {t('planner.stops_planned', uiLang)}
         </p>
         <p class="summary-sub">{basePlan.budgetSummary}</p>
         {basePlan.notes.length > 0 && (
@@ -521,7 +533,7 @@ export default function ItineraryPlanner({
           aria-expanded={showMobileMap}
           onClick={() => setShowMobileMap((v) => !v)}
         >
-          {showMobileMap ? 'Hide Day Map' : `Show Day ${activeDay?.dayNumber ?? 1} Map`}
+          {showMobileMap ? t('planner.hide_map', uiLang) : `${t('planner.show_map', uiLang)} (${activeDay?.dayNumber ?? 1})`}
         </button>
       </div>
 
@@ -543,11 +555,11 @@ export default function ItineraryPlanner({
                     setActiveSlug(null);
                   }}
                 >
-                  Day {day.dayNumber} ({day.stops.length})
+                  {t('planner.day', uiLang)} {day.dayNumber} ({day.stops.length})
                 </button>
               ))}
               <button type="button" class="day-swap-btn" onClick={swapDays}>
-                Swap days
+                {t('planner.swap_days', uiLang)}
               </button>
             </div>
           )}
@@ -570,7 +582,7 @@ export default function ItineraryPlanner({
                       </p>
                     </div>
                     <span class={`zone-badge ${day.zoneSummary === 'day-trip' ? 'zone-outskirts' : 'zone-core'}`}>
-                      {day.zoneSummary === 'day-trip' ? 'Day Trip' : 'Core City'}
+                      {day.zoneSummary === 'day-trip' ? t('planner.day_trip', uiLang) : t('planner.core_city', uiLang)}
                     </span>
                   </header>
 
@@ -580,10 +592,10 @@ export default function ItineraryPlanner({
                         {day.coverabilityLabel}
                       </span>
                       <span class="feasibility-total">
-                        Total day estimate: <strong>{(day.totalTripMinutes / 60).toFixed(1)} hrs</strong>
+                        {t('planner.total_estimate', uiLang)} <strong>{(day.totalTripMinutes / 60).toFixed(1)} hrs</strong>
                       </span>
                       <CopyLocationButton
-                        label="Copy itinerary locations"
+                        label={t('planner.copy_itinerary', uiLang)}
                         text={formatDayLocations(day, activeCityMeta.name)}
                         compact
                       />
@@ -593,16 +605,16 @@ export default function ItineraryPlanner({
                         rel="noopener noreferrer"
                         class="maps-route-btn no-print"
                       >
-                        Open route in Google Maps
+                        {t('planner.open_route', uiLang)}
                       </a>
                     </div>
                     {day.crowdAdvisory && (
                       <p class="crowd-advisory">
-                        <strong>Crowd note — Typical (not live):</strong> {day.crowdAdvisory}
+                        <strong>{t('planner.crowd_note', uiLang)}</strong> {day.crowdAdvisory}
                       </p>
                     )}
                     <p class="feasibility-disclaimer">
-                      Travel times and road distances are deterministic estimates from straight-line coordinates (×1.35 road factor + buffer), not live traffic.
+                      {t('planner.feasibility_disclaimer', uiLang)}
                     </p>
                   </div>
 
@@ -623,36 +635,42 @@ export default function ItineraryPlanner({
                           <div class="stop-body">
                             <div class="stop-top">
                               <span class={`slot-tag slot-${stop.timeSlot}`}>
-                                {stop.timeSlotLabel}
+                                {stop.timeSlot === 'morning'
+                                  ? t('planner.slot_morning', uiLang)
+                                  : stop.timeSlot === 'midday-indoor'
+                                    ? t('planner.slot_midday_indoor', uiLang)
+                                    : t('planner.slot_evening', uiLang)}
                               </span>
-                              <span class="duration">{stop.place.visit_duration_minutes} min</span>
+                              <span class="duration">{stop.place.visit_duration_minutes} {t('common.min', uiLang)}</span>
                             </div>
 
                             <h3 class="stop-title">
                               <a href={`/places/${stop.place.city}/${stop.place.slug}`}>
-                                {stop.place.name_en}
+                                {uiLang === 'ta' ? stop.place.name_ta : stop.place.name_en}
                               </a>
                             </h3>
-                            <p class="stop-ta tamil" lang="ta">{stop.place.name_ta}</p>
+                            <p class={`stop-ta ${uiLang === 'ta' ? '' : 'tamil'}`} lang={uiLang === 'ta' ? 'en' : 'ta'}>
+                              {uiLang === 'ta' ? stop.place.name_en : stop.place.name_ta}
+                            </p>
 
                             <p class="stop-travel">{stop.approxTravelNote}</p>
 
                             <div class="stop-badges">
                               <span class={stop.needsVerifyHours ? 'badge-verify' : 'badge-ok'}>
-                                {stop.needsVerifyHours ? 'Hours: verify locally' : `Hours: ${stop.place.hours}`}
+                                {stop.needsVerifyHours ? t('planner.hours_verify', uiLang) : `${t('planner.hours_prefix', uiLang)} ${stop.place.hours}`}
                               </span>
                               <span class={stop.needsVerifyFee ? 'badge-verify' : 'badge-ok'}>
-                                {stop.needsVerifyFee ? 'Fee: verify locally' : `Fee: ${stop.place.entry_fee}`}
+                                {stop.needsVerifyFee ? t('planner.fee_verify', uiLang) : `${t('planner.fee_prefix', uiLang)} ${stop.place.entry_fee}`}
                               </span>
                               {stop.place.typical_crowd && (
                                 <span class="badge-crowd" title="Typical crowd pattern (not live data)">
-                                  {stop.place.typical_crowd.level} crowd · typical
+                                  {stop.place.typical_crowd.level} {t('planner.crowd_typical', uiLang)}
                                 </span>
                               )}
                             </div>
                             {stop.place.best_time && (
                               <p class="stop-best-time">
-                                <strong>Best time:</strong> {stop.place.best_time}
+                                <strong>{t('planner.best_time_label', uiLang)}</strong> {stop.place.best_time}
                               </p>
                             )}
 
@@ -664,7 +682,7 @@ export default function ItineraryPlanner({
                                   rel="noopener noreferrer"
                                   class="mini-btn mini-btn-link"
                                 >
-                                  Official
+                                  {t('common.official', uiLang)}
                                 </a>
                               )}
                               <a
@@ -673,10 +691,9 @@ export default function ItineraryPlanner({
                                 rel="noopener noreferrer"
                                 class="mini-btn mini-btn-link"
                               >
-                                Maps
+                                {t('common.maps', uiLang)}
                               </a>
                               <CopyLocationButton
-                                label="Copy location"
                                 text={formatStopLocation(stop)}
                                 compact
                               />
@@ -687,7 +704,7 @@ export default function ItineraryPlanner({
                                 aria-label={`Move ${stop.place.name_en} earlier`}
                                 onClick={() => moveStop(dIdx, sIdx, -1)}
                               >
-                                ↑ Up
+                                {t('planner.move_up', uiLang)}
                               </button>
                               <button
                                 type="button"
@@ -696,7 +713,7 @@ export default function ItineraryPlanner({
                                 aria-label={`Move ${stop.place.name_en} later`}
                                 onClick={() => moveStop(dIdx, sIdx, 1)}
                               >
-                                ↓ Down
+                                {t('planner.move_down', uiLang)}
                               </button>
                               <button
                                 type="button"
@@ -705,7 +722,7 @@ export default function ItineraryPlanner({
                                 aria-label={`Remove ${stop.place.name_en}`}
                                 onClick={() => removeStop(dIdx, sIdx)}
                               >
-                                Remove
+                                {t('common.remove', uiLang)}
                               </button>
                             </div>
                           </div>
@@ -728,7 +745,7 @@ export default function ItineraryPlanner({
               onSelectSlug={setActiveSlug}
             />
           ) : (
-            <div class="map-loading">Loading interactive map…</div>
+            <div class="map-loading">{t('planner.map_loading', uiLang)}</div>
           )}
         </aside>
       </div>
@@ -738,7 +755,7 @@ export default function ItineraryPlanner({
         <section class="extras-grid no-print" aria-label="Practical trip tips">
           {cityArrival && (
             <div class="extra-panel">
-              <h3>Arrival &amp; Local Transit ({activeCityMeta.name})</h3>
+              <h3>{t('planner.arrival_title', uiLang)} ({activeCityMeta.name})</h3>
               <ul class="extra-list">
                 {cityArrival.hubs.map((h) => (
                   <li key={h.id}>
@@ -758,7 +775,7 @@ export default function ItineraryPlanner({
 
           {cityArrival && (
             <div class="extra-panel">
-              <h3>Know Before You Go</h3>
+              <h3>{t('planner.checklist_title', uiLang)}</h3>
               <ul class="extra-list">
                 {cityArrival.checklist.map((c) => (
                   <li key={c}>{c}</li>
@@ -769,12 +786,12 @@ export default function ItineraryPlanner({
 
           {cityFestivals && (
             <div class="extra-panel extra-panel-wide">
-              <h3>Festival &amp; Peak-Day Notes (Static Cycles)</h3>
+              <h3>{t('planner.festivals_title', uiLang)}</h3>
               <ul class="extra-list">
                 {cityFestivals.items.map((f) => (
                   <li key={f.name}>
                     <strong>{f.name}</strong> ({f.window}) — {f.impact}{' '}
-                    <a href={f.source} target="_blank" rel="noopener noreferrer">Source</a>
+                    <a href={f.source} target="_blank" rel="noopener noreferrer">{t('common.source', uiLang)}</a>
                   </li>
                 ))}
               </ul>
@@ -785,10 +802,9 @@ export default function ItineraryPlanner({
 
       {/* Collapsible Official Portals & Booking Links hub */}
       <details class="portals-hub no-print">
-        <summary>Official Portals &amp; Booking Links ({activeCityMeta.name})</summary>
+        <summary>{t('planner.portals_summary', uiLang)} ({activeCityMeta.name})</summary>
         <p class="portals-hub-note">
-          Verified government and official portals. External sites open in a new tab with zero tracking.
-          Note: ASI online tickets apply only to ticketed ASI monuments.
+          {t('planner.portals_note', uiLang)}
         </p>
         <ul class="portals-hub-grid">
           {OFFICIAL_PORTALS.filter((p) => p.scope === 'all' || p.scope === input.city).map((portal) => (

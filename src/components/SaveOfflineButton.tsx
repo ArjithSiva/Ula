@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { isPlaceSaved, removePlaceOffline, savePlaceOffline } from '@/lib/offline';
+import { getUiLang, subscribeUiLang, t, type UiLang } from '@/lib/i18n';
 
 interface Props {
   city: string;
@@ -22,6 +23,12 @@ export default function SaveOfflineButton({
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
+  const [uiLang, setUiLang] = useState<UiLang>('en');
+
+  useEffect(() => {
+    setUiLang(getUiLang());
+    return subscribeUiLang(setUiLang);
+  }, []);
 
   useEffect(() => {
     setSaved(isPlaceSaved(key));
@@ -36,7 +43,7 @@ export default function SaveOfflineButton({
     if (saved) {
       await removePlaceOffline(key);
       setSaved(false);
-      setStatus('Removed from offline saved list.');
+      setStatus(t('place.removed_msg', uiLang));
     } else {
       const audioUrls = [audioTa, audioEn].filter((u): u is string => Boolean(u));
       const cached = await savePlaceOffline({
@@ -49,11 +56,7 @@ export default function SaveOfflineButton({
         audioUrls,
       });
       setSaved(true);
-      setStatus(
-        cached
-          ? 'Saved for offline reading.'
-          : 'Bookmarked locally (browser cache unavailable).',
-      );
+      setStatus(cached ? t('place.saved_msg', uiLang) : t('place.saved_nocache', uiLang));
     }
     setBusy(false);
   }
@@ -67,7 +70,11 @@ export default function SaveOfflineButton({
         disabled={busy}
         onClick={toggle}
       >
-        {busy ? 'Updating…' : saved ? 'Saved offline ✓' : 'Save for offline'}
+        {busy
+          ? t('place.updating', uiLang)
+          : saved
+            ? t('place.saved_offline', uiLang)
+            : t('place.save_offline', uiLang)}
       </button>
       {status && (
         <span class="save-status" role="status" aria-live="polite">

@@ -45,21 +45,20 @@ const entries = await Promise.all(
 >
   <section class="container qr-page">
     <nav class="breadcrumb no-print" aria-label="Breadcrumb">
-      <a href="/">Home</a>
+      <a href="/" data-i18n="common.home">Home</a>
       <span aria-hidden="true">/</span>
-      <a href="/qr/">QR Directory</a>
+      <a href="/qr/" data-i18n="qr.directory">QR Directory</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">{meta.name}</span>
     </nav>
 
     <header class="qr-header">
-      <p class="eyebrow no-print">Printable A4 QR Sheet</p>
+      <p class="eyebrow no-print" data-i18n="qr.sheet_eyebrow">Printable A4 QR Sheet</p>
       <h1>
         {meta.name} <span class="tamil qr-city-ta" lang="ta">{meta.name_ta}</span>
       </h1>
       <p class="qr-lead no-print">
-        {entries.length} crisp SVG QR code{entries.length === 1 ? '' : 's'} linking directly to each
-        guide page. Filter to saved stops or print the full sheet cleanly on A4 paper.
+        <strong>{entries.length}</strong> &middot; <span data-i18n="qr.sheet_lead">Crisp SVG QR codes linking directly to each guide page. Filter to saved stops or print the full sheet cleanly on A4 paper.</span>
       </p>
     </header>
 
@@ -74,9 +73,8 @@ const entries = await Promise.all(
 
     <QrSheetFilter client:load totalCount={entries.length} districtName={meta.name} />
 
-    <p id="qr-saved-empty" class="qr-empty" hidden>
-      No places in {meta.name} are saved for offline yet. Open any place page and tap{' '}
-      <strong>Save for offline</strong>, then return here to print your custom QR sheet.
+    <p id="qr-saved-empty" class="qr-empty" hidden data-i18n="qr.saved_empty">
+      No places in this district are saved for offline yet. Open any place page and tap Save for offline, then return here to print your custom QR sheet.
     </p>
 
     <section class="qr-section" data-qr-section={slug}>
@@ -95,7 +93,7 @@ const entries = await Promise.all(
               <h3>{place.name_en}</h3>
               <p class="tamil qr-ta" lang="ta">{place.name_ta}</p>
               <p class="qr-path">{path}</p>
-              <a href={`/qr/${place.city}/${place.slug}/`} class="qr-single-link no-print">
+              <a href={`/qr/${place.city}/${place.slug}/`} class="qr-single-link no-print" data-i18n="qr.single_card">
                 Single card
               </a>
             </div>
@@ -182,7 +180,11 @@ const entries = await Promise.all(
   }
 
   :global(.chip) {
-    padding: 0.4rem 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0.44rem 0.78rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-strong);
     background: var(--bg);
@@ -191,6 +193,7 @@ const entries = await Promise.all(
     font-size: 0.84rem;
     font-weight: 600;
     cursor: pointer;
+    text-box: trim-both cap alphabetic;
   }
 
   :global(.chip-active) {
