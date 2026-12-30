@@ -5,11 +5,11 @@ Target host: **Cloudflare Workers with Static Assets** (`wrangler.jsonc`).
 > Note: `ULA_PLAN_v2.md` originally referenced "Cloudflare Pages and Worker". Cloudflare now recommends **Workers with Static Assets** as the unified default for new Astro sites (serving static `dist/` assets alongside optional Worker API routes).
 
 ## Current Status
-- **Local Phase 2 + Phase 3 + Phase 4 Updates (NOT deployed yet):**
+- **V1.4 (LIVE):** Deployed to **Cloudflare Workers with Static Assets** at **https://ula-tamil-nadu-guide.sec24ci016.workers.dev** (Version ID: **`03ec2de7-9aeb-4a76-a166-a1101c733b17`**, commit `554c3b2`). Includes:
   - Phase 2: Android-installable PNG icons (`192`, `512`, `maskable`), updated `manifest.webmanifest`, `InstallAppButton.tsx`, `sw.js` `ula-shell-v2` + capped `ula-runtime-v1` (40 entries), `/_astro/*` cache-first (excluding `maplibre-gl`), and offline saved itineraries (`ula-saved-itineraries-v1`).
   - Phase 3: All 30 place JSONs migrated from Wikipedia to verified `.gov.in` / `.nic.in` sources (`2026-12-30`), enforced by `scripts/validate-places.mjs`.
-  - Phase 4: Upgraded `AudioGuide.tsx` (visible synced EN/TA transcript, Android TTS quirks handling, no-Tamil-voice instructions), embedded per-stop QR SVGs on `/places/{city}/{slug}/`, new single-stop printable `/qr/{city}/{slug}/` cards, and extended `scripts/verify-qr.mjs`. Waiting for user approval before committing/deploying.
-- **V1.3 (LIVE):** Deployed to **Cloudflare Workers with Static Assets** at **https://ula-tamil-nadu-guide.sec24ci016.workers.dev** (Version ID: `98020556-97f6-464a-93ee-be2a19128d0e`). All-38-district trip wrapper (`/districts/` + 38 `/districts/{slug}/` pages), redesigned `/` homepage, `SearchableSelect.tsx`, stably sorted Morning/Midday/Evening planner grouping, Starting-Point Override (`?start=`), festival/arrival/checklist JSONs, and optional zero-key Open-Meteo weather check. All 30 `/places/{city}/{slug}/` QR routes preserved.
+  - Phase 4: Upgraded `AudioGuide.tsx` (visible synced EN/TA transcript, Android TTS quirks handling, no-Tamil-voice instructions), embedded per-stop QR SVGs on `/places/{city}/{slug}/`, new single-stop printable `/qr/{city}/{slug}/` cards, and extended `scripts/verify-qr.mjs`.
+- **V1.3 (previous):** Version ID `98020556-97f6-464a-93ee-be2a19128d0e`. All-38-district trip wrapper (`/districts/` + 38 `/districts/{slug}/` pages), redesigned `/` homepage, `SearchableSelect.tsx`, stably sorted Morning/Midday/Evening planner grouping, Starting-Point Override (`?start=`), festival/arrival/checklist JSONs, and optional zero-key Open-Meteo weather check. All 30 `/places/{city}/{slug}/` QR routes preserved.
 - **V1.2 (previous):** Version ID `dbf4af61-b8bd-4567-a61b-3f81227f0490`.
 - **V1.1 (previous):** Version ID `e115af07-a1df-41e1-b156-d69d55c87728`.
 - **Phase 4 (previous V1):** Version ID `2ba9b719-2dbd-49f8-9aa1-97062293dc44`.

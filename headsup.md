@@ -12,8 +12,8 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
-## Phase 4 Listen UI & Per-Stop Printable QR (Local — Awaiting Approval)
-- **Status:** Built and verified locally (`validate:places`, `test:planner`, `check`, `build`, `verify:qr`). **Not committed, pushed, or deployed.**
+## Phase 4 Listen UI & Per-Stop Printable QR (LIVE — V1.4)
+- **Status:** Committed (`554c3b2`), pushed to `origin/main`, and deployed live to `https://ula-tamil-nadu-guide.sec24ci016.workers.dev` (Version ID: **`03ec2de7-9aeb-4a76-a166-a1101c733b17`**).
 - **Upgraded `AudioGuide.tsx`:** Play/Pause/Resume/Stop, `ThemedSelect` speed selector, EN/TA toggle, clearly visible bilingual transcript synced to active language, official `source` domain link + `verify_notes` right inside the transcript panel, `voiceschanged` + `1200ms` fallback voice loading, clean cancel-and-restart fallback if Android Chrome `pause()`/`resume()` stalls, and actionable Android TTS setup instructions when no Tamil voice is installed.
 - **Per-Stop QR & Printable Card:** Added build-time inline SVG QR code directly on every `/places/{city}/{slug}/` stop page (with `PUBLIC_SITE_URL` warning when unset), plus new single-stop printable A4 card route `/qr/{city}/{slug}/` (`src/pages/qr/[city]/[slug].astro`). Preserved existing all-30 `/qr/` sheet.
 - **Extended `scripts/verify-qr.mjs`:** Validates all 30 `/qr/index.html` cards, all 30 embedded stop-page QR SVGs, and all 30 `/qr/{city}/{slug}/index.html` single-stop printable cards against `PUBLIC_SITE_URL`.
