@@ -12,7 +12,13 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
-## All-38-District Expansion — Wave 6 (Committed locally on main) — **38 / 38 COMPLETE**
+## V1.5 Release — All 38 Districts Live on Cloudflare Workers (`ffcc4c77-b453-45a6-afa1-85e190e82271`)
+- **Live URL:** `https://ula-tamil-nadu-guide.sec24ci016.workers.dev`
+- **Version ID:** **`ffcc4c77-b453-45a6-afa1-85e190e82271`** (deployed from `main` at `7db1536`, `574` assets uploaded).
+- **SW Cache Bump:** `public/sw.js` bumped `ula-shell-v2` → **`ula-shell-v3`** (old caches automatically pruned in `activate`).
+- **Live HTTP Smoke Check (`2026-12-30`):** All routes returned `200` with security & cache headers intact (`/`, `/itinerary/`, `/qr/`, `/qr/tiruvallur/`, `/districts/nilgiris/`, `/districts/erode/`, `/places/krishnagiri/krishnagiri-dam-park/`, `/qr/erode/bannari-amman-temple/`, `/places/erode/bannari-amman-temple/`, `/sw.js` containing `ula-shell-v3`, and `/manifest.webmanifest`).
+
+## All-38-District Expansion — Wave 6 (Committed `74055a5`) — **38 / 38 COMPLETE**
 - **Status:** Complete locally, verified (`validate:places`, `test:planner`, `check`, `build` with `PUBLIC_SITE_URL`, `verify:qr`), and committed locally on `main`.
 - **Final 38-district total:** **245 verified official stops across all 38 districts** (`138` with verified official coordinates; `107` with `coordinates: null`; `38/38` verified `.nic.in` tourism portals).
 - **New Wave 6 districts (34 stops total, all HTTP 200 `.nic.in` sources, `checked_date: 2026-12-30`):**
