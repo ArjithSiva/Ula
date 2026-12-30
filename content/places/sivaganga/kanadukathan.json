@@ -1,0 +1,26 @@
+{
+  "slug": "kanadukathan",
+  "city": "sivaganga",
+  "name_en": "Kanadukathan Chettinad Heritage Town",
+  "name_ta": "கானாடுகாத்தான் செட்டிநாடு பாரம்பரிய நகரம்",
+  "category": "heritage-hall",
+  "coordinates": null,
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Near Karaikudi in the heart of Chettinad, Kanadukathan is celebrated for its grand mansions featuring intricately carved temple-like entrances, traditional Chettinad cuisine, and ingenious street-level rainwater harvesting pits.",
+  "history_ta": "காரைக்குடிக்கு அருகிலுள்ள கானாடுகாத்தான், கோயில் வாயில்களைப் போன்ற நுட்பமான மரவேலைப்பாடுகள் கொண்ட செட்டிநாட்டு மாளிகைகளுக்கும், பாரம்பரிய உணவு வகைகளுக்கும், தெரு மழைநீர் சேகரிப்பு முறைக்கும் புகழ்பெற்றது.",
+  "source": "https://sivaganga.nic.in/tourism/places-of-interest/",
+  "best_time": "Morning walk or late afternoon.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Walkable heritage streetscape; respect private residences."
+  },
+  "verify_notes": "Sourced from official NIC /tourism/places-of-interest/. Coordinates and mansion interior visit access/fees — verify locally.",
+  "official_url": "https://sivaganga.nic.in/tourism/places-of-interest/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

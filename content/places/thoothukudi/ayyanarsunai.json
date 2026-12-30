@@ -1,0 +1,26 @@
+{
+  "slug": "ayyanarsunai",
+  "city": "thoothukudi",
+  "name_en": "Ayyanarsunai Natural Spring",
+  "name_ta": "அய்யனார்சுனை",
+  "category": "park",
+  "coordinates": null,
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Situated about 10 km from Tiruchendur, Ayyanarsunai is a tranquil excursion spot centred on a natural spring emerging beside a village deity shrine.",
+  "history_ta": "திருச்செந்தூரிலிருந்து சுமார் 10 கி.மீ. தொலைவில் உள்ள அய்யனார்சுனையில், இயற்கை நீரூற்றும் அதனருகே கிராமத் தெய்வக் கோயிலும் அமைந்துள்ளன.",
+  "source": "https://thoothukudi.nic.in/tourist-place/ayyanarsunai/",
+  "best_time": "Morning or evening.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Quiet local picnic and shrine visit."
+  },
+  "verify_notes": "Coordinates not provided on official NIC page (map pin: verify locally). Confirm access hours & fees locally.",
+  "official_url": "https://thoothukudi.nic.in/tourist-place/ayyanarsunai/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

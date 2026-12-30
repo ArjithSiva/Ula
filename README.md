@@ -1,6 +1,6 @@
 # Ula — Tamil Nadu Trip Wrapper & Heritage Planner
 
-Browse all **38 official Tamil Nadu districts** in one fast, offline-friendly wrapper—now with **188 official heritage stop guides across 26 districts** (plus **11 Planner-Ready districts** with ≥ 3 verified coordinates). **No accounts, no database, zero API keys.**
+Browse all **38 official Tamil Nadu districts** in one fast, offline-friendly wrapper—now with **211 official heritage stop guides across 32 districts** (plus **11 Planner-Ready districts** with ≥ 3 verified coordinates). **No accounts, no database, zero API keys.**
 
 > Historical reference: [`ULA_PLAN_v2.md`](./ULA_PLAN_v2.md) (kept untouched)  
 > Current status: **V1.3 — Live on Cloudflare Workers with Static Assets**  
@@ -8,7 +8,7 @@ Browse all **38 official Tamil Nadu districts** in one fast, offline-friendly wr
 
 ## Stack
 - **Framework:** Astro 5 (static output) + pure Preact + TypeScript
-- **Districts Layer (V1.3 + Waves 1–4):** 38 Zod-validated `content/districts/*.json` entries (`37` verified `/tourist-places/` subpaths + `1` root `sivaganga.nic.in`), regional homepage, and `/districts/{slug}/` pages. **188 verified official stops across 26 districts**.
+- **Districts Layer (V1.3 + Waves 1–5):** 38 Zod-validated `content/districts/*.json` entries (`38/38` verified tourism subpaths including `sivaganga.nic.in/tourism/tourism-places/`), regional homepage, and `/districts/{slug}/` pages. **211 verified official stops across 32 districts**.
 - **Mapping:** MapLibre GL JS (`^6.23.1`, lazy-loaded only on `/itinerary`, explicit v6 ES module worker URL) + **OpenFreeMap** (`liberty` light / `dark` dark styles; no API key required)
 - **Planner (V1.3):** Morning / Midday Indoor / Evening temple-break grouping, Starting-Point Override (Railway/Bus/Airport/Center, no GPS), feasibility & coverability badges, festival notes, Know Before You Go checklist, and optional on-demand zero-key **Open-Meteo** weather hint
 - **Voice Narration:** Zero-key browser-native `window.speechSynthesis` Listen Guide (`AudioGuide.tsx`) with Play/Pause/Resume/Stop, speed control (`ThemedSelect`), synced EN/TA visible transcript, Android pause/resume fallback, official source link, and clear Tamil-voice setup instructions when missing

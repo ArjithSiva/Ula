@@ -1,0 +1,26 @@
+{
+  "slug": "sankaranarayana-swamy-temple-sankarankovil",
+  "city": "tenkasi",
+  "name_en": "Arulmigu Sankaranarayana Swamy Temple, Sankarankovil",
+  "name_ta": "அருள்மிகு சங்கரநாராயண சுவாமி திருக்கோயில், சங்கரன்கோவில்",
+  "category": "temple",
+  "coordinates": null,
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Built in the 10th century AD, Sankarankovil enshrines Shiva and Vishnu united as Sankaranarayanar, symbolizing harmony between Saivism and Vaishnavism. Dawn sunlight enters the sanctum on the March and September equinoxes, and the ten-day Adi Tapasu festival in July is the temple’s grand annual event.",
+  "history_ta": "கி.பி. 10-ஆம் நூற்றாண்டில் கட்டப்பட்ட சங்கரன்கோவில் திருக்கோயில், சிவனும் விஷ்ணுவும் இணைந்த சங்கரநாராயணர் வடிவில் சைவ–வைணவ ஒற்றுமையைப் போற்றுகிறது. மார்ச் மற்றும் செப்டம்பர் சம இரவுப் பகல் நாட்களில் சூரிய ஒளி கருவறையில் விழும்; ஆடித் தபசு முக்கியத் திருவிழாவாகும்.",
+  "source": "https://tenkasi.nic.in/tourist-place/arulmigu-sankaranarayana-swamy-thirukkoil-sankarankovil/",
+  "best_time": "Morning or evening darshan.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Very crowded during the ten-day Adi Tapasu festival in July."
+  },
+  "verify_notes": "Coordinates not provided on official NIC page (map pin: verify locally). Confirm darshan hours & fees locally.",
+  "official_url": "https://tenkasi.nic.in/tourist-place/arulmigu-sankaranarayana-swamy-thirukkoil-sankarankovil/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

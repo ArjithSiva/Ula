@@ -1,0 +1,29 @@
+{
+  "slug": "vettangudi-bird-sanctuary",
+  "city": "sivaganga",
+  "name_en": "Vettangudi Bird Sanctuary",
+  "name_ta": "வேட்டங்குடி பறவைகள் சரணாலயம்",
+  "category": "park",
+  "coordinates": {
+    "lat": 10.1102,
+    "lng": 78.51
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Covering about 40 hectares across the Vettangudi, Periyakollukudi, and Chinna Kollukudi village tanks in Tiruppathur taluk, this sanctuary provides roosting and breeding habitat for winter migratory birds including grey herons, spoonbills, darters, white ibis, open-bill storks, painted storks, and ducks.",
+  "history_ta": "திருப்பத்தூர் வட்டத்தில் சுமார் 40 ஹெக்டேர் பரப்பளவில் வேட்டங்குடி, பெரியகொல்லுக்குடி, சின்னகொல்லுக்குடி கண்மாய்களை உள்ளடக்கிய இச்சரணாலயம், நவம்பர் முதல் பிப்ரவரி வரை வரும் குளிர்கால வலசைப் பறவைகளுக்குப் பாதுகாப்பான இனப்பெருக்கத் தளமாகும்.",
+  "source": "https://sivaganga.nic.in/tourist-place/vettangudi-bird-sanctuary/",
+  "best_time": "Early morning between November and February.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Peaceful nature reserve; carry binoculars."
+  },
+  "verify_notes": "Coordinates verified from official NIC Direction link (10.1102, 78.51). Confirm seasonal entry hours & fees locally.",
+  "official_url": "https://sivaganga.nic.in/tourist-place/vettangudi-bird-sanctuary/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

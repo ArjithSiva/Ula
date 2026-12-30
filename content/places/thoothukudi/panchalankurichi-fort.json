@@ -1,0 +1,29 @@
+{
+  "slug": "panchalankurichi-fort",
+  "city": "thoothukudi",
+  "name_en": "Panchalankurichi Memorial Fort",
+  "name_ta": "பாஞ்சாலங்குறிச்சி வீரபாண்டிய கட்டபொம்மன் கோட்டை",
+  "category": "fort",
+  "coordinates": {
+    "lat": 8.9321,
+    "lng": 78.0327
+  },
+  "visit_duration_minutes": 75,
+  "hours": "8:00 AM–1:00 PM & 2:00 PM–6:00 PM (all days; confirm locally)",
+  "entry_fee": "INR 2 (Adult), INR 1 (Child) — confirm locally",
+  "history_en": "Historic village 25 km from Thoothukudi associated with 18th-century freedom fighter Veerapandiya Kattabomman’s resistance against British rule. Built by the Tamil Nadu government in 1974, the memorial fort contains murals, the Sri Devi Jakkammal Temple, and protected remnants of the old fort.",
+  "history_ta": "தூத்துக்குடியிலிருந்து 25 கி.மீ. தொலைவிலுள்ள பாஞ்சாலங்குறிச்சி, ஆங்கிலேயர்களை எதிர்த்துப் போராடிய வீரபாண்டிய கட்டபொம்மன் வாழ்ந்த வரலாற்று ஊராகும். 1974-இல் தமிழக அரசு அமைத்த நினைவுக் கோட்டையில் ஓவியக் கூடம், ஸ்ரீ தேவி ஜக்கம்மாள் கோயில் மற்றும் பழைய கோட்டை எச்சங்கள் உள்ளன.",
+  "source": "https://thoothukudi.nic.in/tourist-place/panchalankurichi/",
+  "best_time": "Morning or late afternoon.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Busy during Kattabomman Festival (Jan 15 & May second week)."
+  },
+  "verify_notes": "Hours (8 AM–1 PM, 2 PM–6 PM) and entry fees (Rs.2 / Rs.1) noted on official NIC page — confirm current rates locally.",
+  "official_url": "https://thoothukudi.nic.in/tourist-place/panchalankurichi/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

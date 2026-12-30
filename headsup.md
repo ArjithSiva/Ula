@@ -12,7 +12,20 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
-## All-38-District Expansion — Wave 4 (Committed locally on main)
+## All-38-District Expansion — Wave 5 (Committed locally on main)
+- **Status:** Complete locally, verified (`validate:places`, `test:planner`, `check`, `build` with `PUBLIC_SITE_URL`, `verify:qr`), and committed locally on `main`. **Not pushed or deployed.**
+- **Total after Wave 5:** **211 verified official stops across 32 districts** (`114` with verified official coordinates; `97` with `coordinates: null`). All **38/38** district tourism portals verified (`sivaganga.json` upgraded to `https://sivaganga.nic.in/tourism/tourism-places/`, HTTP `200`).
+- **New Wave 5 districts (23 stops total, all HTTP 200 `.nic.in` sources, `checked_date: 2026-12-30`):**
+  - **`tirunelveli` (2 stops, 2 verified coords → Stop Guides):** `agasthiyar-falls-papanasam`, `manimuthar-dam-falls`.
+  - **`tenkasi` (4 stops, 0 coords → Stop Guides):** `thirumalaikumaraswamy-temple-panpozhi`, `sankaranarayana-swamy-temple-sankarankovil`, `kutraalanatha-swamy-temple-kutraalam`, `coutrallam-falls`.
+  - **`thoothukudi` (5 stops, 2 verified coords → Stop Guides):** `panchalankurichi-fort` (official hours & Rs.2/Rs.1 fee confirmed), `ettayapuram-bharathiyar-memorial` (verified coords); `ayyanarsunai`, `kazhugumalai-jain-temple`, `kulasekaranpattinam-mutharamman-temple` (`null`; last two from verified `/tourism/places-of-interest/`).
+  - **`virudhunagar` (3 stops, 0 coords → Stop Guides):** `ayyanar-falls-rajapalayam` (note: NIC pages list 10 km vs 14 km from Rajapalayam), `srivilliputhur-andal-temple`, `irukkankudi-mariamman-temple` (last two from verified `/tourism/holy-places/`).
+  - **`sivaganga` (5 stops, 2 verified coords → Stop Guides):** `vettangudi-bird-sanctuary`, `pillayarpatti-temple` (official hours `6:00 AM–1:00 PM & 4:00 PM–8:30 PM` confirmed on `/tourism/holy-places/`); `kanadukathan`, `chettinadu-palace`, `keezhadi-excavation` (`null`; *cross-district overlap: existing `/places/madurai/keezhadi-archaeological-site/` preserved so V1.4 QR routes never break*).
+  - **`karur` (4 stops, 2 verified coords → Stop Guides):** `sadasiva-brahmendral-adhistanam-nerur`, `ponnaniyar-dam` (verified coords); `kalyana-pasupatheswarar-temple`, `kalyana-venkataramana-swamy-temple-thanthonimalai` (`null`; last two from verified `/tourism/places-of-interest/`).
+- **Itinerary Planner Eligible (≥ 3 verified coords — 11 districts, unchanged):** `madurai` (15), `thanjavur` (15), `nilgiris` (13), `cuddalore` (12), `coimbatore` (11), `kanniyakumari` (6), `namakkal` (6), `pudukkottai` (6), `ramanathapuram` (6), `chennai` (3), `dindigul` (3).
+- **Verification:** `validate:places` passed (38 districts, 211 places, 114 with verified coords); `test:planner` passed; `astro check` 0 errors / 0 warnings; `pnpm build` built **498 pages** in 4.03s; `verify:qr` passed (32 district sheets, 211 embedded stop SVGs, 211 single-stop cards).
+
+## All-38-District Expansion — Wave 4 (Committed `6a029da`)
 - **Status:** Complete locally, verified (`validate:places`, `test:planner`, `check`, `build` with `PUBLIC_SITE_URL`, `verify:qr`), and committed locally on `main`. **Not pushed or deployed.**
 - **Total after Wave 4:** **188 verified official stops across 26 districts** (`106` with verified official coordinates; `82` with `coordinates: null`).
 - **New Wave 4 districts (26 stops total, all HTTP 200 `.nic.in` sources, `checked_date: 2026-12-30`):**

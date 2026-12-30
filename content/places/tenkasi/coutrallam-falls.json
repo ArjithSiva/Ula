@@ -1,0 +1,26 @@
+{
+  "slug": "coutrallam-falls",
+  "city": "tenkasi",
+  "name_en": "Courtallam Waterfalls",
+  "name_ta": "குற்றாலம் அருவிகள்",
+  "category": "park",
+  "coordinates": null,
+  "visit_duration_minutes": 150,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Nestled in the Western Ghats, Courtallam is famed as the “Spa of South India” for its herb-laden mountain cascades across seven falls: Main Falls (Peraruvi, ~60 m), Small Falls (Chitraruvi), Five Falls (Iyentharuvi), Tiger Falls (Puliyaruvi), Old Courtallam, Shenbagadevi Falls, and restricted Honey Falls (Thenaruvi).",
+  "history_ta": "மேற்குத் தொடர்ச்சி மலையில் அமைந்துள்ள குற்றாலம் “தென்னிந்தியாவின் ஸ்பா” என அழைக்கப்படுகிறது. பேரருவி (சுமார் 60 மீ.), சிற்றருவி, ஐந்தருவி, புலியருவி, பழைய குற்றாலம், செண்பகாதேவி அருவி மற்றும் பொதுமக்கள் செல்லத் தடை செய்யப்பட்ட தேனருவி ஆகிய ஏழு அருவிகள் இங்கு உள்ளன.",
+  "source": "https://tenkasi.nic.in/tourist-place/coutrallam/",
+  "best_time": "Early morning; peak flow during southwest monsoon season.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Very crowded during the June–September season and weekends."
+  },
+  "verify_notes": "Coordinates not provided on official NIC page (map pin: verify locally). Note: Thenaruvi (Honey Falls) is restricted for public safety. Confirm open falls locally.",
+  "official_url": "https://tenkasi.nic.in/tourist-place/coutrallam/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

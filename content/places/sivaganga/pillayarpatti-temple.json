@@ -1,0 +1,29 @@
+{
+  "slug": "pillayarpatti-temple",
+  "city": "sivaganga",
+  "name_en": "Pillayarpatti Karpaga Vinayagar Temple",
+  "name_ta": "பிள்ளையார்பட்டி கற்பக விநாயகர் கோயில்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 10.1205,
+    "lng": 78.6668
+  },
+  "visit_duration_minutes": 60,
+  "hours": "6:00 AM–1:00 PM & 4:00 PM–8:30 PM",
+  "entry_fee": "verify locally",
+  "history_en": "One of Tamil Nadu’s oldest rock-cut cave temples, located 12 km from Karaikudi on the Thirupathur–Karaikudi highway. Its six-foot presiding deity, Karpaga Vinayagar, is uniquely carved in valampuri posture with two hands, supported by over 15 ancient inscriptions.",
+  "history_ta": "காரைக்குடியிலிருந்து 12 கி.மீ. தொலைவில் அமைந்துள்ள தமிழகத்தின் மிகப் பழமையான குடைவரைக் கோயில்களில் ஒன்றாகும். ஆறு அடி உயரக் கற்பக விநாயகர் இரு கரங்களுடன் வலம்புரித் திருக்கோலத்தில் அருள்பாலிக்கிறார்; 15-க்கும் மேற்பட்ட கல்வெட்டுகள் இங்கு உள்ளன.",
+  "source": "https://sivaganga.nic.in/tourist-place/pillayarpatti-temple/",
+  "best_time": "Morning or evening darshan.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Very busy during Vinayagar Chathurthi (10-day festival) and monthly Sankata Hara Chathurthi."
+  },
+  "verify_notes": "Hours (6 AM–1 PM, 4 PM–8:30 PM) confirmed from official sivaganga.nic.in/tourism/holy-places/. Special darshan/abhishekam fees — verify locally.",
+  "official_url": "https://sivaganga.nic.in/tourist-place/pillayarpatti-temple/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

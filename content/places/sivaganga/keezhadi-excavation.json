@@ -1,0 +1,26 @@
+{
+  "slug": "keezhadi-excavation",
+  "city": "sivaganga",
+  "name_en": "Keezhadi Excavation Site",
+  "name_ta": "கீழடி அகழாய்வுத் தளம்",
+  "category": "museum",
+  "coordinates": null,
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located at Pallichanthai Thidal in Sivaganga district along the Vaigai River valley, Keezhadi was selected following ASI surveys of 293 valley sites in 2013–14. Excavations revealed artefacts pointing to an ancient Sangam-age urban settlement, with charcoal radiocarbon dating establishing dates from 200 BCE.",
+  "history_ta": "வைகை நதிக்கரையில் சிவகங்கை மாவட்டத்தின் கீழடியில் உள்ள பள்ளிச்சந்தை திடலில் 2013–14 முதல் நடத்தப்பட்ட அகழாய்வுகள், சங்க கால நகர நாகரிகத்தின் சான்றுகளை வெளிப்படுத்தின. கரிமத் துண்டுகளின் காலக்கணிப்பு கி.மு. 200 எனக் காட்டியது.",
+  "source": "https://sivaganga.nic.in/tourism/keezhadi-excavation/",
+  "best_time": "Midday indoor visit paired with nearby Madurai stops.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular educational destination for families and students."
+  },
+  "verify_notes": "Cross-district listing: existing /places/madurai/keezhadi-archaeological-site/ is preserved so V1.4 QR routes never break. Confirm museum/site hours & fees locally.",
+  "official_url": "https://sivaganga.nic.in/tourism/keezhadi-excavation/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

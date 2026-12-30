@@ -1,0 +1,29 @@
+{
+  "slug": "ponnaniyar-dam",
+  "city": "karur",
+  "name_en": "Ponnaniyar Dam",
+  "name_ta": "பொன்னனியார் அணை",
+  "category": "park",
+  "coordinates": {
+    "lat": 10.580155,
+    "lng": 78.256589
+  },
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Tucked near Pooncholai village in the Kadavoor hill region at the foot of Semmalai about 63 km from Karur via SH 199, Ponnaniyar Dam is an irrigation reservoir and quiet picnic spot maintained by the Public Works Department.",
+  "history_ta": "கரூரிலிருந்து சுமார் 63 கி.மீ. தொலைவில் கடவூர் மலைப்பகுதியின் செம்மலை அடிவாரத்திலுள்ள பூஞ்சோலை கிராமத்திற்கு அருகே பொன்னனியார் அணை அமைந்துள்ளது. பொதுப்பணித் துறையால் பராமரிக்கப்படும் பாசன மற்றும் சுற்றுலா இடமாகும்.",
+  "source": "https://karur.nic.in/tourist-place/ponnaniyar-dam/",
+  "best_time": "Morning or late afternoon.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Scenic hill-base reservoir away from town traffic."
+  },
+  "verify_notes": "Coordinates verified from official NIC Direction link (10.580155, 78.256589). Confirm hours & fees locally.",
+  "official_url": "https://karur.nic.in/tourist-place/ponnaniyar-dam/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

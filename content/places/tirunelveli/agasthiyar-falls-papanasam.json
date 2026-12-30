@@ -1,0 +1,29 @@
+{
+  "slug": "agasthiyar-falls-papanasam",
+  "city": "tirunelveli",
+  "name_en": "Agasthiyar Falls, Papanasam",
+  "name_ta": "அகத்தியர் அருவி, பாபநாசம்",
+  "category": "park",
+  "coordinates": {
+    "lat": 8.7041,
+    "lng": 77.3636
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Where the Thamirabarani River descends to the plains at Papanasam, legend holds that Sage Agastya prayed for a vision of Shiva and Parvathi’s divine wedding. The nearby Papanasanathar Temple and perennial Agasthiyar Falls draw pilgrims and nature visitors year-round.",
+  "history_ta": "தாமிரபரணி ஆறு சமவெளிக்கு இறங்கும் பாபநாசத்தில், சிவபெருமான்–பார்வதி திருமணக் காட்சியை அகத்திய முனிவர் வேண்டித் தரிசித்ததாகப் புராணக் கதை கூறுகிறது. அருகிலுள்ள பாபநாசநாதர் கோயிலும் அகத்தியர் அருவியும் முக்கிய யாத்திரைத் தலமாகும்.",
+  "source": "https://tirunelveli.nic.in/tourist-place/agasthiyar-falls-papanasam/",
+  "best_time": "Morning visit; avoid peak monsoon currents.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busiest on weekends and festival bathing days."
+  },
+  "verify_notes": "Hours, Forest/entry fees, and seasonal water safety restrictions — verify locally.",
+  "official_url": "https://tirunelveli.nic.in/tourist-place/agasthiyar-falls-papanasam/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

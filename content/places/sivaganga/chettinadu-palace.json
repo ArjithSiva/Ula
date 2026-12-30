@@ -1,0 +1,26 @@
+{
+  "slug": "chettinadu-palace",
+  "city": "sivaganga",
+  "name_en": "Chettinadu Palace",
+  "name_ta": "செட்டிநாடு அரண்மனை",
+  "category": "palace",
+  "coordinates": null,
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located about 10 km from Karaikudi alongside the grand Chettinad houses of Pallathur, Athangudi, and Kothamangalam, Chettinadu Palace stands as a prominent architectural landmark of the Chettinad region.",
+  "history_ta": "காரைக்குடியிலிருந்து சுமார் 10 கி.மீ. தொலைவில் பள்ளத்தூர், ஆத்தங்குடி மற்றும் கொத்தமங்கலம் மாளிகைப் பகுதிகளோடு அமைந்துள்ள செட்டிநாடு அரண்மனை, இப்பகுதியின் சிறந்த கட்டிடக்கலைச் சின்னமாகும்.",
+  "source": "https://sivaganga.nic.in/tourism/places-of-interest/",
+  "best_time": "Morning or late afternoon.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Note: private heritage property — check public entry locally."
+  },
+  "verify_notes": "Sourced from official NIC /tourism/places-of-interest/. Coordinates, public access hours & fees — verify locally.",
+  "official_url": "https://sivaganga.nic.in/tourism/places-of-interest/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "srivilliputhur-andal-temple",
+  "city": "virudhunagar",
+  "name_en": "Srivilliputhur Andal Temple",
+  "name_ta": "ஸ்ரீவில்லிபுத்தூர் ஆண்டாள் கோயில்",
+  "category": "temple",
+  "coordinates": null,
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Dedicated to the Vaishnavite saint-poetess Sri Andal and Lord Vadapathrasayee, Srivilliputhur Temple is renowned for its towering 192-foot, 12-storey rajagopuram and centuries-old nine-wheeled wooden temple car, with major additions attributed to Thirumalai Nayak of Madurai.",
+  "history_ta": "வைணவப் பெண் ஆழ்வார் ஸ்ரீ ஆண்டாள் மற்றும் வடபத்ரசாயிப் பெருமாளுக்கு அர்ப்பணிக்கப்பட்ட ஸ்ரீவில்லிபுத்தூர் கோயில், 192 அடி உயரமும் 12 நிலைகளும் கொண்ட ராஜகோபுரத்திற்கும், ஒன்பது சக்கரங்களைக் கொண்ட பழமையான மரத் தேருக்கும் புகழ்பெற்றது.",
+  "source": "https://virudhunagar.nic.in/tourism/holy-places/",
+  "best_time": "Morning or evening darshan.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Especially busy on Fridays, Margazhi, and Adi Pooram festival."
+  },
+  "verify_notes": "Sourced from official NIC /tourism/holy-places/. Coordinates, darshan hours & special entry fees — verify locally.",
+  "official_url": "https://virudhunagar.nic.in/tourism/holy-places/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

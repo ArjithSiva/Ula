@@ -1,0 +1,26 @@
+{
+  "slug": "kulasekaranpattinam-mutharamman-temple",
+  "city": "thoothukudi",
+  "name_en": "Kulasekaranpattinam Mutharamman Temple",
+  "name_ta": "குலசேகரன்பட்டினம் முத்தாரம்மன் கோயில்",
+  "category": "temple",
+  "coordinates": null,
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Standing near the Bay of Bengal shore 20 km south of Tiruchendur, the Mutharamman Temple is celebrated across Tamil Nadu for its grand annual Dasara festival each October, drawing folk-dance performers and devotees.",
+  "history_ta": "திருச்செந்தூரிலிருந்து 20 கி.மீ. தொலைவில் வங்காள விரிகுடா கடற்கரையருகே அமைந்துள்ள முத்தாரம்மன் கோயில், அக்டோபர் மாதத் தசராத் திருவிழா மற்றும் நாட்டுப்புறக் கலை நிகழ்ச்சிகளுக்கு மிகவும் புகழ்பெற்றது.",
+  "source": "https://thoothukudi.nic.in/tourism/places-of-interest/",
+  "best_time": "Morning or evening darshan.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Extremely crowded during the October Dasara festival."
+  },
+  "verify_notes": "Sourced from official NIC /tourism/places-of-interest/ (no dedicated /tourist-place/ page). Coordinates, hours & fees — verify locally.",
+  "official_url": "https://thoothukudi.nic.in/tourism/places-of-interest/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

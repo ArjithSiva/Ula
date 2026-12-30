@@ -1,0 +1,26 @@
+{
+  "slug": "ayyanar-falls-rajapalayam",
+  "city": "virudhunagar",
+  "name_en": "Ayyanar Falls, Rajapalayam",
+  "name_ta": "அய்யனார் அருவி, இராஜபாளையம்",
+  "category": "park",
+  "coordinates": null,
+  "visit_duration_minutes": 120,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located 10–14 km west of Rajapalayam on the eastern slopes of the Western Ghats, Ayyanar Falls is a monsoon-fed woodland cascade beside a small forest Ayyanar shrine. The surrounding protected forest is home to the grizzled giant squirrel and Nilgiri tahr (varaiyadu).",
+  "history_ta": "இராஜபாளையத்திற்கு மேற்கே மேற்குத் தொடர்ச்சி மலையின் கிழக்குச் சரிவில் அமைந்துள்ள அய்யனார் அருவி, மழைக்காலத்தில் நீர்வளம் பெறும் வனப்பகுதி அருவியாகும். அருகே சிறிய அய்யனார் கோயிலும், பாதுகாக்கப்பட்ட வன உயிரினங்களும் உள்ளன.",
+  "source": "https://virudhunagar.nic.in/tourist-place/ayyanar-falls-rajapalayam/",
+  "best_time": "Morning; confirm seasonal flow and forest access.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Higher turnout on weekends after monsoon rains."
+  },
+  "verify_notes": "Coordinates not provided on official NIC page (map pin: verify locally). Forest Department permission may be required for upper treks; note NIC pages list 10 km vs 14 km from Rajapalayam.",
+  "official_url": "https://virudhunagar.nic.in/tourist-place/ayyanar-falls-rajapalayam/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

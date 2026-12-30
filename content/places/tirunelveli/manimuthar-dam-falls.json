@@ -1,0 +1,29 @@
+{
+  "slug": "manimuthar-dam-falls",
+  "city": "tirunelveli",
+  "name_en": "Manimuthar Dam & Falls",
+  "name_ta": "மணிமுத்தாறு அணை மற்றும் அருவி",
+  "category": "park",
+  "coordinates": {
+    "lat": 8.68154,
+    "lng": 77.38045
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Set at the foothills of the Podhigai Hills about 20 km from Papanasam, Manimuthar Dam spans a major tributary of the Thamirabarani River originating in the Western Ghats. A scenic waterfall lies a few kilometres above the dam.",
+  "history_ta": "பாபநாசத்திலிருந்து சுமார் 20 கி.மீ. தொலைவில் பொதிகை மலை அடிவாரத்தில் மணிமுத்தாறு அணை அமைந்துள்ளது. மேற்குத் தொடர்ச்சி மலையில் உருவாகும் தாமிரபரணியின் முக்கியத் துணை நதியான மணிமுத்தாற்றில் இந்த அணையும் அருவியும் உள்ளன.",
+  "source": "https://tirunelveli.nic.in/tourist-place/manimuthar-dam-falls/",
+  "best_time": "Morning or late afternoon for clear hill views.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular picnic spot on weekends and holidays."
+  },
+  "verify_notes": "Dam park hours, bathing access, and entry fees — verify locally.",
+  "official_url": "https://tirunelveli.nic.in/tourist-place/manimuthar-dam-falls/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}
