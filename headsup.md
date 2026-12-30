@@ -12,7 +12,20 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
-## All-38-District Expansion — Wave 3 (Local — Awaiting Approval)
+## All-38-District Expansion — Wave 4 (Committed locally on main)
+- **Status:** Complete locally, verified (`validate:places`, `test:planner`, `check`, `build` with `PUBLIC_SITE_URL`, `verify:qr`), and committed locally on `main`. **Not pushed or deployed.**
+- **Total after Wave 4:** **188 verified official stops across 26 districts** (`106` with verified official coordinates; `82` with `coordinates: null`).
+- **New Wave 4 districts (26 stops total, all HTTP 200 `.nic.in` sources, `checked_date: 2026-12-30`):**
+  - **`pudukkottai` (13 stops across 2 pages, 6 verified coords → Planner Eligible!):** `sittanavasal`, `avudaiyarkoil`, `kudimiyanmalai`, `thirumayam-fort`, `government-museum-pudukkottai`, `thirugokarnam-temple` (verified coords; Museum & Thirugokarnam genuinely share official NIC pin `10.388981, 78.799678`, cross-noted in both `verify_notes`; fixed Thirugokarnam canonical URL from 404 `/thirugokarnam-temple/` to HTTP 200 `/thirugokarnam/`); `kattubhava-pallivasal`, `avur-church`, `viralimalai-murugan-temple`, `kodumbalur`, `kunnandar-koil`, `malaiyadipatti`, `narthamalai` (`null`).
+  - **`ariyalur` (2 stops, 2 verified coords → Stop Guides):** `karaivetti-bird-sanctuary`, `gangaikonda-cholapuram` *(cross-district overlap: existing `/places/thanjavur/gangaikonda-cholapuram/` preserved so V1.4 QR sheets never break)*.
+  - **`mayiladuthurai` (3 stops, 0 coords → Stop Guides):** `kambar-mani-mandapam`, `poompuhar`, `tharangambadi`.
+  - **`nagapattinam` (1 stop, 0 coords → Stop Guides):** `velankanni-basilica`.
+  - **`tiruvarur` (3 stops, 1 DMS coord → Stop Guides):** `udayamarthandapuram-bird-sanctuary` (`10.4497, 79.4661` from official DMS text `10°26′59″N 79°27′58″E`); `vaduvoor-bird-sanctuary`, `muthupettai-mangrove-forest` (`null`).
+  - **`perambalur` (4 stops, 2 verified coords → Stop Guides):** `sattanur-fossil-wood-park`, `ranjankudi-fort` (verified coords); `siruvachur-mathura-kaliamman-temple`, `chettikulam-ekambareswarar-temple` (`null`).
+- **Itinerary Planner Eligible (≥ 3 verified coords — 11 districts):** `madurai` (15), `thanjavur` (15), `nilgiris` (13), `cuddalore` (12), `coimbatore` (11), `kanniyakumari` (6), `namakkal` (6), `pudukkottai` (6), `ramanathapuram` (6), `chennai` (3), `dindigul` (3).
+- **Verification:** `validate:places` passed (38 districts, 188 places, 106 with verified coords); `test:planner` passed; `astro check` 0 errors / 0 warnings; `pnpm build` built **446 pages**; `verify:qr` passed (26 district sheets, 188 embedded stop SVGs, 188 single-stop cards).
+
+## All-38-District Expansion — Wave 3 (Committed `9c020b5`)
 - **Status:** Complete locally and verified (`validate:places`, `test:planner`, `check`, `build` with `PUBLIC_SITE_URL`, `verify:qr`). **Not committed, pushed, or deployed.**
 - **Total after Wave 3:** **162 verified official stops across 20 districts** (`95` with verified official coordinates; `67` with `coordinates: null`).
 - **New Wave 3 districts (51 stops total, all HTTP 200 `.nic.in` sources, `checked_date: 2026-12-30`):**

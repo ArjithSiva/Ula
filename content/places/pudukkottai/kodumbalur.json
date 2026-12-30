@@ -1,0 +1,26 @@
+{
+  "slug": "kodumbalur",
+  "city": "pudukkottai",
+  "name_en": "Kodumbalur (Moovar Koil)",
+  "name_ta": "கொடும்பாளூர் (மூவர் கோயில்)",
+  "category": "temple",
+  "coordinates": null,
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Mentioned in the Tamil epic Silappathikaram, Kodumbalur lies 40 km from Pudukkottai and 35 km from Tiruchirappalli and is celebrated for its early Chola/Irukkuvel archaeological temple remains.",
+  "history_ta": "சிலப்பதிகாரக் காப்பியத்தில் குறிப்பிடப்படும் கொடும்பாளூர், புதுக்கோட்டையிலிருந்து 40 கி.மீ. தொலைவில் அமைந்துள்ளது. பழமையான கோயில் தொல்லியல் சின்னங்கள் இங்கு உள்ளன.",
+  "source": "https://pudukkottai.nic.in/tourist-place/kodumbaloor/",
+  "best_time": "Morning or late afternoon.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Quiet ASI heritage site."
+  },
+  "verify_notes": "Map coordinates, opening hours, and fees — verify locally.",
+  "official_url": "https://pudukkottai.nic.in/tourist-place/kodumbaloor/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "thirugokarnam-temple",
+  "city": "pudukkottai",
+  "name_en": "Thirugokarnam Gokarneswarar Temple",
+  "name_ta": "திருக்கோகர்ணம் கோகர்ணேஸ்வரர் கோயில்",
+  "category": "hill-heritage",
+  "coordinates": {
+    "lat": 10.388981,
+    "lng": 78.799678
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A rock-cut cave temple in the heart of Pudukkottai attributed to Mahendravarman Pallava, dedicated to Gokarneswarar (Shiva) and Brahadambal.",
+  "history_ta": "புதுக்கோட்டை நகரின் மையத்தில் மகேந்திரவர்ம பல்லவனால் அமைக்கப்பட்டதாகக் கருதப்படும் திருக்கோகர்ணம் குடைவரைக் கோயில், கோகர்ணேஸ்வரர் மற்றும் பிரகதாம்பாளுக்கு அர்ப்பணிக்கப்பட்டுள்ளது.",
+  "source": "https://pudukkottai.nic.in/tourist-place/thirugokarnam/",
+  "best_time": "Morning or evening darshan.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Easy in-town visit next to the museum."
+  },
+  "verify_notes": "Note: official NIC page shares pin (10.388981, 78.799678) with adjacent Pudukkottai Museum. Confirm hours & fees locally.",
+  "official_url": "https://pudukkottai.nic.in/tourist-place/thirugokarnam/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

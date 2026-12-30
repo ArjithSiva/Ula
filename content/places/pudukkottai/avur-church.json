@@ -1,0 +1,26 @@
+{
+  "slug": "avur-church",
+  "city": "pudukkottai",
+  "name_en": "Avur Church",
+  "name_ta": "ஆவூர் தேவாலயம்",
+  "category": "church",
+  "coordinates": null,
+  "visit_duration_minutes": 45,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Situated 42 km from Pudukkottai and 20 km from Tiruchirappalli, Avur preserves a historic Roman Catholic church built in 1747 AD.",
+  "history_ta": "புதுக்கோட்டையிலிருந்து 42 கி.மீ. மற்றும் திருச்சியிலிருந்து 20 கி.மீ. தொலைவில் அமைந்துள்ள ஆவூரில், கி.பி. 1747 இல் கட்டப்பட்ட பழமையான ரோமன் கத்தோலிக்க தேவாலயம் உள்ளது.",
+  "source": "https://pudukkottai.nic.in/tourist-place/avur-chruch/",
+  "best_time": "Morning or late afternoon.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Quiet on weekdays; busier on Sundays."
+  },
+  "verify_notes": "Map coordinates and service timings — verify locally.",
+  "official_url": "https://pudukkottai.nic.in/tourist-place/avur-chruch/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

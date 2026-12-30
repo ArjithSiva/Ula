@@ -1,0 +1,26 @@
+{
+  "slug": "muthupettai-mangrove-forest",
+  "city": "tiruvarur",
+  "name_en": "Muthupettai Mangrove Forest",
+  "name_ta": "முத்துப்பேட்டை அலையாத்திக் காடு",
+  "category": "park",
+  "coordinates": null,
+  "visit_duration_minutes": 150,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "An evergreen coastal mangrove forest spanning 120 sq km across the marshlands of Muthupet in Tiruvarur district.",
+  "history_ta": "திருவாரூர் மாவட்டம் முத்துப்பேட்டை சதுப்புநிலப் பகுதியில் சுமார் 120 ச.கி.மீ. பரப்பளவில் பசுமையாகப் பரவியுள்ள அலையாத்திக் காடாகும்.",
+  "source": "https://tiruvarur.nic.in/tourist-place/muthupettai-mangrove-forest/",
+  "best_time": "Early morning boat ride.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier on weekends and holidays."
+  },
+  "verify_notes": "Map coordinates, boating timings, and forest entry fees — verify locally.",
+  "official_url": "https://tiruvarur.nic.in/tourist-place/muthupettai-mangrove-forest/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

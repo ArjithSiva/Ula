@@ -1,0 +1,26 @@
+{
+  "slug": "narthamalai",
+  "city": "pudukkottai",
+  "name_en": "Narthamalai",
+  "name_ta": "நார்த்தாமலை",
+  "category": "hill-heritage",
+  "coordinates": null,
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located 17 km from Pudukkottai, Narthamalai served as the headquarters of the Mutharaiyar chieftains and preserves early circular stone temple architecture.",
+  "history_ta": "புதுக்கோட்டையிலிருந்து 17 கி.மீ. தொலைவில் அமைந்துள்ள நார்த்தாமலை முத்தரையர் தலைநகராக விளங்கியதோடு, பழமையான கற்கோயில் கட்டடக்கலைச் சின்னங்களைப் பாதுகாக்கிறது.",
+  "source": "https://pudukkottai.nic.in/tourist-place/narthamalai/",
+  "best_time": "Early morning or late afternoon climb.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Peaceful hill heritage site."
+  },
+  "verify_notes": "Map coordinates, opening hours, and fees — verify locally.",
+  "official_url": "https://pudukkottai.nic.in/tourist-place/narthamalai/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

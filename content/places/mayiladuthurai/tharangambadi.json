@@ -1,0 +1,26 @@
+{
+  "slug": "tharangambadi",
+  "city": "mayiladuthurai",
+  "name_en": "Tharangambadi (Tranquebar)",
+  "name_ta": "தரங்கம்பாடி",
+  "category": "fort",
+  "coordinates": null,
+  "visit_duration_minutes": 120,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A historic coastal town along the Bay of Bengal in Mayiladuthurai district famed for its preserved Danish colonial architecture and Fort Dansborg.",
+  "history_ta": "மயிலாடுதுறை மாவட்டக் கடற்கரையோரம் அமைந்துள்ள தரங்கம்பாடி, டேனிஷ் காலத்துக் கட்டிடக்கலை மற்றும் கடற்கரைக் கோட்டைக்காகப் புகழ்பெற்ற வரலாற்று நகரமாகும்.",
+  "source": "https://mayiladuthurai.nic.in/tourist-place/tharangambadi/",
+  "best_time": "Morning or late afternoon walk along the seafront.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Relaxed coastal heritage town."
+  },
+  "verify_notes": "Map coordinates, Fort Dansborg museum hours, and entry fee — verify locally.",
+  "official_url": "https://mayiladuthurai.nic.in/tourist-place/tharangambadi/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "vaduvoor-bird-sanctuary",
+  "city": "tiruvarur",
+  "name_en": "Vaduvoor Bird Sanctuary",
+  "name_ta": "வடுவூர் பறவைகள் சரணாலயம்",
+  "category": "park",
+  "coordinates": null,
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Created in 1999 around Vaduvoor Lake (25 km from Thanjavur and 30 km from Tiruvarur), this sanctuary hosts more than 40 species of migratory and resident water birds.",
+  "history_ta": "1999 ஆம் ஆண்டு வடுவூர் ஏரியைச் சுற்றி உருவாக்கப்பட்ட இச்சரணாலயம், தஞ்சாவூரிலிருந்து 25 கி.மீ. மற்றும் திருவாரூரிலிருந்து 30 கி.மீ. தொலைவில் அமைந்து 40-க்கும் மேற்பட்ட பறவை இனங்களைக் கொண்டுள்ளது.",
+  "source": "https://tiruvarur.nic.in/tourist-place/vaduvoor-birds-sanctuary/",
+  "best_time": "Early morning during winter migratory season.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Peaceful birdwatching lake."
+  },
+  "verify_notes": "Map coordinates, opening hours, and entry fee — verify locally.",
+  "official_url": "https://tiruvarur.nic.in/tourist-place/vaduvoor-birds-sanctuary/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

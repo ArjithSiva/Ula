@@ -1,0 +1,29 @@
+{
+  "slug": "thirumayam-fort",
+  "city": "pudukkottai",
+  "name_en": "Thirumayam Fort",
+  "name_ta": "திருமயம் கோட்டை",
+  "category": "fort",
+  "coordinates": {
+    "lat": 10.247597,
+    "lng": 78.751392
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A historic rock fortress in Pudukkottai district preserving defensive stone ramparts, cannons, and sweeping views across the surrounding plains.",
+  "history_ta": "புதுக்கோட்டை மாவட்டத்தில் அமைந்துள்ள திருமயம் கோட்டை, வரலாற்றுக் கல் அரண்கள் மற்றும் மலைமீது பரந்த காட்சிகளைக் கொண்ட முக்கியக் கோட்டையாகும்.",
+  "source": "https://pudukkottai.nic.in/tourist-place/thirumayam-fort/",
+  "best_time": "Early morning or late afternoon climb.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular weekend landmark."
+  },
+  "verify_notes": "Opening hours and ASI entry fee — verify locally.",
+  "official_url": "https://pudukkottai.nic.in/tourist-place/thirumayam-fort/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "ranjankudi-fort",
+  "city": "perambalur",
+  "name_en": "Ranjankudi Fort",
+  "name_ta": "ரஞ்சன்குடி கோட்டை",
+  "category": "fort",
+  "coordinates": {
+    "lat": 11.347103,
+    "lng": 78.939371
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A 17th-century fortress located about 22 km north of Perambalur town, preserving massive stone bastions, ramparts, and historic fortifications.",
+  "history_ta": "பெரம்பலூர் நகருக்கு வடக்கே சுமார் 22 கி.மீ. தொலைவில் அமைந்துள்ள 17 ஆம் நூற்றாண்டு ரஞ்சன்குடி கோட்டை, உறுதியான கல் அரண்கள் மற்றும் வரலாற்றுச் சிறப்புமிக்க கோட்டைச் சுவர்களைக் கொண்டுள்ளது.",
+  "source": "https://perambalur.nic.in/tourist-place/ranjankudi-fort/",
+  "best_time": "Early morning or late afternoon climb.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Calm historic fort."
+  },
+  "verify_notes": "Opening hours and entry fee — verify locally.",
+  "official_url": "https://perambalur.nic.in/tourist-place/ranjankudi-fort/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

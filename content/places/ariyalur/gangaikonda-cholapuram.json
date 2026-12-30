@@ -1,0 +1,29 @@
+{
+  "slug": "gangaikonda-cholapuram",
+  "city": "ariyalur",
+  "name_en": "Gangaikonda Cholapuram Temple",
+  "name_ta": "கங்கைகொண்ட சோழபுரம் பிரகதீஸ்வரர் கோயில்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 11.206341,
+    "lng": 79.449068
+  },
+  "visit_duration_minutes": 120,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Built during the reign of Chola emperor Rajendra I, Gangaikondacholisvarar Temple is the monumental landmark of Ariyalur district and part of the Great Living Chola Temples heritage. (Cross-listed under Thanjavur for existing QR routes.)",
+  "history_ta": "முதலாம் இராஜேந்திர சோழன் ஆட்சிக் காலத்தில் கட்டப்பட்ட கங்கைகொண்ட சோழபுரம் கோயில், அரியலூர் மாவட்டத்தின் மிகப் புகழ்பெற்ற சோழர் காலக் கட்டிடக்கலைச் சின்னமாகும்.",
+  "source": "https://ariyalur.nic.in/tourist-place/gangaikonda-cholapuram/",
+  "best_time": "Early morning or late afternoon for cooler granite courtyards.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier on weekends and Pradosham."
+  },
+  "verify_notes": "Cross-district note: also present under /places/thanjavur/gangaikonda-cholapuram/ to keep V1.4 QR sheets intact. Hours & fees — verify locally.",
+  "official_url": "https://ariyalur.nic.in/tourist-place/gangaikonda-cholapuram/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

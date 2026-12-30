@@ -1,0 +1,29 @@
+{
+  "slug": "government-museum-pudukkottai",
+  "city": "pudukkottai",
+  "name_en": "Government Museum, Pudukkottai",
+  "name_ta": "அரசு அருங்காட்சியகம், புதுக்கோட்டை",
+  "category": "museum",
+  "coordinates": {
+    "lat": 10.388981,
+    "lng": 78.799678
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Initiated in 1910 AD, the Pudukkottai Museum houses collections spanning history, geology, zoology, archaeology, anthropology, and temple sculptures.",
+  "history_ta": "கி.பி. 1910 இல் தொடங்கப்பட்ட புதுக்கோட்டை அரசு அருங்காட்சியகம், வரலாறு, புவியியல், விலங்கியல், தொல்லியல், மானுடவியல் மற்றும் சிற்பச் சேகரிப்புகளைக் கொண்டுள்ளது.",
+  "source": "https://pudukkottai.nic.in/tourist-place/museum/",
+  "best_time": "Midday indoor visit.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Calm educational museum."
+  },
+  "verify_notes": "Official NIC page shares pin (10.388981, 78.799678) with adjacent Thirugokarnam Temple. Opening hours, weekly holiday, and ticket fee — verify locally.",
+  "official_url": "https://pudukkottai.nic.in/tourist-place/museum/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

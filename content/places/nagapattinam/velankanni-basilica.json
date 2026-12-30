@@ -1,0 +1,26 @@
+{
+  "slug": "velankanni-basilica",
+  "city": "nagapattinam",
+  "name_en": "Basilica of Our Lady of Good Health, Velankanni",
+  "name_ta": "வேளாங்கண்ணி ஆரோக்கிய அன்னை பேராலயம்",
+  "category": "church",
+  "coordinates": null,
+  "visit_duration_minutes": 120,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located on the Bay of Bengal shore in Nagapattinam district, the Basilica of Our Lady of Health at Velankanni draws pilgrims from across the world and across faiths.",
+  "history_ta": "நாகப்பட்டினம் மாவட்டத்தின் வங்காள விரிகுடா கடற்கரையில் அமைந்துள்ள வேளாங்கண்ணி ஆரோக்கிய அன்னை பேராலயம், உலகம் முழுவதிலுமிருந்தும் பல்வேறு சமயத்தினரையும் ஈர்க்கும் புனிதத் தலமாகும்.",
+  "source": "https://nagapattinam.nic.in/tourist-place/velankanni/",
+  "best_time": "Early morning or evening; expect heavy crowds during the annual August–September feast.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Major international pilgrimage shrine."
+  },
+  "verify_notes": "Map coordinates and mass/visiting schedules — verify locally.",
+  "official_url": "https://nagapattinam.nic.in/tourist-place/velankanni/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

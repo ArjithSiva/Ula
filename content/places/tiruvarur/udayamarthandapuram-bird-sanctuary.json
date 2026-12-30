@@ -1,0 +1,29 @@
+{
+  "slug": "udayamarthandapuram-bird-sanctuary",
+  "city": "tiruvarur",
+  "name_en": "Udayamarthandapuram Bird Sanctuary",
+  "name_ta": "உதயமார்த்தாண்டபுரம் பறவைகள் சரணாலயம்",
+  "category": "park",
+  "coordinates": {
+    "lat": 10.4497,
+    "lng": 79.4661
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Declared a protected area in December 1999 in Tiruvarur district, Udayamarthandapuram Bird Sanctuary shelters a rich variety of wetland birds. The official district page lists its position as 10°26′59″N 79°27′58″E.",
+  "history_ta": "டிசம்பர் 1999 இல் பாதுகாக்கப்பட்ட பகுதியாக அறிவிக்கப்பட்ட உதயமார்த்தாண்டபுரம் பறவைகள் சரணாலயம், திருவாரூர் மாவட்டத்தின் முக்கிய நீர்ப்பறவைக் காப்பகமாகும்.",
+  "source": "https://tiruvarur.nic.in/tourist-place/udayamarthandapuram-birds-sanctuary/",
+  "best_time": "Early morning during winter migratory season.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Quiet protected wetland."
+  },
+  "verify_notes": "Coordinates verified from official DMS text (10°26′59″N 79°27′58″E). Hours & entry fee — verify locally.",
+  "official_url": "https://tiruvarur.nic.in/tourist-place/udayamarthandapuram-birds-sanctuary/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "kudimiyanmalai",
+  "city": "pudukkottai",
+  "name_en": "Kudimiyanmalai",
+  "name_ta": "குடுமியான்மலை",
+  "category": "hill-heritage",
+  "coordinates": {
+    "lat": 10.418238,
+    "lng": 78.658312
+  },
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located 20 km from Pudukkottai, Kudimiyanmalai houses ancient rock-cut cave temples and a hilltop Shiva shrine bearing testimony to early Tamil art and music heritage.",
+  "history_ta": "புதுக்கோட்டையிலிருந்து 20 கி.மீ. தொலைவில் அமைந்துள்ள குடுமியான்மலை, பழமையான குடைவரைக் கோயில்கள் மற்றும் இசைக் கல்வெட்டுச் சான்றுகளுக்குப் புகழ்பெற்றதாகும்.",
+  "source": "https://pudukkottai.nic.in/tourist-place/kudimiyanmalai/",
+  "best_time": "Morning or late afternoon.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Calm heritage temple complex."
+  },
+  "verify_notes": "Opening hours and fees — verify locally.",
+  "official_url": "https://pudukkottai.nic.in/tourist-place/kudimiyanmalai/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

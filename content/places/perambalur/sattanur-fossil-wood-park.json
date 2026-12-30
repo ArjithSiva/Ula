@@ -1,0 +1,29 @@
+{
+  "slug": "sattanur-fossil-wood-park",
+  "city": "perambalur",
+  "name_en": "National Fossil Wood Park, Sattanur",
+  "name_ta": "சாத்தனூர் தேசிய புதைபடிம மரப் பூங்கா",
+  "category": "park",
+  "coordinates": {
+    "lat": 11.164581,
+    "lng": 78.976975
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A unique geological heritage park in Perambalur district preserving fossilized tree trunks dating back over 120 million years from when the ancient sea extended inland.",
+  "history_ta": "12 கோடி ஆண்டுகளுக்கும் மேலான பழமையான மரப் புதைபடிமங்களைப் பாதுகாக்கும் சாத்தனூர் தேசிய புதைபடிம மரப் பூங்கா, தமிழ்நாட்டின் தனித்துவமான புவியியல் பாரம்பரியத் தலமாகும்.",
+  "source": "https://perambalur.nic.in/tourist-place/national-fossil-wood-park-sattanur/",
+  "best_time": "Morning or late afternoon.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Unique educational geological site."
+  },
+  "verify_notes": "Opening hours and entry fee — verify locally.",
+  "official_url": "https://perambalur.nic.in/tourist-place/national-fossil-wood-park-sattanur/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}
