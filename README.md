@@ -11,9 +11,10 @@ Browse all **38 official Tamil Nadu districts** in one fast, offline-friendly wr
 - **Districts Layer (V1.3):** 38 Zod-validated `content/districts/*.json` entries (`37` verified `/tourist-places/` subpaths + `1` root `sivaganga.nic.in`), regional homepage, and `/districts/{slug}/` wrapper pages
 - **Mapping:** MapLibre GL JS (`^6.23.1`, lazy-loaded only on `/itinerary`, explicit v6 ES module worker URL) + **OpenFreeMap** (`liberty` light / `dark` dark styles; no API key required)
 - **Planner (V1.3):** Morning / Midday Indoor / Evening temple-break grouping, Starting-Point Override (Railway/Bus/Airport/Center, no GPS), feasibility & coverability badges, festival notes, Know Before You Go checklist, and optional on-demand zero-key **Open-Meteo** weather hint
-- **Voice Narration:** Zero-key browser-native `window.speechSynthesis` reader (`AudioGuide.tsx`) with English/Tamil voice fallback
-- **QR Codes:** Build-time inline SVG QR codes via `qrcode` (`^1.5.4`) on `/qr` (all 30 `/places/{city}/{slug}/` routes preserved)
-- **Offline / PWA:** `public/manifest.webmanifest` + vanilla `public/sw.js` (caches shell + explicitly saved pages; never precaches all 38 districts or `maplibre-gl`)
+- **Voice Narration:** Zero-key browser-native `window.speechSynthesis` Listen Guide (`AudioGuide.tsx`) with Play/Pause/Resume/Stop, speed control (`ThemedSelect`), synced EN/TA visible transcript, Android pause/resume fallback, official source link, and clear Tamil-voice setup instructions when missing
+- **QR Codes:** Build-time inline SVG QR codes via `qrcode` (`^1.5.4`) on `/qr` (all 30 routes), embedded directly on every `/places/{city}/{slug}/` stop page, and as single-stop printable cards at `/qr/{city}/{slug}/`
+- **Offline / PWA:** `public/manifest.webmanifest` (192×192, 512×512 & maskable PNG icons rendered from the existing `உ` logo), `InstallAppButton.tsx` (in `/saved/` and compact footer prompt keeping the 360px header clean), and `public/sw.js` (`ula-shell-v2` shell + `ula-runtime-v1` capped auto-cache for opened stops/districts/itinerary + `ula-saved-v1` for pinned stops & saved itineraries; never caches `maplibre-gl` or external map tiles)
+- **Saved Itineraries:** **Save plan offline** action on `/itinerary/` stores day plans (`ula-saved-itineraries-v1`) and caches their stop pages inside `ula-saved-v1` for offline viewing on `/saved/`
 - **UI Controls:** Pure-Preact `ThemedSelect.tsx` & `SearchableSelect.tsx` (`combobox` + `role="listbox"`) styled with Festival car tokens
 - **Fonts:** `Fraunces` (headings), `Noto Sans Tamil` + `Noto Sans` (bilingual body)
 - **Hosting:** Cloudflare Workers with Static Assets (`wrangler.jsonc`)
@@ -22,7 +23,7 @@ Browse all **38 official Tamil Nadu districts** in one fast, offline-friendly wr
 ```bash
 pnpm install             # Install dependencies
 pnpm dev                 # Start local Astro dev server
-pnpm run validate:places # Validate all 38 districts, 30 places, 7 food items, festivals & arrival JSONs
+pnpm run validate:places # Validate all 38 districts, 30 places (enforces .gov.in/.nic.in sources), 7 food items, festivals & arrival JSONs
 pnpm run test:planner    # Run deterministic planner, feasibility, start-hub & slot unit tests
 pnpm check               # Run astro check (TypeScript & Astro diagnostics)
 pnpm build               # Validate JSON data + build static site to dist/

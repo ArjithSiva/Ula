@@ -12,24 +12,23 @@ for (const city of ['madurai', 'thanjavur']) {
   const dir = join(process.cwd(), 'content', 'places', city);
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
     const slug = file.replace(/\.json$/, '');
-    expected.push(`/places/${city}/${slug}/`);
+    expected.push({ city, slug, path: `/places/${city}/${slug}/` });
   }
 }
 
 assert.equal(expected.length, 30, 'Expected 30 place JSON files');
 
+// 1. All-30 /qr/index.html sheet
 const targetMatches = [...html.matchAll(/data-qr-target="([^"]+)"/g)].map((m) => m[1]);
 assert.equal(targetMatches.length, 30, `Expected 30 QR cards in /qr, found ${targetMatches.length}`);
 
-for (const target of expected) {
-  assert.ok(targetMatches.includes(target), `Missing QR target: ${target}`);
+for (const item of expected) {
+  assert.ok(targetMatches.includes(item.path), `Missing QR target: ${item.path}`);
 }
 
 const svgCount = (html.match(/class="qr-svg"[^>]*>\s*<svg/g) || []).length;
-assert.equal(svgCount, 30, `Expected 30 inline SVG QR codes, found ${svgCount}`);
+assert.equal(svgCount, 30, `Expected 30 inline SVG QR codes in /qr, found ${svgCount}`);
 
-// Confirm localhost warning banner renders when PUBLIC_SITE_URL is unset,
-// and confirm live HTTPS URLs + no warning banner when PUBLIC_SITE_URL is set.
 const rawSiteUrl = (process.env.PUBLIC_SITE_URL || '').trim().replace(/\/+$/, '');
 if (!rawSiteUrl) {
   assert.ok(
@@ -50,7 +49,40 @@ if (!rawSiteUrl) {
       `Expected QR URL "${fullUrl}" to start with "${rawSiteUrl}/places/"`,
     );
   }
-  console.log(`PASS: All 30 QR URLs use ${rawSiteUrl} and warning banner is gone.`);
+  console.log(`PASS: All 30 /qr URLs use ${rawSiteUrl} and warning banner is gone.`);
 }
 
-console.log(`PASS: All ${expected.length} QR targets match /places/{city}/{slug}/ with crisp inline SVGs.`);
+// 2. Per-stop embedded QR SVGs + single-stop printable /qr/{city}/{slug}/ cards
+for (const item of expected) {
+  const stopHtmlPath = join(process.cwd(), 'dist', 'places', item.city, item.slug, 'index.html');
+  assert.ok(existsSync(stopHtmlPath), `Missing stop page: ${stopHtmlPath}`);
+  const stopHtml = readFileSync(stopHtmlPath, 'utf-8');
+  assert.ok(
+    stopHtml.includes(`data-stop-qr-target="${item.path}"`),
+    `Missing embedded QR target on ${item.path}`,
+  );
+  assert.ok(
+    /class="stop-qr-svg"[^>]*>\s*<svg/.test(stopHtml),
+    `Missing inline SVG QR on stop page ${item.path}`,
+  );
+
+  const singleQrPath = join(process.cwd(), 'dist', 'qr', item.city, item.slug, 'index.html');
+  assert.ok(existsSync(singleQrPath), `Missing single QR card: ${singleQrPath}`);
+  const singleHtml = readFileSync(singleQrPath, 'utf-8');
+  assert.ok(
+    singleHtml.includes(`data-single-qr-target="${item.path}"`),
+    `Missing single QR target on /qr/${item.city}/${item.slug}/`,
+  );
+  assert.ok(
+    /class="qr-single-svg"[^>]*>\s*<svg/.test(singleHtml),
+    `Missing inline SVG QR on /qr/${item.city}/${item.slug}/`,
+  );
+  if (rawSiteUrl) {
+    assert.ok(
+      singleHtml.includes(`data-single-qr-url="${rawSiteUrl}${item.path}"`),
+      `Single QR URL mismatch on /qr/${item.city}/${item.slug}/`,
+    );
+  }
+}
+
+console.log('PASS: All 30 /qr targets, 30 embedded stop-page QR SVGs, and 30 /qr/{city}/{slug}/ cards verified.');

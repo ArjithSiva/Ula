@@ -1,17 +1,37 @@
 {
+  "id": "/",
   "name": "Ula — Tamil Nadu Heritage Guide",
   "short_name": "Ula",
-  "description": "Plan a short Tamil Nadu trip across Madurai and Thanjavur with offline saved places and printable QR guides.",
+  "description": "Browse all 38 Tamil Nadu districts, plan Madurai and Thanjavur heritage trips, and keep opened stops and saved itineraries offline.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#4E1F5C",
   "icons": [
     {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

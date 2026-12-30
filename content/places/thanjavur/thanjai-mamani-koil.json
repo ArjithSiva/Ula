@@ -13,14 +13,14 @@
   "entry_fee": "verify locally",
   "history_en": "A historic cluster of three neighboring Vishnu temples on the northern edge of Thanjavur—Neelamega Perumal, Manikundra Perumal, and Thanjaiyali Nagar—together counted among the 108 Divya Desams.",
   "history_ta": "தஞ்சாவூர் நகரின் வடக்கே அருகருகே அமைந்துள்ள மூன்று விஷ்ணு கோயில்களின் தொகுப்பு. இவை அனைத்தும் சேர்ந்து 108 திவ்ய தேசங்களில் ஒன்றாகப் போற்றப்படுகின்றன.",
-  "source": "https://en.wikipedia.org/wiki/Thanjai_Mamani_Koil",
-  "checked_date": "2026-12-27",
-  "verify_notes": "Because it spans three adjacent shrines, confirm individual shrine opening times locally.",
+  "source": "https://hrce.tn.gov.in/",
+  "checked_date": "2026-12-30",
+  "verify_notes": "No dedicated official district subpage found; linked to TN HR&CE official portal (200 OK). Verify shrine hours & fees locally.",
   "audio": {
     "ta": null,
     "en": null
   },
-  "official_url": "https://thanjavur.nic.in/tourist-places/",
+  "official_url": "https://hrce.tn.gov.in/",
   "best_time": "Early morning (6:00–9:00 AM) or late afternoon (4:30–7:00 PM) to avoid midday heat and closures.",
   "typical_crowd": {
     "level": "Moderate",

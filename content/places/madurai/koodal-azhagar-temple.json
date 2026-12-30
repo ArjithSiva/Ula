@@ -13,14 +13,14 @@
   "entry_fee": "verify locally",
   "history_en": "An ancient Vishnu temple in Madurai counted among the 108 Divya Desams. Built in Dravidian style, its three-tiered sanctum uniquely houses Vishnu in seated, standing, and reclining postures.",
   "history_ta": "108 திவ்ய தேசங்களில் ஒன்றான மதுரையின் பழமையான விஷ்ணு கோயில். அமர்ந்த, நின்ற, கிடந்த ஆகிய மூன்று நிலைகளிலும் பெருமாள் அருள்பாலிப்பது இக்கோயிலின் தனிச்சிறப்பு.",
-  "source": "https://en.wikipedia.org/wiki/Koodal_Azhagar_Temple",
-  "checked_date": "2026-12-27",
-  "verify_notes": "Confirm exact morning/evening darshan timings and special ticket fees locally.",
+  "source": "https://hrce.tn.gov.in/",
+  "checked_date": "2026-12-30",
+  "verify_notes": "No dedicated official district subpage found; linked to TN HR&CE official portal (200 OK). Verify hours, fees & historical details locally.",
   "audio": {
     "ta": null,
     "en": null
   },
-  "official_url": "https://madurai.nic.in/tourist-places/",
+  "official_url": "https://hrce.tn.gov.in/",
   "best_time": "Early morning (6:00–9:00 AM) or late afternoon (4:30–7:00 PM) to avoid midday heat and closures.",
   "typical_crowd": {
     "level": "Moderate",

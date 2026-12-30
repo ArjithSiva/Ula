@@ -13,14 +13,14 @@
   "entry_fee": "verify locally",
   "history_en": "Situated on the banks of the Cauvery River north of Thanjavur, Thiruvaiyaru is famed for this ancient Chola-era Shiva temple and for the annual Tyagaraja Aradhana Carnatic music festival held at Saint Tyagaraja's samadhi nearby.",
   "history_ta": "தஞ்சாவூருக்கு வடக்கே காவிரிக் கரையில் அமைந்துள்ள திருவையாறு. பழமையான பஞ்சநதீசுவரர் கோயிலுக்கும், ஆண்டுதோறும் நடைபெறும் தியாகராஜர் ஆராதனை இசை விழாவிற்கும் புகழ்பெற்றது.",
-  "source": "https://en.wikipedia.org/wiki/Thiruvaiyaru",
-  "checked_date": "2026-12-27",
-  "verify_notes": "Confirm darshan timings and annual Tyagaraja Aradhana dates (typically January) locally.",
+  "source": "https://hrce.tn.gov.in/",
+  "checked_date": "2026-12-30",
+  "verify_notes": "No dedicated official district subpage found; linked to TN HR&CE official portal (200 OK). Verify shrine hours & fees locally.",
   "audio": {
     "ta": null,
     "en": null
   },
-  "official_url": "https://thanjavur.nic.in/tourist-places/",
+  "official_url": "https://hrce.tn.gov.in/",
   "best_time": "Early morning (6:00–9:00 AM) or late afternoon (4:30–7:00 PM) to avoid midday heat and closures.",
   "typical_crowd": {
     "level": "Moderate",

@@ -3,6 +3,7 @@ import { useAutoAnimate } from '@formkit/auto-animate/preact';
 import ThemedSelect, { type SelectOption } from './ThemedSelect';
 import SearchableSelect, { type SearchableOption } from './SearchableSelect';
 import CopyLocationButton from './CopyLocationButton';
+import { saveItineraryOffline } from '@/lib/offline';
 import {
   CATEGORY_LABELS,
   CITY_META,
@@ -99,6 +100,7 @@ export default function ItineraryPlanner({
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const [showMobileMap, setShowMobileMap] = useState(false);
   const [shareStatus, setShareStatus] = useState<string | null>(null);
+  const [savingPlan, setSavingPlan] = useState(false);
   const [weather, setWeather] = useState<WeatherState>({ status: 'idle' });
   const [hydrated, setHydrated] = useState(false);
   const [MapComponent, setMapComponent] = useState<ComponentType<MapProps> | null>(null);
@@ -248,6 +250,38 @@ export default function ItineraryPlanner({
     setShareStatus(null);
   }
 
+  async function handleSavePlanOffline() {
+    setSavingPlan(true);
+    setShareStatus(null);
+    const qs = encodePlanToQuery(input, customOrder ?? undefined);
+    const stops = days.flatMap((d) =>
+      d.stops.map((s) => ({
+        slug: s.place.slug,
+        name_en: s.place.name_en,
+        name_ta: s.place.name_ta,
+        url: `/places/${s.place.city}/${s.place.slug}/`,
+        dayNumber: d.dayNumber,
+      })),
+    );
+    const cached = await saveItineraryOffline({
+      id: `${input.city}:${qs}`,
+      title: `${CITY_META[input.city].name} — ${days.length}-day plan`,
+      city: input.city,
+      days: days.length,
+      startHub: input.startHub,
+      query: qs,
+      url: `/itinerary/${qs}`,
+      stopCount: stops.length,
+      stops,
+    });
+    setSavingPlan(false);
+    setShareStatus(
+      cached
+        ? `Plan saved offline with ${stops.length} stop page${stops.length === 1 ? '' : 's'}. Find it in Saved.`
+        : 'Plan saved to this device (browser cache unavailable).',
+    );
+  }
+
   async function handleShare() {
     const url = window.location.href;
     const title = `Ula — ${input.days}-day ${CITY_META[input.city].name} itinerary`;
@@ -361,6 +395,14 @@ export default function ItineraryPlanner({
             )}
             <button type="button" class="btn-outline" onClick={handleCheckWeather}>
               {weather.status === 'loading' ? 'Checking…' : 'Check weather'}
+            </button>
+            <button
+              type="button"
+              class="btn-outline"
+              disabled={savingPlan || days.length === 0}
+              onClick={handleSavePlanOffline}
+            >
+              {savingPlan ? 'Saving…' : 'Save plan offline'}
             </button>
             <button type="button" class="btn-outline" onClick={handleShare}>
               Share link

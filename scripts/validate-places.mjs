@@ -105,6 +105,10 @@ for (const city of cities) {
       if (seenSlugs.has(place.slug)) {
         throw new Error(`duplicate slug "${place.slug}"`);
       }
+      const sourceHost = new URL(place.source).hostname.toLowerCase();
+      if (!sourceHost.endsWith('.gov.in') && !sourceHost.endsWith('.nic.in')) {
+        throw new Error(`non-government source domain "${sourceHost}" (must be .gov.in or .nic.in)`);
+      }
       seenSlugs.add(place.slug);
       total++;
 

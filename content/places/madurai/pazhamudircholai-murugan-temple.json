@@ -13,14 +13,14 @@
   "entry_fee": "Free general entry; uphill shuttle verify locally",
   "history_en": "Situated higher up the lush Alagar Hills above Kallazhagar Temple, Pazhamudircholai is revered as one of the six sacred abodes (Arupadaiveedu) of Lord Murugan, surrounded by dense forest.",
   "history_ta": "அழகர் மலை உச்சியில் பசுமையான காட்டுப் பகுதியில் அமைந்துள்ள முருகனின் ஆறுபடை வீடுகளில் ஒன்றான பழமுதிர்சோலை திருக்கோயில்.",
-  "source": "https://en.wikipedia.org/wiki/Pazhamudircholai_Murugan_temple",
-  "checked_date": "2026-12-27",
-  "verify_notes": "Coordinates corrected from Wikipedia (10°05'39\"N 78°13'24\"E). Verify uphill temple bus/shuttle fare and hours locally.",
+  "source": "https://hrce.tn.gov.in/",
+  "checked_date": "2026-12-30",
+  "verify_notes": "No dedicated official district subpage found; linked to TN HR&CE official portal (200 OK). Verify hours, fees & hill-shuttle timing locally.",
   "audio": {
     "ta": null,
     "en": null
   },
-  "official_url": "https://madurai.nic.in/tourist-places/",
+  "official_url": "https://hrce.tn.gov.in/",
   "best_time": "Early morning (6:00–9:00 AM) or late afternoon (4:30–7:00 PM) to avoid midday heat and closures.",
   "typical_crowd": {
     "level": "Moderate",

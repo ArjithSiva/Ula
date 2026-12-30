@@ -13,14 +13,14 @@
   "entry_fee": "verify locally",
   "history_en": "Located within the Maratha Palace complex, the Art Gallery displays an extraordinary collection of Chola-period bronze icons and granite sculptures spanning the 9th to 18th centuries.",
   "history_ta": "அரண்மனை வளாகத்தில் அமைந்துள்ள கலைக்கூடம். 9-ஆம் முதல் 18-ஆம் நூற்றாண்டு வரையிலான சோழர் கால வெண்கலச் சிலைகள் மற்றும் கருங்கல் சிற்பங்கள் இங்கு பாதுகாக்கப்படுகின்றன.",
-  "source": "https://thanjavur.nic.in/",
-  "checked_date": "2026-12-27",
-  "verify_notes": "Verify current entry fee, camera fee, and afternoon reopening time locally.",
+  "source": "https://thanjavur.nic.in/tourist-place/thanjavur-palace/",
+  "checked_date": "2026-12-30",
+  "verify_notes": "Covered under official Thanjavur Palace complex page (200 OK; old /art-gallery/ URL returns 404). Verify entry & camera fees locally.",
   "audio": {
     "ta": null,
     "en": null
   },
-  "official_url": "https://thanjavur.nic.in/tourist-places/",
+  "official_url": "https://thanjavur.nic.in/tourist-place/thanjavur-palace/",
   "best_time": "Mid-morning (10:00 AM–12:30 PM) when galleries are well lit and cooler.",
   "typical_crowd": {
     "level": "Low",

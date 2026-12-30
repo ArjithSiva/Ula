@@ -1,8 +1,15 @@
+---
+import InstallAppButton from '@/components/InstallAppButton';
+---
+
 <footer class="site-footer no-print">
   <div class="container footer-inner">
-    <p class="footer-lead">
-      <strong>Ula</strong> · Short Tamil Nadu heritage guide. No accounts, no database, no tracking.
-    </p>
+    <div class="footer-top">
+      <p class="footer-lead">
+        <strong>Ula</strong> · Short Tamil Nadu heritage guide. No accounts, no database, no tracking.
+      </p>
+      <InstallAppButton client:load compact />
+    </div>
     <p class="footer-note">
       Hours and fees can change for temple festivals or maintenance—fields marked
       <span class="verify-inline">verify locally</span> should be confirmed on-site before visiting.
@@ -26,8 +33,38 @@
     color: var(--ink-muted);
   }
 
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
   .footer-lead strong {
     color: var(--ink);
+  }
+
+  .site-footer :global(.install-btn) {
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 0;
+    background: var(--purple);
+    color: var(--on-purple);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease-snappy),
+      opacity var(--dur-fast) var(--ease-snappy);
+  }
+
+  .site-footer :global(.install-btn:active) {
+    transform: scale(0.97);
+  }
+
+  .site-footer :global(.install-btn:hover) {
+    opacity: 0.92;
   }
 
   .verify-inline {

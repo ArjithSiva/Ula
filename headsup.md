@@ -12,6 +12,48 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
+## Phase 4 Listen UI & Per-Stop Printable QR (Local — Awaiting Approval)
+- **Status:** Built and verified locally (`validate:places`, `test:planner`, `check`, `build`, `verify:qr`). **Not committed, pushed, or deployed.**
+- **Upgraded `AudioGuide.tsx`:** Play/Pause/Resume/Stop, `ThemedSelect` speed selector, EN/TA toggle, clearly visible bilingual transcript synced to active language, official `source` domain link + `verify_notes` right inside the transcript panel, `voiceschanged` + `1200ms` fallback voice loading, clean cancel-and-restart fallback if Android Chrome `pause()`/`resume()` stalls, and actionable Android TTS setup instructions when no Tamil voice is installed.
+- **Per-Stop QR & Printable Card:** Added build-time inline SVG QR code directly on every `/places/{city}/{slug}/` stop page (with `PUBLIC_SITE_URL` warning when unset), plus new single-stop printable A4 card route `/qr/{city}/{slug}/` (`src/pages/qr/[city]/[slug].astro`). Preserved existing all-30 `/qr/` sheet.
+- **Extended `scripts/verify-qr.mjs`:** Validates all 30 `/qr/index.html` cards, all 30 embedded stop-page QR SVGs, and all 30 `/qr/{city}/{slug}/index.html` single-stop printable cards against `PUBLIC_SITE_URL`.
+
+### Phase 4 File List (Added / Modified)
+- `src/components/AudioGuide.tsx` (modified)
+- `src/pages/places/[city]/[slug].astro` (modified)
+- `src/pages/qr/[city]/[slug].astro` (new)
+- `scripts/verify-qr.mjs` (modified)
+
+## Phase 3 Official Government Source Audit (Local — Awaiting Approval)
+- **Status:** All 30 Madurai & Thanjavur place JSONs migrated off `en.wikipedia.org` to HTTP-`200`-verified official `.gov.in` / `.nic.in` URLs (`checked_date: 2026-12-30`). Zero guessed URLs. **Not committed, pushed, or deployed.**
+- **Strict validation (`scripts/validate-places.mjs`):** Now rejects any place whose `source` hostname does not end with `.gov.in` or `.nic.in`.
+- **Coverage breakdown:**
+  - **16 of 30 stops** link to dedicated official subpages (`6` on `madurai.nic.in/tourist-place/*`, `9` on `thanjavur.nic.in/tourist-place/*` including `thanjavur-art-gallery` under `thanjavur-palace`, and `1` on `ariyalur.nic.in/tourist-place/gangaikonda-cholapuram/`). `meenakshi-amman-temple` also links `https://maduraimeenakshi.hrce.tn.gov.in/` (`200 OK`).
+  - **14 of 30 stops** have no dedicated district `/tourist-place/` page discovered yet and are linked honestly to verified `200 OK` official parent portals (`tnarch.tn.gov.in`, `hrce.tn.gov.in`, `madurai.nic.in/tourist-places/`, `thanjavur.nic.in/tourist-places/`), flagged in `verify_notes` for human review.
+- **Broken old paths caught & fixed:** `thanjavur.nic.in/sivaganga-park/` and `thanjavur.nic.in/art-gallery/` returned HTTP `404`; `www.tnarch.gov.in` redirects to `https://tnarch.tn.gov.in/`.
+- **`public/sw.js` check confirmed:** Same-origin `/_astro/*` CSS/JS bundles are already cached cache-first while `maplibre-gl` remains strictly excluded.
+
+## Phase 2 PWA & Offline Saved Itineraries (Local — Awaiting Approval)
+- **Status:** Built and verified locally (`pnpm check`, `pnpm build`, `pnpm run verify:qr`, `pnpm run test:planner`). **Not committed, pushed, or deployed.**
+- **Approved Direction:** Option A (Listen UI + QR on each stop page in Phase 4); English + Tamil text-only guides; keep existing `உ` logo and leave `index.astro`'s `.eyebrow-dot` untouched.
+- **PWA Icons & Manifest (`public/manifest.webmanifest`, `public/icons/*.png`):** Added `id`, `scope`, updated description, and generated `icon-192.png` (`7.9 KB`), `icon-512.png` (`22.5 KB`), and `icon-512-maskable.png` (`13.0 KB`) matching `public/favicon.svg` (`#4E1F5C` / `#F4B400` / `உ`). Added `apple-touch-icon` to `src/layouts/BaseLayout.astro`.
+- **Install UI (`src/components/InstallAppButton.tsx`):** Handles `beforeinstallprompt` / `appinstalled` with iOS & Android manual install fallback on `/saved/` and a compact footer button (`Footer.astro`) that appears only when installable — keeping the `360px` header uncluttered.
+- **Service Worker (`public/sw.js`):** Bumped shell cache to `ula-shell-v2` (now precaches `/itinerary/` and PNG icons alongside `/`, `/saved/`, `/qr/`). Added capped `ula-runtime-v1` (max `40` entries) to auto-cache opened `/places/*`, `/districts/*`, and `/itinerary/` HTML pages. Offline lookup order: `ula-saved-v1` → `ula-runtime-v1` → `ula-shell-v2` → offline fallback. Fixed `caches.match('/', { cacheName })` to use `matchFromCache`. Never caches `maplibre-gl` or cross-origin requests.
+- **Saved Itineraries (`src/lib/offline.ts`, `src/components/ItineraryPlanner.tsx`, `src/components/SavedPlacesPanel.tsx`, `src/pages/saved.astro`):** Added `SavedItineraryEntry` storage (`ula-saved-itineraries-v1`), **Save plan offline** button on `/itinerary/` (caches `/itinerary/` + every stop URL in the plan), and a **Saved Itineraries** section on `/saved/` with animated list updates (`useAutoAnimate`).
+- **Source Audit Flag (for Phase 3):** `28 of 30` place JSONs still have `source` pointing to `en.wikipedia.org` (only `sivaganga-park.json` and `thanjavur-art-gallery.json` point to `thanjavur.nic.in`). Phase 3 will migrate/verify against official `.gov.in`/`.nic.in` sources only (never guessing URLs) and mark unverified facts `"verify locally"`.
+
+### Phase 2 File List (Added / Modified)
+- `public/icons/icon-192.png`, `public/icons/icon-512.png`, `public/icons/icon-512-maskable.png` (new)
+- `public/manifest.webmanifest` (modified)
+- `public/sw.js` (modified)
+- `src/layouts/BaseLayout.astro` (modified)
+- `src/components/InstallAppButton.tsx` (new)
+- `src/components/Footer.astro` (modified)
+- `src/lib/offline.ts` (modified)
+- `src/components/ItineraryPlanner.tsx` (modified)
+- `src/components/SavedPlacesPanel.tsx` (modified)
+- `src/pages/saved.astro` (modified)
+
 ## V1.3 All-38-District Trip Wrapper & Smarter Planner (Live)
 - **Active Version ID:** `98020556-97f6-464a-93ee-be2a19128d0e` on `https://ula-tamil-nadu-guide.sec24ci016.workers.dev`.
 - **All 38 official TN districts (`content/districts/*.json`):** Generated from verified official district list (`igod.gov.in` / `lokbhavan.tn.gov.in`) and live-checked on `2026-12-27`: **37/38** resolved HTTP `200` directly to `/tourist-places/` or `/tourism/tourist-places/`; **`sivaganga`** returned root `https://sivaganga.nic.in/` (`nic_tourism_verified: false`). Zero fabricated places for the 36 `Portal Wrapper` districts.

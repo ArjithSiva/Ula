@@ -1,4 +1,5 @@
 ---
+import QRCode from 'qrcode';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import AudioGuide from '@/components/AudioGuide';
 import SaveOfflineButton from '@/components/SaveOfflineButton';
@@ -27,6 +28,21 @@ const next = idx < cityPlaces.length - 1 ? cityPlaces[idx + 1] : null;
 const verifyFlag = needsLocalVerification(place);
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${place.coordinates.lat},${place.coordinates.lng}`;
 const copyLocationText = `${place.name_en} (${place.name_ta})\nCoordinates: ${place.coordinates.lat.toFixed(4)}, ${place.coordinates.lng.toFixed(4)}\nMaps: ${mapsUrl}`;
+const rawSiteUrl = (import.meta.env.PUBLIC_SITE_URL as string | undefined)?.trim();
+const isFallbackOrigin = !rawSiteUrl;
+const siteOrigin = (rawSiteUrl || 'http://localhost:4321').replace(/\/+$/, '');
+const stopPath = `/places/${place.city}/${place.slug}/`;
+const stopFullUrl = `${siteOrigin}${stopPath}`;
+const singleQrPath = `/qr/${place.city}/${place.slug}/`;
+const stopQrSvg = await QRCode.toString(stopFullUrl, {
+  type: 'svg',
+  margin: 1,
+  errorCorrectionLevel: 'M',
+  color: {
+    dark: '#000000',
+    light: '#FFFFFF',
+  },
+});
 ---
 
 <BaseLayout
@@ -73,7 +89,7 @@ const copyLocationText = `${place.name_en} (${place.name_ta})\nCoordinates: ${pl
         >
           Open in Google Maps
         </a>
-        <a href="/qr" class="qr-link-btn">View QR sheet</a>
+        <a href={singleQrPath} class="qr-link-btn">Printable QR card</a>
       </div>
     </header>
 
@@ -129,13 +145,33 @@ const copyLocationText = `${place.name_en} (${place.name_ta})\nCoordinates: ${pl
       </aside>
     )}
 
-    <section class="no-print" aria-label="Voice reader">
+    <section class="no-print" aria-label="Listen guide">
       <AudioGuide
         client:load
         placeName={place.name_en}
-        textEn={`${place.name_en}. ${place.history_en}`}
-        textTa={`${place.name_ta}. ${place.history_ta}`}
+        placeNameTa={place.name_ta}
+        textEn={place.history_en}
+        textTa={place.history_ta}
+        sourceUrl={place.source}
+        verifyNote={place.verify_notes}
       />
+    </section>
+
+    <section class="stop-qr-box" aria-label="QR code for this stop" data-stop-qr-target={stopPath} data-stop-qr-url={stopFullUrl}>
+      <div class="stop-qr-svg" set:html={stopQrSvg} />
+      <div class="stop-qr-copy">
+        <h2>Stop QR Code</h2>
+        <p>Scan on another phone to open this guide page directly (works offline once opened or saved).</p>
+        {isFallbackOrigin && (
+          <p class="stop-qr-warn">
+            Local preview URL (<code>PUBLIC_SITE_URL</code> unset). Set live HTTPS origin before printing.
+          </p>
+        )}
+        <div class="stop-qr-actions no-print">
+          <a href={singleQrPath} class="portal-pill">Open printable QR card</a>
+          <a href="/qr/" class="portal-pill">All 30 QR codes</a>
+        </div>
+      </div>
     </section>
 
     {place.booking_links && place.booking_links.length > 0 && (
@@ -552,6 +588,120 @@ const copyLocationText = `${place.name_en} (${place.name_ta})\nCoordinates: ${pl
   :global(.speed-select) {
     padding: 0.32rem 1.9rem 0.32rem 0.55rem;
     font-size: 0.8rem;
+  }
+
+  :global(.audio-status-text) {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-top: 0.15rem;
+  }
+
+  :global(.transcript-panel) {
+    margin-top: 0.85rem;
+    padding: 0.85rem 0.95rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  :global(.transcript-head) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+
+  :global(.transcript-label) {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--purple);
+  }
+
+  :global(.transcript-source) {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  :global(.transcript-title) {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+
+  :global(.transcript-body) {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  :global(.transcript-verify) {
+    margin-top: 0.55rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--badge-verify-ink);
+  }
+
+  .stop-qr-box {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.15rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .stop-qr-svg {
+    width: 6.5rem;
+    height: 6.5rem;
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 0.35rem;
+    padding: 0.2rem;
+  }
+
+  .stop-qr-svg :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .stop-qr-copy h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .stop-qr-copy p {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .stop-qr-warn {
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--badge-verify-ink);
+  }
+
+  .stop-qr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.65rem;
+  }
+
+  @media (max-width: 440px) {
+    .stop-qr-box {
+      grid-template-columns: 1fr;
+      justify-items: start;
+    }
   }
 
   .crowd-note-inline {
