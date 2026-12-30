@@ -1,0 +1,26 @@
+{
+  "slug": "sathanur-dam",
+  "city": "tiruvannamalai",
+  "name_en": "Sathanur Dam",
+  "name_ta": "சாத்தனூர் அணை",
+  "category": "park",
+  "coordinates": null,
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Constructed across the Thenpennai (Pennaiyar) River in Thandarampet taluk, Sathanur Dam is one of Tamil Nadu’s major reservoirs and scenic park destinations.",
+  "history_ta": "தண்டராம்பட்டு வட்டத்தில் தென்பெண்ணை ஆற்றின் குறுக்கே கட்டப்பட்டுள்ள சாத்தனூர் அணை, தமிழ்நாட்டின் முக்கிய நீர்த்தேக்கங்களில் ஒன்றும் அழகிய பூங்காச் சுற்றுலாத் தலமுமாகும்.",
+  "source": "https://tiruvannamalai.nic.in/tourist-place/sathanur-dam/",
+  "best_time": "Late afternoon for cooler breeze.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular weekend family picnic spot."
+  },
+  "verify_notes": "Map coordinates, park timings, and entry fee — verify locally.",
+  "official_url": "https://tiruvannamalai.nic.in/tourist-place/sathanur-dam/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

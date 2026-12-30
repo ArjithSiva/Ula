@@ -1,0 +1,29 @@
+{
+  "slug": "viruthagireeswarar-temple",
+  "city": "cuddalore",
+  "name_en": "Vriddhagireeswarar Temple, Vriddhachalam",
+  "name_ta": "விருத்தாசலம் விருத்தகிரீஸ்வரர் கோயில்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 11.516837,
+    "lng": 79.319439
+  },
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "An ancient Shiva temple at Vriddhachalam in Cuddalore district celebrated in regional heritage and religious tradition.",
+  "history_ta": "கடலூர் மாவட்டம் விருத்தாசலத்தில் அமைந்துள்ள பழமையான விருத்தகிரீஸ்வரர் கோயில், வரலாற்றுச் சிறப்புமிக்க சிவன் திருத்தலமாகும்.",
+  "source": "https://cuddalore.nic.in/tourist-place/viruthagerreswarar-temple/",
+  "best_time": "Morning or late afternoon.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier during Masi Magam and festivals."
+  },
+  "verify_notes": "Opening hours and fees — verify locally.",
+  "official_url": "https://cuddalore.nic.in/tourist-place/viruthagerreswarar-temple/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

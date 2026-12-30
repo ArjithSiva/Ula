@@ -1,0 +1,29 @@
+{
+  "slug": "auroville",
+  "city": "viluppuram",
+  "name_en": "Auroville",
+  "name_ta": "ஆரோவில்",
+  "category": "heritage-hall",
+  "coordinates": {
+    "lat": 12.0052821,
+    "lng": 79.8128649
+  },
+  "visit_duration_minutes": 150,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located in Viluppuram district near Puducherry, Auroville is an international universal township conceived as a living experiment in human unity.",
+  "history_ta": "விழுப்புரம் மாவட்டத்தில் புதுச்சேரிக்கு அருகே அமைந்துள்ள ஆரோவில், உலகளாவிய மனித ஒற்றுமைக்கான சர்வதேச நகரமாக உருவாக்கப்பட்ட தனித்துவமான குடியிருப்பாகும்.",
+  "source": "https://viluppuram.nic.in/tourist-place/auroville/",
+  "best_time": "Morning visit; check Matrimandir viewing pass procedures in advance.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular year-round with domestic and international visitors."
+  },
+  "verify_notes": "Visitor centre timings and Matrimandir booking rules — verify locally.",
+  "official_url": "https://viluppuram.nic.in/tourist-place/auroville/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

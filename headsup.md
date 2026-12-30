@@ -12,7 +12,20 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
-## All-38-District Expansion — Wave 2 (Local — Awaiting Approval)
+## All-38-District Expansion — Wave 3 (Local — Awaiting Approval)
+- **Status:** Complete locally and verified (`validate:places`, `test:planner`, `check`, `build` with `PUBLIC_SITE_URL`, `verify:qr`). **Not committed, pushed, or deployed.**
+- **Total after Wave 3:** **162 verified official stops across 20 districts** (`95` with verified official coordinates; `67` with `coordinates: null`).
+- **New Wave 3 districts (51 stops total, all HTTP 200 `.nic.in` sources, `checked_date: 2026-12-30`):**
+  - **`vellore` (11 stops across 2 pages, 0 coords → Stop Guides):** `vellore-fort`, `jalakandeshwarar-temple`, `sripuram-golden-temple`, `gangai-amman-temple-gudiyatham`, `vallimalai-murugan-temple`, `vilvatheeswarar-temple-thiruvalam`, `kirupanandha-variyar-memorial`, `vellore-district-science-centre`, `margabandeeshwarar-temple`, `morthana-dam`, `amirthi-zoological-park`.
+  - **`ranipet` (13 stops across 2 pages, 0 coords → Stop Guides):** `konar-temple`, `kanja-sahib-cemetery-sholingur`, `valeeshwarar-temple`, `seven-mothers-perunkanchi`, `delhi-gate-arcot`, `arcot-fort` (verified Tamil slug URL), `vilapakkam`, `archaeological-site-museum-arcot`, `raja-rani-monument-ranipet`, `narasimhar-temple-sholinghur`, `mahendravadi`, `kanchanagiri-hills`, `ratnagiri-bala-murugan-temple`.
+  - **`tirupathur` (9 stops, 0 coords → Stop Guides):** `anguthi-sunai`, `bindhu-madhavaraya-swamy-temple`, `athitheeswarar-temple`, `kavalur-observatory`, `periya-anjaneyar-temple-ambur`, `anganatheeswarar-temple-madavalam`, `nilavoor-view-point`, `jalagamparai-waterfalls`, `yelagiri-hills`.
+  - **`tiruvannamalai` (3 stops, 0 coords → Stop Guides):** `arunachaleswarar-temple`, `sathanur-dam`, `jawadhu-hills`.
+  - **`viluppuram` (3 stops, 1 coord → Stop Guides):** `auroville` (`12.0052821, 79.8128649`); `mangala-buddha-vihar`, `melmalaiyanur-angala-parameswari-temple` (`null`).
+  - **`cuddalore` (12 stops across 2 pages, 12 verified coords → Planner Eligible!):** `silver-beach`, `pichavaram-mangrove-forest`, `chidambaram-natarajar-temple`, `veeranam-lake`, `devanathaswamy-temple-thiruvanthipuram`, `viruthagireeswarar-temple`, `vadalur-sathyagnana-sabai`, `samiyarpettai-beach`, `sri-raghavendra-swami-bhuvanagiri`, `fort-st-david`, `bhu-varaha-swamy-temple-srimushnam`, `thillai-kali-temple-chidambaram` (all sanity-checked 2–55 km from Cuddalore centroid).
+- **Itinerary Planner Eligible (≥ 3 verified coords — 10 districts):** `madurai` (15), `thanjavur` (15), `nilgiris` (13), `cuddalore` (12), `coimbatore` (11), `kanniyakumari` (6), `namakkal` (6), `ramanathapuram` (6), `chennai` (3), `dindigul` (3).
+- **Verification:** `validate:places` passed (38 districts, 162 places, 95 with verified coords); `test:planner` passed; `astro check` 0 errors / 0 warnings; `pnpm build` built **388 pages** in 5.59s; `verify:qr` passed (20 district sheets, 162 embedded stop SVGs, 162 single-stop cards).
+
+## All-38-District Expansion — Wave 2 (Committed `094563e`)
 - **Status:** Complete locally and verified (`validate:places`, `test:planner`, `check`, `build` with `PUBLIC_SITE_URL`, `verify:qr`). **Not committed, pushed, or deployed.**
 - **Total after Wave 2:** **111 verified official stops across 14 districts** (`82` with verified official coordinates; `29` with `coordinates: null`).
 - **New Wave 2 districts (50 stops total, all HTTP 200 `.nic.in` sources, `checked_date: 2026-12-30`):**

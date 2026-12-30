@@ -1,0 +1,29 @@
+{
+  "slug": "silver-beach",
+  "city": "cuddalore",
+  "name_en": "Silver Beach, Cuddalore",
+  "name_ta": "வெள்ளி கடற்கரை (சில்வர் பீச்), கடலூர்",
+  "category": "park",
+  "coordinates": {
+    "lat": 11.7387619,
+    "lng": 79.7858882
+  },
+  "visit_duration_minutes": 75,
+  "hours": "Open promenade (verify locally for activities)",
+  "entry_fee": "Free",
+  "history_en": "One of the longest beaches on India’s east coast, Silver Beach lies in Cuddalore city framed by river estuaries along the Bay of Bengal.",
+  "history_ta": "இந்தியாவின் கிழக்குக் கடற்கரையின் நீண்ட கடற்கரைகளில் ஒன்றான வெள்ளி கடற்கரை, கடலூர் நகரில் ஆற்று முகத்துவாரங்களுக்கு இடையே அமைந்துள்ளது.",
+  "source": "https://cuddalore.nic.in/tourist-place/silver-beach/",
+  "best_time": "Early morning sunrise or evening sunset.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Very busy on weekend evenings."
+  },
+  "verify_notes": "Follow local sea-safety advisories.",
+  "official_url": "https://cuddalore.nic.in/tourist-place/silver-beach/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "veeranam-lake",
+  "city": "cuddalore",
+  "name_en": "Veeranam Lake (Veeranarayanan Lake)",
+  "name_ta": "வீராணம் ஏரி",
+  "category": "tank",
+  "coordinates": {
+    "lat": 11.333356,
+    "lng": 79.542236
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Historically known as Veeranarayanan Lake, Veeranam is one of the oldest and most significant heritage water reservoirs in Cuddalore district.",
+  "history_ta": "வீரநாராயணன் ஏரி என்றும் அழைக்கப்படும் வீராணம் ஏரி, கடலூர் மாவட்டத்தின் மிகப் பழமையான மற்றும் முக்கியமான பாரம்பரிய நீர்த்தேக்கங்களில் ஒன்றாகும்.",
+  "source": "https://cuddalore.nic.in/tourist-place/veeranam-lake/",
+  "best_time": "Morning or late afternoon.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Peaceful scenic lake bank."
+  },
+  "verify_notes": "Visiting rules and local access points — verify locally.",
+  "official_url": "https://cuddalore.nic.in/tourist-place/veeranam-lake/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

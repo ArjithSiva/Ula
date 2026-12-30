@@ -1,0 +1,26 @@
+{
+  "slug": "jawadhu-hills",
+  "city": "tiruvannamalai",
+  "name_en": "Jawadhu Hills",
+  "name_ta": "ஜவ்வாது மலை",
+  "category": "hill-heritage",
+  "coordinates": null,
+  "visit_duration_minutes": 240,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "An expansive extension of the Eastern Ghats stretching across Tiruvannamalai and Vellore districts, valued for its forested slopes, tribal hamlets, and cool hill air.",
+  "history_ta": "திருவண்ணாமலை மற்றும் வேலூர் மாவட்டங்களில் பரவியுள்ள கிழக்குத் தொடர்ச்சி மலையின் பகுதியான ஜவ்வாது மலை, அடர்ந்த காடுகள், பழங்குடி கிராமங்கள் மற்றும் குளிர்ந்த காலநிலைக்குப் பெயர் பெற்றதாகும்.",
+  "source": "https://tiruvannamalai.nic.in/tourist-place/jawadhu-hills/",
+  "best_time": "Daylight hill excursion.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Quiet off-beat Eastern Ghats range."
+  },
+  "verify_notes": "Map coordinates and forest check-post timings — verify locally.",
+  "official_url": "https://tiruvannamalai.nic.in/tourist-place/jawadhu-hills/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "arunachaleswarar-temple",
+  "city": "tiruvannamalai",
+  "name_en": "Arulmigu Arunachaleswarar (Annamalaiyar) Temple",
+  "name_ta": "அருணாசலேஸ்வரர் (அண்ணாமலையார்) கோயில்",
+  "category": "temple",
+  "coordinates": null,
+  "visit_duration_minutes": 150,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located at the base of the sacred Annamalai Hill in Tiruvannamalai, Annamalaiyar Temple is a monumental Shiva shrine revered as the fire (Agni) element among the Pancha Bhootha Sthalams.",
+  "history_ta": "திருவண்ணாமலை அண்ணாமலை அடிவாரத்தில் அமைந்துள்ள அருணாசலேஸ்வரர் (அண்ணாமலையார்) கோயில், பஞ்சபூதத் தலங்களில் நெருப்பு (அக்னி) தலமாகப் போற்றப்படும் மிகப் பெரிய சிவன் திருத்தலமாகும்.",
+  "source": "https://tiruvannamalai.nic.in/tourist-place/temple/",
+  "best_time": "Early morning or evening; expect very heavy crowds on Pournami and Karthigai Deepam.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Major pilgrimage shrine, peak crowds on full-moon nights."
+  },
+  "verify_notes": "Map coordinates, darshan timings, and special ticket fees — verify locally.",
+  "official_url": "https://tiruvannamalai.nic.in/tourist-place/temple/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

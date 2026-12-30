@@ -1,0 +1,26 @@
+{
+  "slug": "kavalur-observatory",
+  "city": "tirupathur",
+  "name_en": "Vainu Bappu Observatory, Kavalur",
+  "name_ta": "காவலூர் வானாய்வு மையம்",
+  "category": "museum",
+  "coordinates": null,
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located in the forested Javadhu Hills area of Tirupathur district, the Kavalur Observatory is one of India’s premier astronomical research facilities.",
+  "history_ta": "திருப்பத்தூர் மாவட்டத்தின் ஜவ்வாது மலை வனப்பகுதியில் அமைந்துள்ள காவலூர் வானாய்வு மையம், இந்தியாவின் முதன்மை வானியல் ஆராய்ச்சி மையங்களில் ஒன்றாகும்.",
+  "source": "https://tirupathur.nic.in/tourist-place/kavalur-observatory/",
+  "best_time": "Check official Saturday/public viewing permission in advance.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Regulated visitor access."
+  },
+  "verify_notes": "Map coordinates, public visiting hours, and prior permission rules — verify locally.",
+  "official_url": "https://tirupathur.nic.in/tourist-place/kavalur-observatory/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

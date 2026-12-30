@@ -1,0 +1,26 @@
+{
+  "slug": "kanchanagiri-hills",
+  "city": "ranipet",
+  "name_en": "Kanchanagiri Hills",
+  "name_ta": "காஞ்சனகிரி மலை",
+  "category": "hill-heritage",
+  "coordinates": null,
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A scenic hill heritage landmark featured in Ranipet district’s official tourist places directory.",
+  "history_ta": "ராணிப்பேட்டை மாவட்டச் சுற்றுலாத் தலங்களில் இடம்பெற்றுள்ள காஞ்சனகிரி மலை, இயற்கை எழில் மற்றும் ஆன்மீகச் சிறப்பு கொண்டதாகும்.",
+  "source": "https://ranipet.nic.in/tourist-place/kanchanagiri-hills/",
+  "best_time": "Early morning or late afternoon.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Peaceful local hill spot."
+  },
+  "verify_notes": "Map coordinates and visiting hours — verify locally.",
+  "official_url": "https://ranipet.nic.in/tourist-place/kanchanagiri-hills/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

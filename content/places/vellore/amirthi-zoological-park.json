@@ -1,0 +1,26 @@
+{
+  "slug": "amirthi-zoological-park",
+  "city": "vellore",
+  "name_en": "Amirthi Zoological Park",
+  "name_ta": "அமிர்தி உயிரியல் பூங்கா",
+  "category": "park",
+  "coordinates": null,
+  "visit_duration_minutes": 120,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Set 25 km south of Vellore inside the scenic Amirthi Forests, this park introduces visitors to native wildlife and forested hill surroundings.",
+  "history_ta": "வேலூருக்குத் தெற்கே 25 கி.மீ. தொலைவில் அமிர்தி வனப்பகுதியில் அமைந்துள்ள இப்பூங்கா, இயற்கைச் சூழலில் வனவிலங்குகளையும் பசுமையையும் காணும் இடமாகும்.",
+  "source": "https://vellore.nic.in/tourist-place/amirthi-zoological-park/",
+  "best_time": "Morning visit; check weekly closure day.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular weekend family outing."
+  },
+  "verify_notes": "Map coordinates, opening hours, weekly holiday, and entry fee — verify locally.",
+  "official_url": "https://vellore.nic.in/tourist-place/amirthi-zoological-park/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "fort-st-david",
+  "city": "cuddalore",
+  "name_en": "Fort St. David (Ruins)",
+  "name_ta": "புனித டேவிட் கோட்டை எச்சங்கள்",
+  "category": "fort",
+  "coordinates": {
+    "lat": 11.738964,
+    "lng": 79.779956
+  },
+  "visit_duration_minutes": 45,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A historic British colonial fort along the Coromandel Coast near Cuddalore, today preserved as evocative ruins overlooking the coast.",
+  "history_ta": "கடலூர் அருகே சோழமண்டலக் கடற்கரையில் அமைந்திருந்த ஆங்கிலேயர் கால வரலாற்றுக் கோட்டையான புனித டேவிட் கோட்டையின் எச்சங்கள் இன்று காணப்படுகின்றன.",
+  "source": "https://cuddalore.nic.in/tourist-place/fort-st-david/",
+  "best_time": "Late afternoon near Silver Beach.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Quiet historical ruins."
+  },
+  "verify_notes": "Access hours and safety conditions — verify locally.",
+  "official_url": "https://cuddalore.nic.in/tourist-place/fort-st-david/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

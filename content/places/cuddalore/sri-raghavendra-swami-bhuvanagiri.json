@@ -1,0 +1,29 @@
+{
+  "slug": "sri-raghavendra-swami-bhuvanagiri",
+  "city": "cuddalore",
+  "name_en": "Sri Raghavendra Swami Birthplace, Bhuvanagiri",
+  "name_ta": "புவனகிரி ஸ்ரீ ராகவேந்திர சுவாமி அவதாரத் தலம்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 11.441928,
+    "lng": 79.645531
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Bhuvanagiri in Cuddalore district is revered as the birthplace of the South Indian saint Sri Raghavendra Swami.",
+  "history_ta": "கடலூர் மாவட்டம் புவனகிரி, தென்னிந்திய மகான் ஸ்ரீ ராகவேந்திர சுவாமிகளின் அவதாரத் தலமாகப் போற்றப்படுகிறது.",
+  "source": "https://cuddalore.nic.in/tourist-place/sri-raghavendra-swami/",
+  "best_time": "Morning or evening.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Busier on Thursdays and Aradhana days."
+  },
+  "verify_notes": "Opening hours and fees — verify locally.",
+  "official_url": "https://cuddalore.nic.in/tourist-place/sri-raghavendra-swami/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

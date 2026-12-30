@@ -1,0 +1,26 @@
+{
+  "slug": "vilapakkam",
+  "city": "ranipet",
+  "name_en": "Vilapakkam Heritage Site",
+  "name_ta": "விளாப்பாக்கம் வரலாற்றுத் தலம்",
+  "category": "hill-heritage",
+  "coordinates": null,
+  "visit_duration_minutes": 45,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Officially listed heritage site in Ranipet district preserved for its historical and archaeological significance.",
+  "history_ta": "ராணிப்பேட்டை மாவட்டத்தின் வரலாற்று மற்றும் தொல்லியல் முக்கியத்துவம் வாய்ந்த இடமாக விளாப்பாக்கம் மாவட்டச் சுற்றுலாப் பட்டியலில் இடம்பெற்றுள்ளது.",
+  "source": "https://ranipet.nic.in/tourist-place/vilapakkam/",
+  "best_time": "Morning or afternoon.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Un-crowded heritage site."
+  },
+  "verify_notes": "Map coordinates and visiting hours — verify locally.",
+  "official_url": "https://ranipet.nic.in/tourist-place/vilapakkam/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

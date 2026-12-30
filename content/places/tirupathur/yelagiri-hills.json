@@ -1,0 +1,26 @@
+{
+  "slug": "yelagiri-hills",
+  "city": "tirupathur",
+  "name_en": "Yelagiri Hills",
+  "name_ta": "ஏலகிரி மலை",
+  "category": "hill-heritage",
+  "coordinates": null,
+  "visit_duration_minutes": 240,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A peaceful Eastern Ghats hill station in Tirupathur district featuring the Yelagiri Nature Park, Punganoor Lake, and green orchards.",
+  "history_ta": "திருப்பத்தூர் மாவட்டத்தின் கிழக்குத் தொடர்ச்சி மலையில் அமைந்துள்ள ஏலகிரி மலை, இயற்கைப் பூங்கா, ஏரி மற்றும் பசுமையான தோட்டங்களுக்குப் பெயர் பெற்ற அமைதியான மலைவாசஸ்தலமாகும்.",
+  "source": "https://tirupathur.nic.in/tourist-place/yelagiri-hills/",
+  "best_time": "Full-day hill trip or overnight stay.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular weekend getaway from Chennai and Bengaluru."
+  },
+  "verify_notes": "Map coordinates and park/boating fees — verify locally.",
+  "official_url": "https://tirupathur.nic.in/tourist-place/yelagiri-hills/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

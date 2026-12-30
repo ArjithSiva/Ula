@@ -1,0 +1,29 @@
+{
+  "slug": "chidambaram-natarajar-temple",
+  "city": "cuddalore",
+  "name_en": "Thillai Natarajar Temple, Chidambaram",
+  "name_ta": "தில்லை நடராஜர் கோயில், சிதம்பரம்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 11.399569,
+    "lng": 79.693558
+  },
+  "visit_duration_minutes": 120,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Also known as Thillai Natarajar Temple, this celebrated Shiva shrine in Chidambaram is a cornerstone of Tamil temple architecture and Bharatanatyam tradition.",
+  "history_ta": "தில்லை நடராஜர் கோயில் எனப் போற்றப்படும் சிதம்பரம் நடராஜர் கோயில், தமிழ் கோயில் கட்டிடக்கலை மற்றும் நாட்டிய மரபின் மிக உயர்ந்த சின்னமாகும்.",
+  "source": "https://cuddalore.nic.in/tourist-place/chidamabaram/",
+  "best_time": "Early morning or evening reopen.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Major pilgrimage town, peak during Arudhra and Aani Thirumanjanam."
+  },
+  "verify_notes": "Opening hours and midday closure timings — verify locally.",
+  "official_url": "https://cuddalore.nic.in/tourist-place/chidamabaram/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

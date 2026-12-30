@@ -1,0 +1,29 @@
+{
+  "slug": "vadalur-sathyagnana-sabai",
+  "city": "cuddalore",
+  "name_en": "Vadalur Sathya Gnana Sabai (Vallalar Deiva Nilayam)",
+  "name_ta": "வடலூர் சத்திய ஞான சபை",
+  "category": "heritage-hall",
+  "coordinates": {
+    "lat": 11.548854,
+    "lng": 79.545984
+  },
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Arulmigu Thiru Arutprakasa Vallalar Deiva Nilayam at Vadalur, home to the Sathya Gnana Sabai founded by Saint Ramalinga Adigalar (Vallalar).",
+  "history_ta": "திருவருட்பிரகாச வள்ளலார் இராமலிங்க அடிகளாரால் நிறுவப்பட்ட வடலூர் சத்திய ஞான சபை, தமிழ்நாட்டின் முக்கிய ஆன்மீக மற்றும் சமூகச் சீர்திருத்தத் தலமாகும்.",
+  "source": "https://cuddalore.nic.in/tourist-place/vadalur-sathyagnana-sabai/",
+  "best_time": "Morning or evening; extremely busy on Thai Poosam.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Very large gatherings during Thai Poosam Jothi Darshan."
+  },
+  "verify_notes": "Opening hours and festival rules — verify locally.",
+  "official_url": "https://cuddalore.nic.in/tourist-place/vadalur-sathyagnana-sabai/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

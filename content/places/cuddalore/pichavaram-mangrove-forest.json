@@ -1,0 +1,29 @@
+{
+  "slug": "pichavaram-mangrove-forest",
+  "city": "cuddalore",
+  "name_en": "Pichavaram Mangrove Forest",
+  "name_ta": "பிச்சாவரம் சதுப்புநிலக் காடு",
+  "category": "park",
+  "coordinates": {
+    "lat": 11.428841,
+    "lng": 79.781042
+  },
+  "visit_duration_minutes": 150,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Spread over 1,478.64 hectares near Chidambaram, Pichavaram is one of India’s largest and best-preserved mangrove ecosystems explored via tranquil boat channels.",
+  "history_ta": "சிதம்பரம் அருகே 1,478.64 ஹெக்டேர் பரப்பளவில் அமைந்துள்ள பிச்சாவரம், இந்தியாவின் மிகப் பெரிய மற்றும் நன்கு பாதுகாக்கப்பட்ட சதுப்புநிலக் காடுகளில் ஒன்றாகும்.",
+  "source": "https://cuddalore.nic.in/tourist-place/pichavaram/",
+  "best_time": "Early morning for calm water and birdwatching.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Popular boat-house destination on weekends."
+  },
+  "verify_notes": "TTDC boating timings and ticket rates — verify locally.",
+  "official_url": "https://cuddalore.nic.in/tourist-place/pichavaram/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

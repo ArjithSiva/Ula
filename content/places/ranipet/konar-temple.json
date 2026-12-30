@@ -1,0 +1,26 @@
+{
+  "slug": "konar-temple",
+  "city": "ranipet",
+  "name_en": "Konar Temple",
+  "name_ta": "கோனார் கோயில்",
+  "category": "temple",
+  "coordinates": null,
+  "visit_duration_minutes": 45,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Built of green stone, Konar Temple is noted on the Ranipet district portal as an important monument representing the transition from late Pallava to early Chola art and architecture.",
+  "history_ta": "பச்சை நிறக் கல்லால் கட்டப்பட்ட கோனார் கோயில், பிற்காலப் பல்லவர் காலத்திலிருந்து முற்காலச் சோழர் கலைக்கு மாறிய கட்டடக்கலைப் பண்பை வெளிப்படுத்தும் முக்கியச் சின்னமாகும்.",
+  "source": "https://ranipet.nic.in/tourist-place/konar-temple/",
+  "best_time": "Morning or late afternoon.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Quiet heritage monument."
+  },
+  "verify_notes": "Map coordinates, opening hours, and entry fee — verify locally.",
+  "official_url": "https://ranipet.nic.in/tourist-place/konar-temple/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

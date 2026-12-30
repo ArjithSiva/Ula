@@ -1,0 +1,29 @@
+{
+  "slug": "samiyarpettai-beach",
+  "city": "cuddalore",
+  "name_en": "Samiyarpettai Beach",
+  "name_ta": "சாமியார்பேட்டை கடற்கரை",
+  "category": "park",
+  "coordinates": {
+    "lat": 11.549257,
+    "lng": 79.75411
+  },
+  "visit_duration_minutes": 60,
+  "hours": "Open beach",
+  "entry_fee": "Free",
+  "history_en": "A calm, less-crowded coastal stretch along the Bay of Bengal in Cuddalore district.",
+  "history_ta": "கடலூர் மாவட்டத்தில் அமைதியான கடல் அழகை ரசிக்கக்கூடிய சாமியார்பேட்டை கடற்கரை ஆகும்.",
+  "source": "https://cuddalore.nic.in/tourist-place/samiyarpettai-beach/",
+  "best_time": "Early morning or sunset.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Much quieter than Silver Beach."
+  },
+  "verify_notes": "Observe local sea safety advisories.",
+  "official_url": "https://cuddalore.nic.in/tourist-place/samiyarpettai-beach/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

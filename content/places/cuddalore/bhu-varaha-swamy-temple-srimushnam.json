@@ -1,0 +1,29 @@
+{
+  "slug": "bhu-varaha-swamy-temple-srimushnam",
+  "city": "cuddalore",
+  "name_en": "Bhu Varaha Swamy Temple, Srimushnam",
+  "name_ta": "ஸ்ரீமுஷ்ணம் பூவராக சுவாமி கோயில்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 11.401964,
+    "lng": 79.40547
+  },
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located at Srimushnam in Cuddalore district, Sri Bhu Varaha Swamy Temple is one of South India’s revered ancient Vaishnava shrines.",
+  "history_ta": "கடலூர் மாவட்டம் ஸ்ரீமுஷ்ணத்தில் அமைந்துள்ள பூவராக சுவாமி கோயில், தென்னிந்தியாவின் புகழ்பெற்ற பழமையான வைணவத் திருத்தலங்களில் ஒன்றாகும்.",
+  "source": "https://cuddalore.nic.in/tourist-place/bhu-varaha-swamy-temple/",
+  "best_time": "Morning before midday break or evening.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier on weekends and festival days."
+  },
+  "verify_notes": "Opening hours and fees — verify locally.",
+  "official_url": "https://cuddalore.nic.in/tourist-place/bhu-varaha-swamy-temple/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}
