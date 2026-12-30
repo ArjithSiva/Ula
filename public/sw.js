@@ -2,7 +2,7 @@
 // Policy: NEVER prefetch or scrape tile.openstreetmap.org or auto-cache OpenFreeMap tiles.
 // Never precache or runtime-cache the lazy-loaded ~1 MB maplibre-gl chunk.
 
-const SHELL_CACHE = 'ula-shell-v2';
+const SHELL_CACHE = 'ula-shell-v3';
 const SAVED_CACHE = 'ula-saved-v1';
 const RUNTIME_CACHE = 'ula-runtime-v1';
 const MAX_RUNTIME_ENTRIES = 40;
