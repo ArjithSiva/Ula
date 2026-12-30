@@ -1,0 +1,29 @@
+{
+  "slug": "poondi-reservoir",
+  "city": "tiruvallur",
+  "name_en": "Poondi Reservoir (Sathyamoorthy Sagar)",
+  "name_ta": "பூண்டி நீர்த்தேக்கம் (சத்தியமூர்த்தி சாகர்)",
+  "category": "park",
+  "coordinates": {
+    "lat": 13.2113977,
+    "lng": 79.869232
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Constructed in 1944 across the Kosathalaiyar (Kotralai) River 60 km from Chennai with a capacity of 2,573 mcft, Poondi Reservoir (Sathyamoorthy Sagar) is a vital drinking-water source for Chennai.",
+  "history_ta": "1944-இல் கொசஸ்தலையாற்றின் குறுக்கே கட்டப்பட்ட பூண்டி நீர்த்தேக்கம் (சத்தியமூர்த்தி சாகர்), 2,573 மில்லியன் கன அடி கொள்ளளவுடன் சென்னைக்கு முக்கியக் குடிநீர் ஆதாரமாக விளங்குகிறது.",
+  "source": "https://tiruvallur.nic.in/tourist-place/poondi-reservoir-tiruvallur-taluk/",
+  "best_time": "Late afternoon or sunset.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Open lakeside viewpoint."
+  },
+  "verify_notes": "Public access rules along the dam bund — verify locally.",
+  "official_url": "https://tiruvallur.nic.in/tourist-place/poondi-reservoir-tiruvallur-taluk/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

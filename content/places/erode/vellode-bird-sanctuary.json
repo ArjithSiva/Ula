@@ -1,0 +1,26 @@
+{
+  "slug": "vellode-bird-sanctuary",
+  "city": "erode",
+  "name_en": "Vellode Bird Sanctuary",
+  "name_ta": "வெள்ளோடு பறவைகள் சரணாலயம்",
+  "category": "park",
+  "coordinates": null,
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "About 15 km from Erode, this 0.77 km² lake sanctuary near Vellode hosts thousands of resident and migratory birds including cormorants, teals, pintail ducks, pelicans, and darters.",
+  "history_ta": "ஈரோட்டிலிருந்து சுமார் 15 கி.மீ. தொலைவிலுள்ள வெள்ளோடு பறவைகள் சரணாலயம், நீர் காகங்கள், வாத்துகள், கூழைக்கடாக்கள் மற்றும் பல வலசைப் பறவைகளின் புகலிடமாக விளங்குகிறது.",
+  "source": "https://erode.nic.in/tourist-place/birds-sanctuary-vellode/",
+  "best_time": "Early morning during the migratory season.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Quiet birdwatching reserve; bring binoculars."
+  },
+  "verify_notes": "Coordinates not provided on official NIC page (map pin: verify locally). Confirm hours & fees locally.",
+  "official_url": "https://erode.nic.in/tourist-place/birds-sanctuary-vellode/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

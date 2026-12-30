@@ -1,0 +1,26 @@
+{
+  "slug": "government-museum-erode",
+  "city": "erode",
+  "name_en": "Government Museum, Erode",
+  "name_ta": "அரசு அருங்காட்சியகம், ஈரோடு",
+  "category": "museum",
+  "coordinates": null,
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Established in 1987 inside the V.O.C. Park campus in Erode, this museum preserves regional art, anthropology, and archaeology collections—including Kongu Chola inscriptions and artefacts from Bargur.",
+  "history_ta": "1987-இல் ஈரோடு வ.உ.சி. பூங்கா வளாகத்தில் தொடங்கப்பட்ட அரசு அருங்காட்சியகம், கொங்கு சோழர் கல்வெட்டுகள், பர்கூர் தொல்லியல் பொருட்கள் மற்றும் கலை–மானுடவியல் சேகரிப்புகளைக் கொண்டுள்ளது.",
+  "source": "https://erode.nic.in/tourist-place/government-museum-erode/",
+  "best_time": "Midday indoor visit.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Open on Sundays per official NIC page; confirm weekly holiday."
+  },
+  "verify_notes": "Coordinates not provided on official NIC page (map pin: verify locally). Confirm hours, weekly holiday & ticket fee locally.",
+  "official_url": "https://erode.nic.in/tourist-place/government-museum-erode/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

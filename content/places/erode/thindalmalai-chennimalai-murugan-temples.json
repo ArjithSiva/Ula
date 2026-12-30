@@ -1,0 +1,26 @@
+{
+  "slug": "thindalmalai-chennimalai-murugan-temples",
+  "city": "erode",
+  "name_en": "Thindalmalai & Chennimalai Murugan Temples",
+  "name_ta": "திண்டல்மலை மற்றும் சென்னிமலை முருகன் கோயில்கள்",
+  "category": "hill-heritage",
+  "coordinates": null,
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Two celebrated hilltop Murugan shrines highlighted on Erode’s district portal: Thindalmalai (5 km from Erode) and Chennimalai (30 km from Erode, 12 km from Perundurai).",
+  "history_ta": "ஈரோட்டிலிருந்து 5 கி.மீ. தொலைவிலுள்ள திண்டல்மலை மற்றும் 30 கி.மீ. தொலைவிலுள்ள சென்னிமலை ஆகிய இரு குன்றுக் கோயில்களும் ஈரோடு மாவட்டத்தின் புகழ்பெற்ற முருகன் தலங்களாகும்.",
+  "source": "https://erode.nic.in/tourist-place/murugan-temples/",
+  "best_time": "Morning or evening darshan.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busiest on Krithigai, Thai Poosam, and festival days."
+  },
+  "verify_notes": "Official NIC page groups both shrines without coordinates (map pin: verify locally). Confirm darshan hours & fees locally.",
+  "official_url": "https://erode.nic.in/tourist-place/murugan-temples/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

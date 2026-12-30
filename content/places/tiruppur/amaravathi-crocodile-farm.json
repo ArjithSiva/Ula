@@ -1,0 +1,29 @@
+{
+  "slug": "amaravathi-crocodile-farm",
+  "city": "tiruppur",
+  "name_en": "Amaravathi Crocodile Farm",
+  "name_ta": "அமராவதி முதலைப் பண்ணை",
+  "category": "park",
+  "coordinates": {
+    "lat": 10.417684,
+    "lng": 77.272888
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Conservation centre beside Amaravathi Reservoir supporting South India’s largest wild breeding population of mugger (marsh) crocodiles across the Amaravathi, Chinnar, Thennar, and Pambar rivers.",
+  "history_ta": "அமராவதி நீர்த்தேக்கத்தின் அருகே அமைந்துள்ள இப்பண்ணை, தென்னிந்தியாவின் மிகப்பெரிய சதுப்புநில முதலை (மக்கர்) இனப்பெருக்கப் பகுதியைப் பாதுகாக்கிறது.",
+  "source": "https://tiruppur.nic.in/tourist-place/amaravathi-crocodile-farm/",
+  "best_time": "Morning visit before midday heat.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Educational wildlife stop paired with Amaravathi Dam."
+  },
+  "verify_notes": "Opening hours and Forest Department entry fees — verify locally.",
+  "official_url": "https://tiruppur.nic.in/tourist-place/amaravathi-crocodile-farm/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

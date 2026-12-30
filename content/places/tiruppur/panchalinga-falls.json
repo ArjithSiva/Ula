@@ -1,0 +1,29 @@
+{
+  "slug": "panchalinga-falls",
+  "city": "tiruppur",
+  "name_en": "Panchalinga Waterfalls",
+  "name_ta": "பஞ்சலிங்க அருவி",
+  "category": "park",
+  "coordinates": {
+    "lat": 10.451551,
+    "lng": 77.151671
+  },
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Cascading about 5 m near Udumalpet with the Thirumoorthi and Amanalingeswarar temples roughly 3 km away, Panchalinga Waterfalls sits against the scenic Thirumoorthi hills.",
+  "history_ta": "உடுமலைப்பேட்டைக்கு அருகே திருமூர்த்தி மற்றும் அமணலிங்கேஸ்வரர் கோயில்களிலிருந்து சுமார் 3 கி.மீ. தொலைவில், திருமூர்த்தி மலைப் பின்னணியில் பஞ்சலிங்க அருவி அமைந்துள்ளது.",
+  "source": "https://tiruppur.nic.in/tourist-place/panchalinga-falls/",
+  "best_time": "Morning; best flow between November and June.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busiest on weekends and holidays."
+  },
+  "verify_notes": "Safety restrictions, hours, and entry fees — verify locally.",
+  "official_url": "https://tiruppur.nic.in/tourist-place/panchalinga-falls/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

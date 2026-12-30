@@ -1,0 +1,29 @@
+{
+  "slug": "theerthamalai",
+  "city": "dharmapuri",
+  "name_en": "Theerthamalai (Sri Theerthagirishwarar Temple)",
+  "name_ta": "தீர்த்தமலை (ஸ்ரீ தீர்த்தகிரீஸ்வரர் கோயில்)",
+  "category": "hill-heritage",
+  "coordinates": {
+    "lat": 12.0991017,
+    "lng": 78.5844818
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located 60 km from Dharmapuri in Harur taluk, Theerthamalai hosts the hilltop Sri Theerthagirishwarar Temple, patronized generously by Chola and Vijayanagara kings and drawing major crowds during Maha Shivaratri.",
+  "history_ta": "தருமபுரியிலிருந்து 60 கி.மீ. தொலைவில் அரூர் வட்டத்தில் குன்றின் மீது அமைந்துள்ள ஸ்ரீ தீர்த்தகிரீஸ்வரர் கோயில், சோழ மற்றும் விஜயநகர மன்னர்களால் ஆதரிக்கப்பட்ட புனிதத் தலமாகும்.",
+  "source": "https://dharmapuri.nic.in/tourist-place/theerthamalai/",
+  "best_time": "Early morning or late afternoon for hill climb.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Peak crowds during Maha Shivaratri."
+  },
+  "verify_notes": "Darshan hours, step path timing, and fees — verify locally.",
+  "official_url": "https://dharmapuri.nic.in/tourist-place/theerthamalai/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

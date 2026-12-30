@@ -1,0 +1,29 @@
+{
+  "slug": "thirumoorthi-dam",
+  "city": "tiruppur",
+  "name_en": "Thirumoorthi Dam",
+  "name_ta": "திருமூர்த்தி அணை",
+  "category": "park",
+  "coordinates": {
+    "lat": 10.4701293,
+    "lng": 77.1411035
+  },
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Built across the Palar River originating on the northern slopes of the Anamalai Hills, Thirumoorthi Dam is a scenic day-trip reservoir surrounded by fields, coconut groves, and boating options.",
+  "history_ta": "ஆனைமலையின் வடக்குச் சரிவில் உருவாகும் பாலாற்றின் குறுக்கே கட்டப்பட்ட திருமூர்த்தி அணை, படகு சவாரி மற்றும் இயற்கை எழில் நிறைந்த ஒருநாள் சுற்றுலாத் தலமாகும்.",
+  "source": "https://tiruppur.nic.in/tourist-place/thirumoorthi-dam/",
+  "best_time": "Morning or late afternoon.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular paired visit with Panchalinga Falls."
+  },
+  "verify_notes": "Boating availability, park hours, and entry fees — verify locally.",
+  "official_url": "https://tiruppur.nic.in/tourist-place/thirumoorthi-dam/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "bhavanisagar-kodiveri-dams",
+  "city": "erode",
+  "name_en": "Bhavanisagar & Kodiveri Dams",
+  "name_ta": "பவானிசாகர் மற்றும் கொடிவேரி அணைகள்",
+  "category": "park",
+  "coordinates": null,
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Erode’s signature river-engineering landmarks along the Bhavani River: Bhavanisagar Dam (16 km from Sathyamangalam) and Kodiveri Dam (10 km from Gobichettipalayam, 55 km from Erode).",
+  "history_ta": "பவானி ஆற்றின் குறுக்கே அமைந்துள்ள பவானிசாகர் அணை (சத்தியமங்கலத்திலிருந்து 16 கி.மீ.) மற்றும் கொடிவேரி அணை (கோபிசெட்டிபாளையத்திலிருந்து 10 கி.மீ.) ஆகியவை ஈரோட்டின் முக்கிய நீர்நிலைத் தலங்களாகும்.",
+  "source": "https://erode.nic.in/tourist-place/dams/",
+  "best_time": "Morning or late afternoon.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Very popular weekend picnic spots."
+  },
+  "verify_notes": "Official NIC page groups both dams together without coordinates (map pin: verify locally). Confirm access hours & fees locally.",
+  "official_url": "https://erode.nic.in/tourist-place/dams/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

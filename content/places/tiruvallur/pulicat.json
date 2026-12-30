@@ -1,0 +1,29 @@
+{
+  "slug": "pulicat",
+  "city": "tiruvallur",
+  "name_en": "Pulicat (Lagoon & Heritage Town)",
+  "name_ta": "பழவேற்காடு (ஏரி மற்றும் வரலாற்று நகரம்)",
+  "category": "park",
+  "coordinates": {
+    "lat": 13.4213695,
+    "lng": 80.324741
+  },
+  "visit_duration_minutes": 120,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Almost 60 km north of Chennai beside the barrier island separating Pulicat Lagoon from the Bay of Bengal, historic Pulicat served as a major Dutch settlement with a fort built in 1609 before coming under British control in 1825.",
+  "history_ta": "சென்னைக்கு வடக்கே சுமார் 60 கி.மீ. தொலைவில் பழவேற்காடு ஏரிக்கும் வங்காள விரிகுடாவுக்கும் இடையே அமைந்துள்ள இவ்விடம், 1609-இல் டச்சுக்காரர்கள் கோட்டை கட்டிய வரலாற்றுச் சிறப்பு கொண்டது.",
+  "source": "https://tiruvallur.nic.in/tourist-place/pulicat/",
+  "best_time": "Early morning for lagoon breeze and heritage walk.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Popular winter day-trip from Chennai."
+  },
+  "verify_notes": "Boating permissions, Dutch cemetery/lighthouse hours & fees — verify locally.",
+  "official_url": "https://tiruvallur.nic.in/tourist-place/pulicat/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

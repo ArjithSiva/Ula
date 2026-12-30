@@ -1,0 +1,26 @@
+{
+  "slug": "aadhi-thiruvarangam",
+  "city": "kallakurichi",
+  "name_en": "Aadhi Thiruvarangam Ranganatha Swamy Temple",
+  "name_ta": "ஆதி திருவரங்கம் அரங்கநாத சுவாமி கோயில்",
+  "category": "temple",
+  "coordinates": null,
+  "visit_duration_minutes": 60,
+  "hours": "6:00 AM–8:00 PM (confirm locally)",
+  "entry_fee": "verify locally",
+  "history_en": "An ancient Vishnu shrine near the Thenpennai River dedicated to Ranganatha Swamy and Rangavalli Thayar with the Chandra Pushkarani tank, locally revered as Aadhirangam predating Srirangam.",
+  "history_ta": "தென்பெண்ணை ஆற்றுக்கு அருகே அமைந்துள்ள ஆதி திருவரங்கம் கோயில், அரங்கநாத சுவாமி மற்றும் ரங்கவல்லித் தாயாருக்கு அர்ப்பணிக்கப்பட்ட மிகப் பழமையான வைணவத் தலமாகப் போற்றப்படுகிறது.",
+  "source": "https://kallakurichi.nic.in/tourist-place/aadhithiruvarangam/",
+  "best_time": "Morning or evening darshan.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busy on Purattasi Saturdays, Pournami, and Vaikunda Ekadasi."
+  },
+  "verify_notes": "Official NIC page lists 6:00 AM–8:00 PM (confirm midday break locally). Coordinates not provided (map pin: verify locally).",
+  "official_url": "https://kallakurichi.nic.in/tourist-place/aadhithiruvarangam/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "hanumantheertham",
+  "city": "krishnagiri",
+  "name_en": "Hanumantheertham",
+  "name_ta": "அனுமந்தீர்த்தம்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 12.191238,
+    "lng": 78.546598
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Situated on the banks of the Thenpennai River 10 km from Uthangarai, Hanumantheertham is traditionally linked to Theerthamalai and the Ramayana legend of Hanuman spilling sacred Ganges water here. Large crowds gather during the Tamil month of Adi.",
+  "history_ta": "ஊத்தங்கரையிலிருந்து 10 கி.மீ. தொலைவில் தென்பெண்ணை ஆற்றங்கரையில் அமைந்துள்ள அனுமந்தீர்த்தம், தீர்த்தமலையோடு தொடர்புடைய இராமாயணப் புராணச் சிறப்பு கொண்டது. ஆடி மாதத்தில் பக்தர்கள் அதிகம் திரள்வர்.",
+  "source": "https://krishnagiri.nic.in/tourist-place/hanumantheertham/",
+  "best_time": "Morning visit; peak gathering in Adi (July–August).",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Quiet most of the year; busy in Adi month."
+  },
+  "verify_notes": "Official NIC page mentions morning timing starting 6:30 AM (end time truncated). Confirm full hours & fees locally.",
+  "official_url": "https://krishnagiri.nic.in/tourist-place/hanumantheertham/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

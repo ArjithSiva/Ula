@@ -1,0 +1,29 @@
+{
+  "slug": "krishnagiri-museum",
+  "city": "krishnagiri",
+  "name_en": "Krishnagiri Government Museum",
+  "name_ta": "கிருஷ்ணகிரி அரசு அருங்காட்சியகம்",
+  "category": "museum",
+  "coordinates": {
+    "lat": 12.524323,
+    "lng": 78.221213
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Opened in 1993 on Gandhi Road in Krishnagiri, this district museum displays art, archaeology, anthropology, geology, botany, and zoology collections—notably hero stones and prehistoric Paleolithic, Neolithic, and Megalithic tools unearthed across the district.",
+  "history_ta": "1993-இல் கிருஷ்ணகிரி காந்தி சாலையில் தொடங்கப்பட்ட இம்மாவட்ட அருங்காட்சியகம், நடுகற்கள் மற்றும் பழைய, புதிய, பெருங்கற்காலத் தொல்லியல் கருவிகள் உள்ளிட்ட பல்துறைச் சேகரிப்புகளைக் காட்சிப்படுத்துகிறது.",
+  "source": "https://krishnagiri.nic.in/tourist-place/krishnagiri-museum/",
+  "best_time": "Midday indoor visit.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Calm educational stop in central Krishnagiri."
+  },
+  "verify_notes": "Opening hours, weekly holiday, and ticket fee — verify locally.",
+  "official_url": "https://krishnagiri.nic.in/tourist-place/krishnagiri-museum/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

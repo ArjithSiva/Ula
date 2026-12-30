@@ -1,0 +1,29 @@
+{
+  "slug": "chandra-choodaswarar-temple",
+  "city": "krishnagiri",
+  "name_en": "Chandra Choodaswarar Temple, Hosur",
+  "name_ta": "சந்திர சூடேஸ்வரர் கோயில், ஓசூர்",
+  "category": "hill-heritage",
+  "coordinates": {
+    "lat": 12.728497,
+    "lng": 77.838641
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A prominent hill temple in Hosur dedicated to Shiva as Chandra Choodaswarar with Maragathambal. Stone inscriptions at the shrine attest to its 11th-century Chola heritage under Rajaraja Chola and Kulothunga Chola.",
+  "history_ta": "ஓசூரில் குன்றின் மீது அமைந்துள்ள மரகதாம்பாள் உடனுறை சந்திர சூடேஸ்வரர் கோயிலில் உள்ள கல்வெட்டுகள், இத்தலம் கி.பி. 11-ஆம் நூற்றாண்டு சோழர் காலப் பழமையானது என்பதைக் காட்டுகின்றன.",
+  "source": "https://krishnagiri.nic.in/tourist-place/chandra-choodaswarar-temple/",
+  "best_time": "Morning or evening darshan with hilltop views.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Daily pilgrims from Hosur, Krishnagiri, and neighbouring states."
+  },
+  "verify_notes": "Opening hours and special darshan fees — verify locally.",
+  "official_url": "https://krishnagiri.nic.in/tourist-place/chandra-choodaswarar-temple/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

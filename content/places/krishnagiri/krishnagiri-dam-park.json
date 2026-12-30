@@ -1,0 +1,29 @@
+{
+  "slug": "krishnagiri-dam-park",
+  "city": "krishnagiri",
+  "name_en": "Krishnagiri Dam Park",
+  "name_ta": "கிருஷ்ணகிரி அணைப் பூங்கா",
+  "category": "park",
+  "coordinates": {
+    "lat": 12.47526,
+    "lng": 78.185968
+  },
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Constructed across the Thenpennai River between 1955 and 1957 during Chief Minister K. Kamaraj’s tenure, Krishnagiri Dam lies 10 km from Krishnagiri town and is bordered by roughly 50 acres of landscaped flower gardens and children’s play areas.",
+  "history_ta": "1955–1957 காலத்தில் முன்னாள் முதலமைச்சர் காமராஜர் ஆட்சியில் தென்பெண்ணை ஆற்றின் குறுக்கே கட்டப்பட்ட கிருஷ்ணகிரி அணை, இருபுறமும் சுமார் 50 ஏக்கர் பூங்கா மற்றும் சிறுவர் விளையாட்டுப் பகுதிகளைக் கொண்டுள்ளது.",
+  "source": "https://krishnagiri.nic.in/tourist-place/krishnagiri-dam-park/",
+  "best_time": "Late afternoon or evening.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular family destination on weekends."
+  },
+  "verify_notes": "Garden hours and entry fees — verify locally.",
+  "official_url": "https://krishnagiri.nic.in/tourist-place/krishnagiri-dam-park/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

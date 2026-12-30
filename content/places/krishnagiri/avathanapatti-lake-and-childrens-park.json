@@ -1,0 +1,29 @@
+{
+  "slug": "avathanapatti-lake-and-childrens-park",
+  "city": "krishnagiri",
+  "name_en": "Avathanapatti Lake & Children’s Park",
+  "name_ta": "அவதானப்பட்டி ஏரி மற்றும் சிறுவர் பூங்கா",
+  "category": "park",
+  "coordinates": {
+    "lat": 12.48606,
+    "lng": 78.215516
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located off the Salem–Bengaluru highway near Krishnagiri town, Avathanapatti Lake receives perennial overflow from Krishnagiri Dam and is paired with a family children’s park.",
+  "history_ta": "கிருஷ்ணகிரி நகருக்கு அருகே சேலம்–பெங்களூரு தேசிய நெடுஞ்சாலையில் அமைந்துள்ள அவதானப்பட்டி ஏரி, கிருஷ்ணகிரி அணையிலிருந்து ஆண்டு முழுவதும் நீர் பெற்றுச் சிறுவர் பூங்காவுடன் காட்சியளிக்கிறது.",
+  "source": "https://krishnagiri.nic.in/tourist-place/avathanapatti-lake-and-childrens-park/",
+  "best_time": "Late afternoon or evening.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Local family outing spot."
+  },
+  "verify_notes": "Park hours and entry fees — verify locally.",
+  "official_url": "https://krishnagiri.nic.in/tourist-place/avathanapatti-lake-and-childrens-park/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

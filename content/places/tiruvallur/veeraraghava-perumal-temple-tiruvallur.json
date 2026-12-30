@@ -1,0 +1,29 @@
+{
+  "slug": "veeraraghava-perumal-temple-tiruvallur",
+  "city": "tiruvallur",
+  "name_en": "Lord Veeraraghava Perumal Temple, Tiruvallur",
+  "name_ta": "அருள்மிகு வீரராகவப் பெருமாள் கோயில், திருவள்ளூர்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 13.1431078,
+    "lng": 79.9064472
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A historic Vishnu shrine in the heart of Tiruvallur town, linked to the legend of Sage Purupunyar performing a year-long Sali Yajna before Lord Narayana manifested here.",
+  "history_ta": "திருவள்ளூர் நகரின் மையத்தில் அமைந்துள்ள அருள்மிகு வீரராகவப் பெருமாள் கோயில், புருபுண்ய முனிவரின் வேள்விக்கு அருளித் திருமால் எழுந்தருளிய பழமையான திருத்தலமாகும்.",
+  "source": "https://tiruvallur.nic.in/tourist-place/lord-veeraraghava-perumal-temple-tiruvallur/",
+  "best_time": "Morning or evening darshan.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Very busy on Amavasai days."
+  },
+  "verify_notes": "Darshan hours and special entry fees — verify locally.",
+  "official_url": "https://tiruvallur.nic.in/tourist-place/lord-veeraraghava-perumal-temple-tiruvallur/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

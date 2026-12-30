@@ -12,7 +12,20 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
-## All-38-District Expansion — Wave 5 (Committed locally on main)
+## All-38-District Expansion — Wave 6 (Committed locally on main) — **38 / 38 COMPLETE**
+- **Status:** Complete locally, verified (`validate:places`, `test:planner`, `check`, `build` with `PUBLIC_SITE_URL`, `verify:qr`), and committed locally on `main`.
+- **Final 38-district total:** **245 verified official stops across all 38 districts** (`138` with verified official coordinates; `107` with `coordinates: null`; `38/38` verified `.nic.in` tourism portals).
+- **New Wave 6 districts (34 stops total, all HTTP 200 `.nic.in` sources, `checked_date: 2026-12-30`):**
+  - **`krishnagiri` (9 stops, 9 verified coords → Planner Eligible!):** `aiyur-eco-tourism-park`, `avathanapatti-lake-and-childrens-park`, `chandra-choodaswarar-temple`, `hanumantheertham`, `kattuveera-anjaneya-temple`, `kellavarapalli-dam-park`, `krishnagiri-dam-park`, `krishnagiri-museum`, `shree-parshwa-padmavathe-jain-temple`.
+  - **`dharmapuri` (3 stops, 2 verified coords → Stop Guides):** `hogenakkal-falls`, `theerthamalai` (verified coords); `dharmapuri-fort-temple` (`null`, from verified `/holy-places/`).
+  - **`erode` (6 stops, 0 coords → Stop Guides):** Extracted from `erode.nic.in/tourism/tourist-places/`: `bannari-amman-temple`, `bhavani-sangameshwarar-temple`, `vellode-bird-sanctuary`, `bhavanisagar-kodiveri-dams`, `government-museum-erode`, `thindalmalai-chennimalai-murugan-temples`.
+  - **`tiruppur` (5 stops, 5 verified coords → Planner Eligible!):** `amaravathi-crocodile-farm`, `amaravathi-dam`, `indira-gandhi-wildlife-sanctuary`, `panchalinga-falls`, `thirumoorthi-dam`.
+  - **`tiruvallur` (8 stops, 8 verified coords → Planner Eligible!):** `bhavani-amman-temple-periyapalayam`, `devi-karumariamman-temple-thiruverkadu`, `subramaniya-swami-temple-tiruttani`, `veeraraghava-perumal-temple-tiruvallur`, `poondi-reservoir`, `pulicat`, `viswaroopa-panchamukha-anjaneyaswami-temple`, `vadivudaiamman-thyagarajaswami-temple-thiruvottriyur`.
+  - **`kallakurichi` (3 stops, 0 coords → Stop Guides):** `aadhi-thiruvarangam` (official hours `6:00 AM–8:00 PM` noted; confirm midday break locally), `kalvarayan-hills`, `veeratteswarar-temple-thirukkoilur`.
+- **Itinerary Planner Eligible (≥ 3 verified coords — 14 districts):** `madurai` (15), `thanjavur` (15), `nilgiris` (13), `cuddalore` (12), `coimbatore` (11), `krishnagiri` (9), `tiruvallur` (8), `kanniyakumari` (6), `namakkal` (6), `pudukkottai` (6), `ramanathapuram` (6), `tiruppur` (5), `chennai` (3), `dindigul` (3).
+- **Verification:** `validate:places` passed (38 districts, 245 places, 138 with verified coords); `test:planner` passed; `astro check` 0 errors / 0 warnings; `pnpm build` built **572 pages** in 5.62s; `verify:qr` passed (38 district sheets, 245 embedded stop SVGs, 245 single-stop cards).
+
+## All-38-District Expansion — Wave 5 (Committed `56e35bd`)
 - **Status:** Complete locally, verified (`validate:places`, `test:planner`, `check`, `build` with `PUBLIC_SITE_URL`, `verify:qr`), and committed locally on `main`. **Not pushed or deployed.**
 - **Total after Wave 5:** **211 verified official stops across 32 districts** (`114` with verified official coordinates; `97` with `coordinates: null`). All **38/38** district tourism portals verified (`sivaganga.json` upgraded to `https://sivaganga.nic.in/tourism/tourism-places/`, HTTP `200`).
 - **New Wave 5 districts (23 stops total, all HTTP 200 `.nic.in` sources, `checked_date: 2026-12-30`):**

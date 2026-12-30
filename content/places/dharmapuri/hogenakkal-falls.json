@@ -1,0 +1,29 @@
+{
+  "slug": "hogenakkal-falls",
+  "city": "dharmapuri",
+  "name_en": "Hogenakkal Water Falls",
+  "name_ta": "ஒகேனக்கல் அருவி",
+  "category": "park",
+  "coordinates": {
+    "lat": 12.116049,
+    "lng": 77.7774286
+  },
+  "visit_duration_minutes": 150,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "About 46 km from Dharmapuri on the Karnataka border, Hogenakkal marks the point where the Cauvery River enters Tamil Nadu in dramatic cascades. Its name derives from Kannada for “smoky rocks” after the spray rising from the gorge, famed for traditional coracle (parisal) rides.",
+  "history_ta": "தருமபுரியிலிருந்து 46 கி.மீ. தொலைவில் காவிரி ஆறு தமிழகத்தில் நுழையும் இடமாக ஒகேனக்கல் விளங்குகிறது. பாறைகளில் நீர் மோதிப் புகை போல் சிதறுவதால் “புகைப் பாறை” எனப் பெயர் பெற்ற இங்கு பரிசல் பயணம் புகழ்பெற்றது.",
+  "source": "https://dharmapuri.nic.in/tourist-place/hogenakkal-falls/",
+  "best_time": "Early morning; check river flow alerts before coracle rides.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Very crowded on weekends and public holidays."
+  },
+  "verify_notes": "Coracle (parisal) rates, bathing permissions, and seasonal river closures — verify locally.",
+  "official_url": "https://dharmapuri.nic.in/tourist-place/hogenakkal-falls/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

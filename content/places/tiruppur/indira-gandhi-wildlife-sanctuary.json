@@ -1,0 +1,29 @@
+{
+  "slug": "indira-gandhi-wildlife-sanctuary",
+  "city": "tiruppur",
+  "name_en": "Indira Gandhi Wildlife Sanctuary (Anamalai)",
+  "name_ta": "இந்திரா காந்தி வனவிலங்கு சரணாலயம் (ஆனைமலை)",
+  "category": "park",
+  "coordinates": {
+    "lat": 10.424033,
+    "lng": 77.12556
+  },
+  "visit_duration_minutes": 150,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Spanning 958 km² across the Western Ghats (387 km² within Tiruppur district including Amaravathi Reserve Forest), this high-altitude sanctuary shelters elephants, gaur, tigers, sloth bears, flying squirrels, and diverse forest birds.",
+  "history_ta": "மேற்குத் தொடர்ச்சி மலையில் 958 ச.கி.மீ. பரப்பளவில் (திருப்பூர் மாவட்டத்தில் 387 ச.கி.மீ.) பரவியுள்ள இச்சரணாலயத்தில் யானைகள், காட்டெருமைகள், புலிகள் மற்றும் பல அரிய பறவைகள் வாழ்கின்றன.",
+  "source": "https://tiruppur.nic.in/tourist-place/indira-gandhi-wild-life-sanctuary/",
+  "best_time": "Early morning with advance Forest Department check.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Permits required for restricted forest zones."
+  },
+  "verify_notes": "Checkpost timings, vehicle permits, and entry fees — verify locally with TN Forest Department.",
+  "official_url": "https://tiruppur.nic.in/tourist-place/indira-gandhi-wild-life-sanctuary/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

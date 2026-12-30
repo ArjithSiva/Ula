@@ -1,0 +1,29 @@
+{
+  "slug": "aiyur-eco-tourism-park",
+  "city": "krishnagiri",
+  "name_en": "Aiyur Eco-Tourism Park",
+  "name_ta": "ஐயூர் சூழல் சுற்றுலாப் பூங்கா",
+  "category": "park",
+  "coordinates": {
+    "lat": 12.433562,
+    "lng": 77.85465
+  },
+  "visit_duration_minutes": 120,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Set 20 km from Denkanikottai at 1,060 m elevation inside the Aiyur reserve forest, this Forest Department eco-tourism park features shola-forest views, watch towers, gardens, playgrounds, and cottages overlooking green valleys.",
+  "history_ta": "தேன்கனிக்கோட்டையிலிருந்து 20 கி.மீ. தொலைவில் கடல் மட்டத்திலிருந்து 1,060 மீ. உயரத்தில் ஐயூர் காப்புக்காட்டில் அமைந்துள்ள இச்சூழல் சுற்றுலாப் பூங்காவில், பசுமைப் பள்ளத்தாக்கு காட்சிகள், கண்காணிப்புக் கோபுரங்கள் மற்றும் வனத்துறைத் தங்குமிடங்கள் உள்ளன.",
+  "source": "https://krishnagiri.nic.in/tourist-place/aiyur-eco-tourism-park/",
+  "best_time": "Morning for cool shola-forest weather and valley visibility.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Peaceful forest getaway; higher turnout on weekends."
+  },
+  "verify_notes": "Forest entry timings, cottage bookings, and ticket fees — verify locally.",
+  "official_url": "https://krishnagiri.nic.in/tourist-place/aiyur-eco-tourism-park/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

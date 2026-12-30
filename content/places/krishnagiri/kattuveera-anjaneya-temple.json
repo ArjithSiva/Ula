@@ -1,0 +1,29 @@
+{
+  "slug": "kattuveera-anjaneya-temple",
+  "city": "krishnagiri",
+  "name_en": "Kattuveera Anjaneya Temple",
+  "name_ta": "காட்டுவீர ஆஞ்சநேயர் கோயில்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 12.512584,
+    "lng": 78.215037
+  },
+  "visit_duration_minutes": 45,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A revered local shrine in Krishnagiri dedicated to Lord Anjaneya (Hanuman), where devotees perform traditional prayer-bag offerings and 11 circumambulations of the sanctum.",
+  "history_ta": "கிருஷ்ணகிரியில் அமைந்துள்ள காட்டுவீர ஆஞ்சநேயர் கோயில், பக்தர்கள் பிரார்த்தனை முடிச்சு கட்டி 11 சுற்றுகள் வலம் வந்து வழிபடும் சிறப்புடைய தலமாகும்.",
+  "source": "https://krishnagiri.nic.in/tourist-place/kattuveera-anjaneya-temple/",
+  "best_time": "Morning or evening darshan.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busiest on Saturdays and Hanuman Jayanti."
+  },
+  "verify_notes": "Official NIC page notes a Rs. 50 prayer-bag offering (confirm current offering rates and darshan hours locally).",
+  "official_url": "https://krishnagiri.nic.in/tourist-place/kattuveera-anjaneya-temple/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

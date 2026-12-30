@@ -1,0 +1,26 @@
+{
+  "slug": "dharmapuri-fort-temple",
+  "city": "dharmapuri",
+  "name_en": "Dharmapuri Fort Temple (Mallikarjuneswarar)",
+  "name_ta": "தருமபுரி கோட்டை மல்லிகார்ஜுனேஸ்வரர் கோயில்",
+  "category": "temple",
+  "coordinates": null,
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "One kilometre from Dharmapuri bus stand, this Chola-era temple dedicated to Mallikarjuneswarar and Kamatchi Ambal is associated with Sangam-age ruler Adhiyaman of Thagadur and is noted for its hanging sculptured pillar.",
+  "history_ta": "தருமபுரி பேருந்து நிலையத்திலிருந்து 1 கி.மீ. தொலைவிலுள்ள இச்சோழர் காலக் கோயில், தகடூர் மன்னன் அதியமான் வழிபட்டதாகக் கூறப்படுகிறது. இங்குள்ள தொங்கும் சிற்பத் தூண் சிறப்பம்சமாகும்.",
+  "source": "https://dharmapuri.nic.in/holy-places/",
+  "best_time": "Morning or evening darshan.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Easy heritage stop inside Dharmapuri town."
+  },
+  "verify_notes": "Sourced from official NIC /holy-places/. Coordinates, darshan hours & fees — verify locally.",
+  "official_url": "https://dharmapuri.nic.in/holy-places/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

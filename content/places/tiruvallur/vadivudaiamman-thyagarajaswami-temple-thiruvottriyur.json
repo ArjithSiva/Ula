@@ -1,0 +1,29 @@
+{
+  "slug": "vadivudaiamman-thyagarajaswami-temple-thiruvottriyur",
+  "city": "tiruvallur",
+  "name_en": "Vadivudaiamman Thyagarajaswami Temple, Thiruvottriyur",
+  "name_ta": "வடிவுடையம்மன் உடனுறை தியாகராஜ சுவாமி கோயில், திருவொற்றியூர்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 13.1612979,
+    "lng": 80.2995084
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "An ancient coastal Shiva temple in Thiruvottriyur where Goddess Vadivudaiamman is worshipped as Gnana Sakthi, especially revered during midday pooja and the Tamil month of Aadi.",
+  "history_ta": "திருவொற்றியூரில் அமைந்துள்ள பழமையான சிவன் கோயிலில், வடிவுடையம்மன் ஞானசக்தியாகப் போற்றப்படுகிறார்; ஆடி மாத விழாக்களும் உச்சிக்காலப் பூஜையும் சிறப்பானவை.",
+  "source": "https://tiruvallur.nic.in/tourist-place/vadivudaiamman-thygarajaswami-tempe-thiruvottriyur/",
+  "best_time": "Morning, midday pooja, or evening darshan.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "High turnout on Fridays and during Aadi."
+  },
+  "verify_notes": "Darshan hours and fees — verify locally.",
+  "official_url": "https://tiruvallur.nic.in/tourist-place/vadivudaiamman-thygarajaswami-tempe-thiruvottriyur/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

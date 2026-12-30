@@ -1,0 +1,26 @@
+{
+  "slug": "bannari-amman-temple",
+  "city": "erode",
+  "name_en": "Bannari Amman Temple",
+  "name_ta": "பண்ணாரி அம்மன் கோயில்",
+  "category": "temple",
+  "coordinates": null,
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Situated 75 km from Erode and 10 km from Sathyamangalam at the foot of the Western Ghats on the route toward Mysuru, Bannari Amman Temple is one of Erode district’s most visited shrines.",
+  "history_ta": "ஈரோட்டிலிருந்து 75 கி.மீ. மற்றும் சத்தியமங்கலத்திலிருந்து 10 கி.மீ. தொலைவில் மேற்குத் தொடர்ச்சி மலை அடிவாரத்தில் மைசூரு செல்லும் சாலையில் அமைந்துள்ள பண்ணாரி அம்மன் கோயில், மாவட்டத்தின் புகழ்பெற்ற வழிபாட்டுத் தலமாகும்.",
+  "source": "https://erode.nic.in/tourist-place/bannari-amman-temple/",
+  "best_time": "Morning or evening darshan.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Busy on Fridays, Tuesdays, and Kundam festival."
+  },
+  "verify_notes": "Coordinates not provided on official NIC page (map pin: verify locally). Confirm darshan hours & fees locally.",
+  "official_url": "https://erode.nic.in/tourist-place/bannari-amman-temple/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

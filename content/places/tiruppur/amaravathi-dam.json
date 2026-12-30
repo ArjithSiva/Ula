@@ -1,0 +1,29 @@
+{
+  "slug": "amaravathi-dam",
+  "city": "tiruppur",
+  "name_en": "Amaravathi Dam",
+  "name_ta": "அமராவதி அணை",
+  "category": "park",
+  "coordinates": {
+    "lat": 10.410667,
+    "lng": 77.26
+  },
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Situated at Amaravathinagar 25 km south of Udumalpet inside the Indira Gandhi Wildlife Sanctuary, Amaravathi Dam forms a 9.31 km² reservoir with irrigation, flood-control, and 4 MW hydroelectric roles, plus a landscaped viewpoint park facing the Anamalai hills.",
+  "history_ta": "உடுமலைப்பேட்டையிலிருந்து 25 கி.மீ. தெற்கே இந்திரா காந்தி வனவிலங்கு சரணாலயத்திற்குள் அமைந்துள்ள அமராவதி அணை, ஆனைமலைக் காட்சிகளும் பூங்காவும் கொண்ட 9.31 ச.கி.மீ. நீர்த்தேக்கமாகும்.",
+  "source": "https://tiruppur.nic.in/tourist-place/amaravathi-dam/",
+  "best_time": "Morning or late afternoon for clear Anamalai views.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular day-trip stop from Udumalpet."
+  },
+  "verify_notes": "Park hours, dam access rules, and entry fees — verify locally.",
+  "official_url": "https://tiruppur.nic.in/tourist-place/amaravathi-dam/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

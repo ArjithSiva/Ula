@@ -1,0 +1,26 @@
+{
+  "slug": "kalvarayan-hills",
+  "city": "kallakurichi",
+  "name_en": "Kalvarayan Hills",
+  "name_ta": "கல்வராயன் மலை",
+  "category": "hill-heritage",
+  "coordinates": null,
+  "visit_duration_minutes": 150,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A major Eastern Ghats range spanning about 1,095 km² at 2,000–3,000 feet elevation, separating the Cauvery and Palar basins alongside the Pachaimalai, Jawadhu, and Shevaroy hills.",
+  "history_ta": "கிழக்குத் தொடர்ச்சி மலையில் சுமார் 1,095 ச.கி.மீ. பரப்பளவில் 2,000–3,000 அடி உயரத்தில் அமைந்துள்ள கல்வராயன் மலை, காவிரி மற்றும் பாலாறு சமவெளிகளைப் பிரிக்கும் இயற்கை எழில் மிகுந்த மலைத்தொடராகும்.",
+  "source": "https://kallakurichi.nic.in/tourist-place/kalvarayan-hills/",
+  "best_time": "Morning; carry warm layers in winter.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Scenic hill drive; check local ghat road advisories."
+  },
+  "verify_notes": "Coordinates not provided on official NIC page (map pin: verify locally). Confirm waterfall/forest access hours & fees locally.",
+  "official_url": "https://kallakurichi.nic.in/tourist-place/kalvarayan-hills/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

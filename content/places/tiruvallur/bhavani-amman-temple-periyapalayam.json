@@ -1,0 +1,29 @@
+{
+  "slug": "bhavani-amman-temple-periyapalayam",
+  "city": "tiruvallur",
+  "name_en": "Bhavani Amman Temple, Periyapalayam",
+  "name_ta": "பவானி அம்மன் கோயில், பெரியபாளையம்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 13.3105415,
+    "lng": 80.0440592
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located about 45 km from Chennai near Red Hills on the Chennai–Kolkata highway corridor, Periyapalayam’s Bhavani Amman Temple attracts thousands of devotees on weekends and during Aadi and Avani months.",
+  "history_ta": "சென்னையிலிருந்து சுமார் 45 கி.மீ. தொலைவில் செங்குன்றம் அருகே அமைந்துள்ள பெரியபாளையம் பவானி அம்மன் கோயிலில், வார இறுதி நாட்கள் மற்றும் ஆடி–ஆவணி மாதங்களில் பக்தர்கள் திரளான அளவில் வழிபடுவர்.",
+  "source": "https://tiruvallur.nic.in/tourist-place/bhavani-amman-temple-periyapalayam/",
+  "best_time": "Early morning on weekdays to avoid peak queues.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Very crowded on Sundays, Aadi, and Avani."
+  },
+  "verify_notes": "Darshan hours and special entry fees — verify locally.",
+  "official_url": "https://tiruvallur.nic.in/tourist-place/bhavani-amman-temple-periyapalayam/",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}
