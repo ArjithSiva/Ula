@@ -1,0 +1,29 @@
+{
+  "slug": "thiru-uthirakosamangai",
+  "city": "ramanathapuram",
+  "name_en": "Thiru Uthirakosamangai Mangalanathaswamy Temple",
+  "name_ta": "திருஉத்திரகோசமங்கை மங்களநாதசுவாமி கோயில்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 9.316667,
+    "lng": 78.733333
+  },
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Situated 18 km from Ramanathapuram, Uthirakosamangai hosts an ancient Shiva temple where the presiding Natarajar deity is carved in emerald. Its annual Arudhra festival in December attracts large numbers of devotees.",
+  "history_ta": "இராமநாதபுரத்திலிருந்து 18 கி.மீ. தொலைவில் உள்ள திருஉத்திரகோசமங்கையில், மரகதக் கல்லால் செதுக்கப்பட்ட நடராஜர் திருமேனி கொண்ட பழமையான சிவன் கோயில் அமைந்துள்ளது. டிசம்பர் மாத ஆருத்ரா தரிசனம் இங்கு மிகவும் சிறப்புப் பெற்றது.",
+  "source": "https://ramanathapuram.nic.in/tourist-place/thiru-uthirakosamangai/",
+  "official_url": "https://ramanathapuram.nic.in/tourist-place/thiru-uthirakosamangai/",
+  "best_time": "Morning or late afternoon; expect heavy crowds on Arudhra.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Calm on normal days; very busy during Arudhra festival."
+  },
+  "verify_notes": "Opening hours and special darshan rules (especially emerald idol viewing) — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

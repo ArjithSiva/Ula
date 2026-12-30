@@ -1,0 +1,26 @@
+{
+  "slug": "srirangam-temple",
+  "city": "tiruchirappalli",
+  "name_en": "Srirangam Sri Ranganathaswamy Temple",
+  "name_ta": "திருவரங்கம் அரங்கநாதசுவாமி கோயில்",
+  "category": "temple",
+  "coordinates": null,
+  "visit_duration_minutes": 150,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Revered as the foremost of the eight self-manifested (Swayam Vyakta) Vaishnava shrines, Srirangam stands as a monumental temple town dedicated to Lord Ranganathaswamy on an island in the Kaveri.",
+  "history_ta": "எட்டு சுயம்புத் திருத்தலங்களில் முதன்மையானதாகப் போற்றப்படும் திருவரங்கம் (ஸ்ரீரங்கம்), காவிரி ஆற்றுத் தீவில் அமைந்துள்ள பிரம்மாண்டமான வைணவத் திருக்கோயிலாகும்.",
+  "source": "https://tiruchirappalli.nic.in/tourist-place/srirangam-temple/",
+  "official_url": "https://tiruchirappalli.nic.in/tourist-place/srirangam-temple/",
+  "best_time": "Early morning or evening reopen.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Major pilgrimage destination with peak crowds during festivals."
+  },
+  "verify_notes": "Map coordinates, darshan timings, and special entry fees not listed on the district page — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

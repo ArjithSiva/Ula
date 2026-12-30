@@ -1,0 +1,29 @@
+{
+  "slug": "dhanushkodi",
+  "city": "ramanathapuram",
+  "name_en": "Dhanushkodi",
+  "name_ta": "தனுஷ்கோடி",
+  "category": "park",
+  "coordinates": {
+    "lat": 9.1794,
+    "lng": 79.4183
+  },
+  "visit_duration_minutes": 120,
+  "hours": "verify locally (daylight access recommended)",
+  "entry_fee": "verify locally",
+  "history_en": "At the southernmost tip of Rameswaram Island—18 km by road from Rameswaram—Dhanushkodi was washed away in the 1964 cyclone, though the Kothandaramasamy Temple remained intact. Tradition links the site to Vibhishana’s surrender before Lord Rama.",
+  "history_ta": "இராமேஸ்வரத்திலிருந்து 18 கி.மீ. தொலைவில் தீவின் தென்கோடியில் உள்ள தனுஷ்கோடி 1964 ஆம் ஆண்டுப் புயலால் அழிந்தது; எனினும் கோதண்டராமசாமி கோயில் சேதமின்றி உள்ளது. விபீஷணர் இராமரிடம் சரணடைந்த இடமாக இது கருதப்படுகிறது.",
+  "source": "https://ramanathapuram.nic.in/tourist-place/dhanushkodi/",
+  "official_url": "https://ramanathapuram.nic.in/tourist-place/dhanushkodi/",
+  "best_time": "Early morning before strong coastal heat and wind.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Very popular excursion from Rameswaram."
+  },
+  "verify_notes": "Check local police/access cut-off timings before evening travel.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

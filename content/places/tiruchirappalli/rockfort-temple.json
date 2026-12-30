@@ -1,0 +1,26 @@
+{
+  "slug": "rockfort-temple",
+  "city": "tiruchirappalli",
+  "name_en": "Rockfort Temple (Ucchi Pillayar)",
+  "name_ta": "மலைக்கோட்டை உச்சிப் பிள்ளையார் கோயில்",
+  "category": "hill-heritage",
+  "coordinates": null,
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Tiruchirappalli’s defining landmark, crowned by the Ucchi Pillayar temple atop a towering ancient rock outcrop in the heart of the city.",
+  "history_ta": "திருச்சிராப்பள்ளியின் மிகப் புகழ்பெற்ற அடையாளச் சின்னமான மலைக்கோட்டை, நகரின் மையத்தில் உயர்ந்து நிற்கும் பாறையின் உச்சியில் அமைந்துள்ள உச்சிப் பிள்ளையார் கோயிலைக் கொண்டுள்ளது.",
+  "source": "https://tiruchirappalli.nic.in/tourist-place/rockfort-temple/",
+  "official_url": "https://tiruchirappalli.nic.in/tourist-place/rockfort-temple/",
+  "best_time": "Early morning or late afternoon climb to avoid hot stone steps.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Popular pilgrimage and viewpoint landmark."
+  },
+  "verify_notes": "Map coordinates, opening hours, and entry fees not stated on the official district page — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "mamallapuram",
+  "city": "chengalpattu",
+  "name_en": "Mamallapuram (Mahabalipuram)",
+  "name_ta": "மாமல்லபுரம்",
+  "category": "hill-heritage",
+  "coordinates": {
+    "lat": 12.626927,
+    "lng": 80.1927109
+  },
+  "visit_duration_minutes": 180,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Ancient Pallava port city renowned for its rock-cut temples, monolithic rathas, sculpted bas-reliefs, and coastal monuments. Officially listed as a premier historic destination of Chengalpattu district.",
+  "history_ta": "பல்லவர் காலத்தின் பழமையான துறைமுக நகரமான மாமல்லபுரம், குடைவரைக் கோயில்கள், ஒற்றைக்கல் ரதங்கள், புடைப்புச் சிற்பங்கள் மற்றும் கடற்கரைச் சின்னங்களுக்குப் பெயர் பெற்ற செங்கல்பட்டு மாவட்டத்தின் முதன்மை வரலாற்றுத் தலமாகும்.",
+  "source": "https://chengalpattu.nic.in/tourist-place/mamallapuram/",
+  "official_url": "https://chengalpattu.nic.in/tourist-place/mamallapuram/",
+  "best_time": "Early morning or late afternoon to avoid midday coastal heat.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Popular year-round, especially on weekends and public holidays."
+  },
+  "verify_notes": "Individual monument timings and ASI ticket fees not listed on the district page — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

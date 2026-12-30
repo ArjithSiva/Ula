@@ -12,7 +12,21 @@ Running log of architectural decisions, data-integrity flags, policy constraints
 4. **Package manager:**
    - `pnpm` exclusively (`pnpm-lock.yaml`).
 
-## All-38-District Expansion — Phase 0: Schema & Scaling Refactor (Local — Awaiting Approval)
+## All-38-District Expansion — Wave 1 (Local — Awaiting Approval)
+- **Status:** Complete locally and verified (`validate:places`, `test:planner`, `check`, `build` with `PUBLIC_SITE_URL`, `verify:qr`). **Not committed, pushed, or deployed.**
+- **Total after Wave 1:** **61 verified official stops across 8 districts** (`46` with verified official coordinates; `15` with `coordinates: null`).
+- **New Wave 1 districts (31 stops total, all HTTP 200 `.nic.in` sources, `checked_date: 2026-12-30`):**
+  - **`chennai` (4 stops, 3 coords → Planner Eligible!):** `valluvarkottam`, `gandhi-mandapam`, `marina-beach` (verified coords from `chennai.nic.in` Direction links); `government-museum` (`null`).
+  - **`chengalpattu` (5 stops, 1 coord → Stop Guides):** `mamallapuram` (verified coords); `vedanthangal-bird-sanctuary`, `thiruporur-murugan-temple` (official hours confirmed), `thirukalukundram-vedagiriswarar-temple`, `arignar-anna-zoological-park` (official hours confirmed) (`null`).
+  - **`kancheepuram` (2 stops, 0 coords → Stop Guides):** Extracted from alternate layout `kancheepuram.nic.in/tourism/places-of-interest/`: `kailasanathar-temple` (official hours confirmed) and `kamakshi-amman-temple` (`null`).
+  - **`tiruchirappalli` (7 stops, 0 coords → Stop Guides):** `rockfort-temple`, `srirangam-temple`, `jambukeswarar-temple`, `samayapuram-mariamman-temple`, `mukkombu-upper-anaicut`, `st-lourdes-church`, `natharsha-dargah` (all `null`).
+  - **`kanniyakumari` (7 stops, 6 coords → Planner Eligible!):** `vivekananda-rock-memorial`, `mahatma-gandhi-mandapam`, `padmanabhapuram-palace`, `chitharal-jain-rock-cut-temple`, `mathoor-hanging-bridge`, `thiruparappu-water-falls` (verified coords from `kanniyakumari.nic.in` Direction links); `kamarajar-manimandapam` (`null`).
+  - **`ramanathapuram` (6 stops, 6 coords → Planner Eligible!):** `ramanathaswamy-temple`, `thiru-uthirakosamangai`, `pamban-bridge`, `devipattinam-nava-bashanam`, `dhanushkodi`, `dr-apj-abdul-kalam-memorial` (all 6 verified coords from `ramanathapuram.nic.in` Direction links).
+- **Itinerary Planner Eligible (≥ 3 verified coords):** `madurai` (15), `thanjavur` (15), `kanniyakumari` (6), `ramanathapuram` (6), `chennai` (3).
+- **Verification:** `validate:places` passed (38 districts, 61 places, 46 with verified coords, 7 food items); `test:planner` passed; `astro check` 0 errors / 0 warnings; `pnpm build` built **174 pages** in 4.70s; `verify:qr` passed (8 district sheets, 61 embedded stop SVGs, 61 single-stop cards).
+- **Repo hygiene:** Zero temporary scraping scripts inside `D:\Project\ULA` (all fetch/generation helpers kept in conversation scratch directory).
+
+## All-38-District Expansion — Phase 0: Schema & Scaling Refactor (Committed `e1326ba`)
 - **Status:** Complete locally and verified (`validate:places`, `test:planner`, `check`, `build` with `PUBLIC_SITE_URL`, `verify:qr`). **Not committed, pushed, or deployed.**
 - **Approved Architecture Decisions (for all 38 districts):**
   1. **Coordinates (Option A):** `coordinates` is now optional/nullable (`{ lat, lng } | null`) via `CoordinatesSchema.nullable().default(null)`. Stop pages without coordinates omit the pin and display `"Map pin: verify locally"` + a text-based Google Maps search link; `MapView.tsx` and `CityDirectory.tsx` handle `null` safely.

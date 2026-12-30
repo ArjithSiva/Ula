@@ -1,0 +1,29 @@
+{
+  "slug": "mathoor-hanging-bridge",
+  "city": "kanniyakumari",
+  "name_en": "Mathoor Hanging Bridge (Aqueduct)",
+  "name_ta": "மாத்தூர் தொட்டிப் பாலம்",
+  "category": "heritage-hall",
+  "coordinates": {
+    "lat": 8.335804,
+    "lng": 77.294907
+  },
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "The Mathoor Hanging Trough is recognised by the official district portal as the tallest and longest trough bridge (aqueduct) of its kind, offering panoramic views over the Paraliyar river valley and hills.",
+  "history_ta": "மாத்தூர் தொட்டிப் பாலம் மிக உயரமான மற்றும் நீளமான நீர்ப்பாலமாக (அக்விடக்ட்) மாவட்ட இணையதளத்தில் குறிப்பிடப்படுகிறது. பரளியாறு பள்ளத்தாக்கு மற்றும் மலைப்பகுதியின் அழகிய காட்சிகளை இங்கிருந்து காணலாம்.",
+  "source": "https://kanniyakumari.nic.in/tourist-place/mathur-hanging-bridge/",
+  "official_url": "https://kanniyakumari.nic.in/tourist-place/mathur-hanging-bridge/",
+  "best_time": "Morning or late afternoon for softer hill light.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Popular day-trip stop from Nagercoil and Kanniyakumari."
+  },
+  "verify_notes": "Opening hours and parking/entry fee not stated on the official district page — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

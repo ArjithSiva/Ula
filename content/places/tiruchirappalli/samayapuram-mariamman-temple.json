@@ -1,0 +1,26 @@
+{
+  "slug": "samayapuram-mariamman-temple",
+  "city": "tiruchirappalli",
+  "name_en": "Samayapuram Mariamman Temple",
+  "name_ta": "சமயபுரம் மாரியம்மன் கோயில்",
+  "category": "temple",
+  "coordinates": null,
+  "visit_duration_minutes": 75,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located about 15 km from Tiruchirappalli town, Samayapuram is a major pilgrimage centre dedicated to Goddess Mariamman, drawing devotees from across Tamil Nadu.",
+  "history_ta": "திருச்சி நகரிலிருந்து சுமார் 15 கி.மீ. தொலைவில் அமைந்துள்ள சமயபுரம் மாரியம்மன் கோயில், தமிழ்நாடு முழுவதும் இருந்து பக்தர்கள் வந்து வழிபடும் முக்கியத் திருத்தலமாகும்.",
+  "source": "https://tiruchirappalli.nic.in/tourist-place/samayapuram/",
+  "official_url": "https://tiruchirappalli.nic.in/tourist-place/samayapuram/",
+  "best_time": "Early morning for smoother darshan queues.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Very crowded on Sundays, Tuesdays, Fridays, and festival days."
+  },
+  "verify_notes": "Map coordinates, opening hours, and special darshan fees not listed on the district page — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

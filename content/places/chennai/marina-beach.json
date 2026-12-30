@@ -1,0 +1,29 @@
+{
+  "slug": "marina-beach",
+  "city": "chennai",
+  "name_en": "Marina Beach",
+  "name_ta": "மெரினா கடற்கரை",
+  "category": "park",
+  "coordinates": {
+    "lat": 13.05,
+    "lng": 80.2824
+  },
+  "visit_duration_minutes": 90,
+  "hours": "Open promenade (verify locally for specific attractions)",
+  "entry_fee": "Free",
+  "history_en": "Running nearly 12 km along the Bay of Bengal from Besant Nagar to Fort St. George, Marina Beach is India’s longest urban beach. Renovated in the 1880s under Governor Mountstuart Elphinstone Grant Duff, its promenade is framed by historic civic landmarks and bustling evening walks.",
+  "history_ta": "வங்காள விரிகுடாவையொட்டி பெசன்ட் நகர் முதல் புனித ஜார்ஜ் கோட்டை வரை சுமார் 12 கி.மீ. நீளம் கொண்ட மெரினா கடற்கரை இந்தியாவின் நீண்ட கடற்கரையாகும். 1880-களில் ஆளுநர் மவுண்ட்ஸ்டுவர்ட் எல்பின்ஸ்டோன் கிராண்ட் டஃப் காலத்தில் புதுப்பிக்கப்பட்டு, இன்று காலை மற்றும் மாலை உலாவுக்கான முக்கிய இடமாக உள்ளது.",
+  "source": "https://chennai.nic.in/tourist-place/marina/",
+  "official_url": "https://chennai.nic.in/tourist-place/marina/",
+  "best_time": "Early morning sunrise or evening sunset.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Very busy in the evenings and on weekends/holidays."
+  },
+  "verify_notes": "Official page advises caution against entering the sea. Confirm timings for nearby attractions locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

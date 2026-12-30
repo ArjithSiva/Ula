@@ -1,0 +1,26 @@
+{
+  "slug": "thiruporur-murugan-temple",
+  "city": "chengalpattu",
+  "name_en": "Thiruporur Murugan Temple",
+  "name_ta": "திருப்போரூர் முருகன் கோயில்",
+  "category": "temple",
+  "coordinates": null,
+  "visit_duration_minutes": 60,
+  "hours": "6:30 AM – 12:00 PM & 4:00 PM – 8:00 PM",
+  "entry_fee": "verify locally",
+  "history_en": "Located 25 km from Chengalpattu along OMR, this Pallava-period temple is counted among the 33 notable Murugan shrines of Tamil Nadu. Historically called Poriyur, Yudhapuri, and Samarapuri, the complex preserves several ancient inscriptions.",
+  "history_ta": "செங்கல்பட்டிலிருந்து 25 கி.மீ. தொலைவில் உள்ள பல்லவர் காலத் திருப்போரூர் முருகன் கோயில், தமிழ்நாட்டின் 33 முக்கிய முருகன் தலங்களில் ஒன்றாகக் கருதப்படுகிறது. பொரியூர், யுத்தபுரி, சமரபுரி என்ற பெயர்களாலும் அழைக்கப்படும் இக்கோயிலில் பல பழமையான கல்வெட்டுகள் உள்ளன.",
+  "source": "https://chengalpattu.nic.in/tourism/places-of-interest/",
+  "official_url": "https://chengalpattu.nic.in/tourism/places-of-interest/",
+  "best_time": "Morning before 11:30 AM or evening after 4:30 PM.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier on Tuesdays and festival days."
+  },
+  "verify_notes": "Map coordinates and special darshan/entry fees not listed on the district page — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

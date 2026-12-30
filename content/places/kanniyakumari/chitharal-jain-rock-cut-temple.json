@@ -1,0 +1,29 @@
+{
+  "slug": "chitharal-jain-rock-cut-temple",
+  "city": "kanniyakumari",
+  "name_en": "Chitharal Jain Rock-Cut Temple",
+  "name_ta": "சிதறால் சமண மலைக் குடைவரைக் கோயில்",
+  "category": "hill-heritage",
+  "coordinates": {
+    "lat": 8.332379,
+    "lng": 77.238432
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located about 45 km from Kanniyakumari, Chitharal houses an ancient hilltop Jain rock-cut temple and carved reliefs overlooking the surrounding greenery.",
+  "history_ta": "கன்னியாகுமரியிலிருந்து சுமார் 45 கி.மீ. தொலைவில் அமைந்துள்ள சிதறாலில், பசுமையான இயற்கைச் சூழலைக் கொண்ட பழமையான சமண மலைக் குடைவரைக் கோயில் மற்றும் பாறைச் சிற்பங்கள் உள்ளன.",
+  "source": "https://kanniyakumari.nic.in/tourist-place/chidaral-jain-temple/",
+  "official_url": "https://kanniyakumari.nic.in/tourist-place/chidaral-jain-temple/",
+  "best_time": "Early morning climb in cooler weather.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Peaceful hilltop heritage site."
+  },
+  "verify_notes": "Opening hours and entry fee not stated on the official district page — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "padmanabhapuram-palace",
+  "city": "kanniyakumari",
+  "name_en": "Padmanabhapuram Palace",
+  "name_ta": "பத்மநாபபுரம் அரண்மனை",
+  "category": "palace",
+  "coordinates": {
+    "lat": 8.2508,
+    "lng": 77.32669
+  },
+  "visit_duration_minutes": 120,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located in the ancient historical town of Padmanabhapuram in Kanniyakumari district, this renowned palace complex preserves traditional wooden architecture and royal heritage.",
+  "history_ta": "கன்னியாகுமரி மாவட்டத்தின் பழமையான வரலாற்று நகரமான பத்மநாபபுரத்தில் அமைந்துள்ள பத்மநாபபுரம் அரண்மனை, பாரம்பரிய மரக்கட்டிடக்கலை மற்றும் அரச மரபைக் காக்கும் முக்கியப் பாரம்பரியச் சின்னமாகும்.",
+  "source": "https://kanniyakumari.nic.in/tourist-place/padmanabapuram-palace/",
+  "official_url": "https://kanniyakumari.nic.in/tourist-place/padmanabapuram-palace/",
+  "best_time": "Midday indoor visit.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier on weekends and holiday seasons."
+  },
+  "verify_notes": "Confirm weekly closing day, opening hours, and ticket fees locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

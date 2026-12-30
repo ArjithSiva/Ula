@@ -1,0 +1,29 @@
+{
+  "slug": "gandhi-mandapam",
+  "city": "chennai",
+  "name_en": "Gandhi Mandapam",
+  "name_ta": "காந்தி மண்டபம்",
+  "category": "heritage-hall",
+  "coordinates": {
+    "lat": 13.0067,
+    "lng": 80.2374
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Established by the Government of Tamil Nadu in Guindy, Chennai, Gandhi Mandapam and Museum honours the life and sacrifice of Mahatma Gandhi. Renovated and re-inaugurated in June 2014, the complex serves as a civic memorial and museum.",
+  "history_ta": "மகாத்மா காந்தியின் தியாகத்தைப் போற்றும் வகையில் தமிழ்நாடு அரசு சென்னை கிண்டியில் காந்தி மண்டபம் மற்றும் அருங்காட்சியகத்தை அமைத்தது. ஜூன் 2014 இல் புதுப்பிக்கப்பட்டு திறந்து வைக்கப்பட்ட இவ்விடம் முக்கிய நினைவிடமாக விளங்குகிறது.",
+  "source": "https://chennai.nic.in/tourist-place/gandhi-mandapam/",
+  "official_url": "https://chennai.nic.in/tourist-place/gandhi-mandapam/",
+  "best_time": "Morning or late afternoon.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Usually calm except on 2 October and 30 January observances."
+  },
+  "verify_notes": "Opening hours and entry fee not stated on the official district page — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "thiruparappu-water-falls",
+  "city": "kanniyakumari",
+  "name_en": "Thiruparappu Water Falls",
+  "name_ta": "திருப்பரப்பு அருவி",
+  "category": "park",
+  "coordinates": {
+    "lat": 8.3914769,
+    "lng": 77.2594318
+  },
+  "visit_duration_minutes": 90,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Situated about 55 km from Kanniyakumari, Thiruparappu Water Falls is a popular river waterfall attraction set amid Western Ghats foothills greenery.",
+  "history_ta": "கன்னியாகுமரியிலிருந்து சுமார் 55 கி.மீ. தொலைவில் மேற்குத் தொடர்ச்சி மலை அடிவாரப் பசுமையில் அமைந்துள்ள திருப்பரப்பு அருவி, முக்கிய இயற்கைச் சுற்றுலாத் தலமாகும்.",
+  "source": "https://kanniyakumari.nic.in/tourist-place/thiruparappu-water-falls/",
+  "official_url": "https://kanniyakumari.nic.in/tourist-place/thiruparappu-water-falls/",
+  "best_time": "Morning visit; water flow varies by monsoon season.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier during monsoon months and weekends."
+  },
+  "verify_notes": "Opening hours, bathing safety restrictions, and entry fee vary — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

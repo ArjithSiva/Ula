@@ -1,0 +1,29 @@
+{
+  "slug": "ramanathaswamy-temple",
+  "city": "ramanathapuram",
+  "name_en": "Ramanathaswamy Temple, Rameswaram",
+  "name_ta": "இராமநாதசுவாமி கோயில், இராமேஸ்வரம்",
+  "category": "temple",
+  "coordinates": {
+    "lat": 9.2881,
+    "lng": 79.3174
+  },
+  "visit_duration_minutes": 150,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Located on Rameswaram Island, the sacred Ramanathaswamy Temple is revered as a major pilgrimage shrine dedicated to Lord Shiva and celebrated for its confluence of Shaivite and Vaishnavite traditions.",
+  "history_ta": "இராமேஸ்வரம் தீவில் அமைந்துள்ள இராமநாதசுவாமி கோயில், சைவ மற்றும் வைணவ மரபுகளின் சங்கமமாகப் போற்றப்படும் மிகப் புனிதமான சிவன் திருத்தலமாகும்.",
+  "source": "https://ramanathapuram.nic.in/tourist-place/ramanathaswamy-temple/",
+  "official_url": "https://ramanathapuram.nic.in/tourist-place/ramanathaswamy-temple/",
+  "best_time": "Early morning for theertham bath and darshan.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Major all-India pilgrimage centre with heavy daily footfall."
+  },
+  "verify_notes": "Opening hours, spathika lingam darshan slots, and theertham/special ticket fees — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

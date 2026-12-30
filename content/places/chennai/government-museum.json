@@ -1,0 +1,26 @@
+{
+  "slug": "government-museum",
+  "city": "chennai",
+  "name_en": "Government Museum, Chennai",
+  "name_ta": "அரசு அருங்காட்சியகம், சென்னை",
+  "category": "museum",
+  "coordinates": null,
+  "visit_duration_minutes": 120,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Established in 1851 on Pantheon Road in Egmore, the Government Museum (Madras Museum) is India’s second oldest museum. Spread across 16.25 acres, its six independent buildings house 46 galleries spanning archaeology, art, anthropology, numismatics, botany, and folk arts.",
+  "history_ta": "1851 ஆம் ஆண்டு சென்னை எழும்பூர் பாந்தியன் சாலையில் நிறுவப்பட்ட அரசு அருங்காட்சியகம், இந்தியாவின் இரண்டாவது பழமையான அருங்காட்சியகமாகும். 16.25 ஏக்கர் பரப்பளவில் ஆறு கட்டிடங்கள் மற்றும் 46 காட்சிக்கூடங்களுடன் தொல்லியல், கலை, மானுடவியல், நாணயவியல் மற்றும் நாட்டுப்புறக் கலைச் சேகரிப்புகளைக் கொண்டுள்ளது.",
+  "source": "https://chennai.nic.in/tourist-place/government-museum/",
+  "official_url": "https://chennai.nic.in/tourist-place/government-museum/",
+  "best_time": "Midday indoor visit — ideal escape from peak heat.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier during school holidays and weekends."
+  },
+  "verify_notes": "Map coordinates, opening hours, weekly holiday, and entry fee not listed on the district page — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

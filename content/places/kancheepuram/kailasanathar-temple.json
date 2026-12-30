@@ -1,0 +1,26 @@
+{
+  "slug": "kailasanathar-temple",
+  "city": "kancheepuram",
+  "name_en": "Kanchi Kailasanathar Temple",
+  "name_ta": "காஞ்சி கைலாசநாதர் கோயில்",
+  "category": "temple",
+  "coordinates": null,
+  "visit_duration_minutes": 75,
+  "hours": "6:30 AM – 12:30 PM & 4:00 PM – 7:30 PM",
+  "entry_fee": "verify locally",
+  "history_en": "The oldest surviving structure in Kancheepuram dedicated to Lord Shiva, built in the 7th century AD by Pallava king Rajasimha (Narasimhavarman II). Raised on a granite foundation with a carved sandstone superstructure, it is maintained by the Archaeological Survey of India and noted for its vimana and sculptures.",
+  "history_ta": "காஞ்சிபுரத்தில் எஞ்சியுள்ள மிகப் பழமையான சிவன் கோயிலான கைலாசநாதர் கோயில், கி.பி. 7 ஆம் நூற்றாண்டில் பல்லவ மன்னர் ராஜசிம்மன் (இரண்டாம் நரசிம்மவர்மன்) காலத்தில் கட்டப்பட்டது. கருங்கல் அடித்தளத்தின் மீது மணற்கல்லால் செதுக்கப்பட்ட இக்கோயில் இந்தியத் தொல்லியல் துறையால் பராமரிக்கப்படுகிறது.",
+  "source": "https://kancheepuram.nic.in/tourism/places-of-interest/",
+  "official_url": "https://kancheepuram.nic.in/tourism/places-of-interest/",
+  "best_time": "Early morning or late afternoon soft light on the sandstone carvings.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Peaceful heritage atmosphere on most weekdays."
+  },
+  "verify_notes": "Map coordinates and entry fee policy not stated on the district page — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

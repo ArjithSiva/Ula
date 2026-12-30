@@ -1,0 +1,29 @@
+{
+  "slug": "devipattinam-nava-bashanam",
+  "city": "ramanathapuram",
+  "name_en": "Devipattinam (Nava Bashanam)",
+  "name_ta": "தேவிபட்டினம் (நவபாஷாணம்)",
+  "category": "temple",
+  "coordinates": {
+    "lat": 9.4719,
+    "lng": 78.8934
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "A coastal village 14 km from Ramanathapuram town known as Nava Bashanam, where tradition holds Lord Rama worshipped the Navagrahas. A nearby Devi shrine marks the legend of the slaying of Mahishasura, and devotees perform ancestral rites along the shore.",
+  "history_ta": "இராமநாதபுரத்திலிருந்து 14 கி.மீ. தொலைவில் உள்ள கடற்கரை ஊரான தேவிபட்டினம் (நவபாஷாணம்), இராமபிரான் நவக்கிரகங்களை வழிபட்ட தலமாகக் கருதப்படுகிறது. அருகில் தேவி கோயில் அமைந்துள்ளதோடு முன்னோர் வழிபாடுகளும் இங்கு நடைபெறுகின்றன.",
+  "source": "https://ramanathapuram.nic.in/tourist-place/devipattinam/",
+  "official_url": "https://ramanathapuram.nic.in/tourist-place/devipattinam/",
+  "best_time": "Early morning at low tide.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Busier on new-moon (Amavasai) days."
+  },
+  "verify_notes": "Opening hours and ritual fees not stated on the official district page — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

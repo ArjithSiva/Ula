@@ -1,0 +1,26 @@
+{
+  "slug": "arignar-anna-zoological-park",
+  "city": "chengalpattu",
+  "name_en": "Arignar Anna Zoological Park (Vandalur)",
+  "name_ta": "அறிஞர் அண்ணா உயிரியல் பூங்கா (வண்டலூர்)",
+  "category": "park",
+  "coordinates": null,
+  "visit_duration_minutes": 180,
+  "hours": "9:00 AM – 5:00 PM (Tuesday closed)",
+  "entry_fee": "verify locally",
+  "history_en": "Opened to the public in 1985 and sprawling across 602 hectares, Arignar Anna Zoological Park is among the largest zoological complexes in South East Asia. It houses mammals, birds, reptiles, and a dedicated 2.7-acre butterfly enclosure.",
+  "history_ta": "1985 ஆம் ஆண்டு பொதுமக்களுக்குத் திறக்கப்பட்ட அறிஞர் அண்ணா உயிரியல் பூங்கா, 602 ஹெக்டேர் பரப்பளவில் தென்கிழக்கு ஆசியாவின் பெரிய உயிரியல் பூங்காக்களில் ஒன்றாகத் திகழ்கிறது. பாலூட்டிகள், பறவைகள், ஊர்வன மற்றும் 2.7 ஏக்கர் பட்டாம்பூச்சிப் பூங்காவைக் கொண்டுள்ளது.",
+  "source": "https://chengalpattu.nic.in/tourism/places-of-interest/",
+  "official_url": "https://chengalpattu.nic.in/tourism/places-of-interest/",
+  "best_time": "Start at opening (9:00 AM) for cooler walking weather.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Very busy on weekends and school holidays; closed Tuesdays."
+  },
+  "verify_notes": "Map coordinates and current ticket/camera fees not stated on the district page — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "pamban-bridge",
+  "city": "ramanathapuram",
+  "name_en": "Pamban Bridge",
+  "name_ta": "பாம்பன் பாலம்",
+  "category": "heritage-hall",
+  "coordinates": {
+    "lat": 9.2824,
+    "lng": 79.1962
+  },
+  "visit_duration_minutes": 45,
+  "hours": "Open road bridge (verify rail bridge status locally)",
+  "entry_fee": "Free",
+  "history_en": "Stretching 2.2 km across the bay to connect Rameswaram Island with mainland Tamil Nadu, Pamban Bridge is famed alongside the historic railway bascule (\"scissors\") span built to open for passing ships.",
+  "history_ta": "இராமேஸ்வரம் தீவைத் தமிழ்நாட்டு நிலப்பரப்புடன் இணைக்கும் 2.2 கி.மீ. நீளமுள்ள பாம்பன் பாலம், கடல் வழியே கப்பல்கள் செல்லத் திறக்கும் இரயில்வே தூக்குப் பாலத்துடன் இணைந்து புகழ்பெற்ற பொறியியல் சின்னமாக விளங்குகிறது.",
+  "source": "https://ramanathapuram.nic.in/tourist-place/pamban-bridge/",
+  "official_url": "https://ramanathapuram.nic.in/tourist-place/pamban-bridge/",
+  "best_time": "Early morning or golden hour for coastal photography.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Frequent brief stops along viewing points."
+  },
+  "verify_notes": "Follow posted road safety rules; never walk on active carriageway or rail tracks.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

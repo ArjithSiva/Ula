@@ -1,0 +1,29 @@
+{
+  "slug": "mahatma-gandhi-mandapam",
+  "city": "kanniyakumari",
+  "name_en": "Mahatma Gandhi Mandapam",
+  "name_ta": "மகாத்மா காந்தி மண்டபம், கன்னியாகுமரி",
+  "category": "heritage-hall",
+  "coordinates": {
+    "lat": 8.078722,
+    "lng": 77.549858
+  },
+  "visit_duration_minutes": 45,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Built on the shoreline of Kanniyakumari where the ashes of Mahatma Gandhi were kept before immersion at the confluence of the seas, the Gandhi Mandapam commemorates his connection to the southern cape.",
+  "history_ta": "முக்கடல் சங்கமத்தில் மகாத்மா காந்தியின் அஸ்தி கரைக்கப்படுவதற்கு முன்பு பொதுமக்கள் அஞ்சலிக்காக வைக்கப்பட்ட இடத்தில் அமைந்துள்ள கன்னியாகுமரி காந்தி மண்டபம், அவரது நினைவைப் போற்றும் முக்கிய சின்னமாகும்.",
+  "source": "https://kanniyakumari.nic.in/tourist-place/mahatma-gandhi/",
+  "official_url": "https://kanniyakumari.nic.in/tourist-place/mahatma-gandhi/",
+  "best_time": "Morning or late afternoon near sunset.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Steady flow along the main seafront."
+  },
+  "verify_notes": "Opening hours and entry fee not stated on the official district page — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

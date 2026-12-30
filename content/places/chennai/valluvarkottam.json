@@ -1,0 +1,29 @@
+{
+  "slug": "valluvarkottam",
+  "city": "chennai",
+  "name_en": "Valluvar Kottam",
+  "name_ta": "வள்ளுவர் கோட்டம்",
+  "category": "heritage-hall",
+  "coordinates": {
+    "lat": 13.05,
+    "lng": 80.2418
+  },
+  "visit_duration_minutes": 60,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Built between 1975 and 1976 in Chennai, Valluvar Kottam honours the classical Tamil poet-philosopher Thiruvalluvar, author of the Thirukkural. All 133 chapters comprising 1,330 verses are commemorated at this landmark monument built on reclaimed lake land.",
+  "history_ta": "1975–1976 ஆம் ஆண்டுகளில் சென்னையில் கட்டப்பட்ட வள்ளுவர் கோட்டம், 133 அதிகாரங்கள் மற்றும் 1,330 குறள்களை இயற்றிய திருவள்ளுவருக்கு அர்ப்பணிக்கப்பட்ட வரலாற்று நினைவுச் சின்னமாகும். முன்பு குப்பை கொட்டப்பட்ட ஏரிப் பகுதியைச் சீரமைத்து இது உருவாக்கப்பட்டது.",
+  "source": "https://chennai.nic.in/tourist-place/valluvarkottam/",
+  "official_url": "https://chennai.nic.in/tourist-place/valluvarkottam/",
+  "best_time": "Late afternoon or morning for comfortable walking.",
+  "typical_crowd": {
+    "level": "Moderate",
+    "note": "Steady local and visitor footfall, busier on weekends."
+  },
+  "verify_notes": "Opening hours and entry fee not stated on the official district page — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

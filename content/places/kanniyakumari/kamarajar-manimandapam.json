@@ -1,0 +1,26 @@
+{
+  "slug": "kamarajar-manimandapam",
+  "city": "kanniyakumari",
+  "name_en": "Kamarajar Manimandapam",
+  "name_ta": "காமராஜர் மணிமண்டபம்",
+  "category": "heritage-hall",
+  "coordinates": null,
+  "visit_duration_minutes": 45,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Dedicated to veteran leader and former Tamil Nadu Chief Minister K. Kamaraj, Kamarajar Manimandapam stands near the Kanniyakumari shore as a public memorial.",
+  "history_ta": "முன்னாள் தமிழ்நாடு முதலமைச்சர் கர்மவீரர் காமராஜரின் நினைவாகக் கன்னியாகுமரி கடற்கரையோரம் அமைக்கப்பட்ட காமராஜர் மணிமண்டபம் முக்கிய பொது நினைவிடமாகும்.",
+  "source": "https://kanniyakumari.nic.in/tourist-place/kamarajar/",
+  "official_url": "https://kanniyakumari.nic.in/tourist-place/kamarajar/",
+  "best_time": "Morning or evening walk along the seafront.",
+  "typical_crowd": {
+    "level": "Low",
+    "note": "Usually quieter than the ferry jetty area."
+  },
+  "verify_notes": "Map coordinates, opening hours, and entry fee not listed on the official district page — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}

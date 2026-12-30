@@ -1,0 +1,29 @@
+{
+  "slug": "vivekananda-rock-memorial",
+  "city": "kanniyakumari",
+  "name_en": "Vivekananda Rock Memorial & Thiruvalluvar Statue",
+  "name_ta": "விவேகானந்தர் பாறை நினைவு மண்டபம் மற்றும் திருவள்ளுவர் சிலை",
+  "category": "heritage-hall",
+  "coordinates": {
+    "lat": 8.078934,
+    "lng": 77.555119
+  },
+  "visit_duration_minutes": 150,
+  "hours": "verify locally",
+  "entry_fee": "verify locally",
+  "history_en": "Set on twin rocky islets off the southern tip of India at Kanniyakumari, the Vivekananda Rock Memorial and the adjacent Thiruvalluvar Statue are the district’s iconic coastal monuments, reached by ferry.",
+  "history_ta": "இந்தியாவின் தென்கோடியில் கன்னியாகுமரிக் கடலில் அமைந்துள்ள பாறைகளில் உருவாக்கப்பட்ட விவேகானந்தர் நினைவு மண்டபமும் திருவள்ளுவர் சிலையும், படகுச் சேவை மூலம் செல்லக்கூடிய முதன்மை வரலாற்றுச் சின்னங்களாகும்.",
+  "source": "https://kanniyakumari.nic.in/tourist-place/vivekananda-mandapam/",
+  "official_url": "https://kanniyakumari.nic.in/tourist-place/vivekananda-mandapam/",
+  "best_time": "Start early morning for ferry queues and clearer coastal views.",
+  "typical_crowd": {
+    "level": "High",
+    "note": "Expect ferry queues during peak season and weekends."
+  },
+  "verify_notes": "Ferry timings, ticket prices, and weather-related closures vary — verify locally.",
+  "checked_date": "2026-12-30",
+  "audio": {
+    "ta": null,
+    "en": null
+  }
+}
